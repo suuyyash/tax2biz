@@ -13,7 +13,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261126d" />
   <link rel="stylesheet" href="product.css" />
   <link rel="stylesheet" href="trademark.css" />
   <style>
@@ -519,10 +519,10 @@
                 <div class="mega-col-title"><i class="ph ph-buildings" aria-hidden="true"></i> Business Registration</div>
                 <ul class="mega-links" role="none">
                   <li><a class="mega-link" href="private-limited-company-registration.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>Private Limited Company Registration</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-users-three" aria-hidden="true"></i>LLP Registration</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-user-square" aria-hidden="true"></i>One Person Company (OPC) Registration</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>Partnership Firm Registration</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Proprietorship Setup</a></li>
+                  <li><a class="mega-link" href="llp-registration.html" role="menuitem"><i class="ph ph-users-three" aria-hidden="true"></i>LLP Registration</a></li>
+                  <li><a class="mega-link" href="opc-registration.html" role="menuitem"><i class="ph ph-user-square" aria-hidden="true"></i>One Person Company (OPC) Registration</a></li>
+                  <li><a class="mega-link" href="partnership-firm-registration.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>Partnership Firm Registration</a></li>
+                  <li><a class="mega-link" href="proprietorship-registration.html" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Proprietorship Setup</a></li>
                 </ul>
               </div>
               <div class="mega-col">
@@ -547,7 +547,7 @@
                 <ul class="mega-links" role="none">
                   <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Private Limited Company – ROC Annual Compliance</a></li>
                   <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>LLP Annual Compliance</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-medal" aria-hidden="true"></i>Udyam / MSME Registration</a></li>
+                  <li><a class="mega-link" href="msme-registration.html" role="menuitem"><i class="ph ph-medal" aria-hidden="true"></i>Udyam / MSME Registration</a></li>
                   <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India Registration</a></li>
                 </ul>
               </div>
@@ -626,13 +626,23 @@
      MOBILE DRAWER
      ============================================================ -->
 <div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-  <div class="drawer-header">
-    <a href="index.html" class="logo" aria-label="Tax2Biz – Return to homepage">
-      <img src="tax2biz.png" alt="Tax2Biz" class="logo-img" width="116" height="40">
-    </a>
-    <button class="drawer-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
-  </div>
   <div class="drawer-nav">
+
+    <!-- Direct CA Helpline Strip -->
+    <div class="drawer-support-strip">
+      <div class="drawer-support-left">
+        <div class="drawer-support-icon">
+          <i class="ph-bold ph-phone-call"></i>
+        </div>
+        <div class="drawer-support-info">
+          <span class="drawer-support-label">Direct CA Helpline</span>
+          <a href="tel:+919876543210" class="drawer-support-number">+91 98765 43210</a>
+        </div>
+      </div>
+      <a href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20tax%20and%20compliance%20help" class="drawer-support-whatsapp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+        <i class="ph-bold ph-whatsapp-logo"></i>
+      </a>
+    </div>
 
     <!-- 1. Tax & Audit -->
     <div class="drawer-nav-item">
@@ -666,10 +676,10 @@
       <div class="drawer-submenu">
         <div class="drawer-sub-title"><i class="ph ph-buildings"></i> Business Registration</div>
         <a class="drawer-link" href="private-limited-company-registration.html"><i class="ph ph-buildings"></i> Private Limited Company Registration</a>
-        <a class="drawer-link" href="#"><i class="ph ph-users-three"></i> LLP Registration</a>
-        <a class="drawer-link" href="#"><i class="ph ph-user-square"></i> One Person Company (OPC) Registration</a>
-        <a class="drawer-link" href="#"><i class="ph ph-handshake"></i> Partnership Firm Registration</a>
-        <a class="drawer-link" href="#"><i class="ph ph-user"></i> Proprietorship Setup</a>
+        <a class="drawer-link" href="llp-registration.html"><i class="ph ph-users-three"></i> LLP Registration</a>
+        <a class="drawer-link" href="opc-registration.html"><i class="ph ph-user-square"></i> One Person Company (OPC) Registration</a>
+        <a class="drawer-link" href="partnership-firm-registration.html"><i class="ph ph-handshake"></i> Partnership Firm Registration</a>
+        <a class="drawer-link" href="proprietorship-registration.html"><i class="ph ph-user"></i> Proprietorship Setup</a>
 
         <div class="drawer-sub-title"><i class="ph ph-arrows-clockwise"></i> Company &amp; LLP Changes</div>
         <a class="drawer-link" href="#"><i class="ph ph-user-switch"></i> Director Change – Appointment / Resignation / Replacement</a>
@@ -685,7 +695,7 @@
         <div class="drawer-sub-title"><i class="ph ph-shield-check"></i> Compliance &amp; Add-ons</div>
         <a class="drawer-link" href="#"><i class="ph ph-folder-open"></i> Private Limited Company – ROC Annual Compliance</a>
         <a class="drawer-link" href="#"><i class="ph ph-files"></i> LLP Annual Compliance</a>
-        <a class="drawer-link" href="#"><i class="ph ph-medal"></i> Udyam / MSME Registration</a>
+        <a class="drawer-link" href="msme-registration.html"><i class="ph ph-medal"></i> Udyam / MSME Registration</a>
         <a class="drawer-link" href="#"><i class="ph ph-rocket-launch"></i> Startup India Registration</a>
       </div>
     </div>
@@ -918,11 +928,11 @@
       <div>
         <div class="footer-col-title">Business Setup &amp; Changes</div>
         <nav class="footer-links-list" aria-label="Business setup and company changes">
-          <a href="#">Private Limited Company Registration</a>
-          <a href="#">LLP Registration</a>
-          <a href="#">One Person Company (OPC) Registration</a>
-          <a href="#">Partnership Firm Registration</a>
-          <a href="#">Proprietorship Setup</a>
+          <a href="private-limited-company-registration.html">Private Limited Company Registration</a>
+          <a href="llp-registration.html">LLP Registration</a>
+          <a href="opc-registration.html">One Person Company (OPC) Registration</a>
+          <a href="partnership-firm-registration.html">Partnership Firm Registration</a>
+          <a href="proprietorship-registration.html">Proprietorship Setup</a>
           <a href="#">Director Change – Appointment / Resignation / Replacement</a>
           <a href="#">Company Name Change</a>
           <a href="#">Registered Office Change</a>
@@ -957,7 +967,7 @@
           <a href="#">DIN Application / Allotment</a>
           <a href="trademark-search.html">Trademark Registration – Application Only</a>
           <a href="trademark-search.html">Trademark Registration – Including Objection Reply &amp; Hearing</a>
-          <a href="#">Udyam / MSME Registration</a>
+          <a href="msme-registration.html">Udyam / MSME Registration</a>
           <a href="#">Startup India Registration</a>
         </nav>
       </div>

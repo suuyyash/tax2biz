@@ -13,13 +13,14 @@
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="services.css" />
-  <link rel="stylesheet" href="funnel.css" />
+  <link rel="stylesheet" href="styles.css?v=20261126d" />
+  <link rel="stylesheet" href="services.css?v=20261126d" />
+  <link rel="stylesheet" href="funnel.css?v=20261126d" />
 </head>
 <body class="t2b-funnel-page">
 
   <!-- Header -->
+    <!-- Header -->
   <header class="t2b-funnel-header" role="banner">
     <div class="container">
       <div class="t2b-funnel-header-inner">
@@ -196,7 +197,7 @@
           <div style="background: #F8FAFC; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; border: 1px solid #E2E8F0;">
             <div style="font-size: 0.8rem; color: #64748B; font-weight: 600;">Selected Package:</div>
             <div style="font-size: 1.05rem; font-weight: 800; color: #142D4E;" id="checkout-plan-name">Private Limited Company Registration</div>
-            <div style="font-size: 0.78rem; color: #059669; font-weight: 700; margin-top: 4px;">
+            <div style="font-size: 0.78rem; color: #059669; font-weight: 700; margin-top: 4px;" id="checkout-delivery-speed">
               <i class="ph-bold ph-lightning"></i> 7–10 Days Guaranteed Delivery
             </div>
           </div>
@@ -221,6 +222,10 @@
             <span id="checkout-total-amount" style="color: #059669;">₹2,499</span>
           </div>
 
+          <div id="checkout-gst-breakdown-row" style="font-size: 0.76rem; color: #64748B; text-align: right; margin-top: 5px; font-weight: 500;">
+            Includes 18% GST (Taxable: <span id="checkout-taxable-val" style="font-weight: 600;">₹2,117.80</span> &bull; IGST: <span id="checkout-igst-val" style="font-weight: 600;">₹381.20</span>)
+          </div>
+
           <!-- Client details -->
           <div style="border-top: 1px solid #E2E8F0; padding-top: 16px; margin-top: 16px;">
             <div style="font-size: 0.76rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; margin-bottom: 6px;">
@@ -233,7 +238,7 @@
           <!-- Refund Guarantee Note -->
           <div style="margin-top: 18px; display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #065F46; background: #E8F8F3; padding: 10px 14px; border-radius: 10px; border: 1px solid #9EE4CE; font-weight: 600;">
             <i class="ph-bold ph-shield-check" style="font-size: 18px; color: #10B981; flex-shrink: 0;"></i>
-            <span>7–10 Days MCA Filing or 100% Fee Refund Guarantee</span>
+            <span id="checkout-refund-guarantee">7–10 Days MCA Filing or 100% Fee Refund Guarantee</span>
           </div>
 
         </div>
@@ -243,7 +248,112 @@
     </div>
   </main>
 
+  <footer class="footer" role="contentinfo" aria-label="Site footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo" aria-label="Tax2Biz Home">
+          <img src="Tax2biz-white.png" alt="Tax2Biz" class="footer-logo-img" width="131" height="44">
+        </a>
+        <p class="footer-tagline">From Personal Taxes to Business Compliance.</p>
+        <p>Tax filing, business registration, GST, accounting and compliance services for individuals and businesses in India.</p>
+      </div>
+
+      <!-- Tax & Audit -->
+      <div>
+        <div class="footer-col-title">Tax &amp; Audit</div>
+        <nav class="footer-links-list" aria-label="Tax and audit services">
+          <a href="self-itr-filing.html">ITR-1 Filing</a>
+          <a href="#">ITR-2 Filing</a>
+          <a href="#">ITR-3 Filing</a>
+          <a href="#">ITR-4 Filing</a>
+          <a href="#">ITR-5/6 Filing</a>
+          <a href="#">Tax Audit</a>
+          <a href="#">Pvt Ltd statutory audit</a>
+          <a href="#">LLP statutory audit</a>
+          <a href="#">Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
+          <a href="#">Tax Audit + LLP Statutory Audit. + ITR5</a>
+        </nav>
+      </div>
+
+      <!-- Business Registration & Changes -->
+      <div>
+        <div class="footer-col-title">Business Setup &amp; Changes</div>
+        <nav class="footer-links-list" aria-label="Business setup and company changes">
+          <a href="private-limited-company-registration.html">Private Limited Company Registration</a>
+          <a href="llp-registration.html">LLP Registration</a>
+          <a href="opc-registration.html">One Person Company (OPC) Registration</a>
+          <a href="partnership-firm-registration.html">Partnership Firm Registration</a>
+          <a href="proprietorship-registration.html">Proprietorship Setup</a>
+          <a href="#">Director Change – Appointment / Resignation / Replacement</a>
+          <a href="#">Company Name Change</a>
+          <a href="#">Registered Office Change</a>
+          <a href="#">Appointment / Resignation of LLP Designated Partner</a>
+        </nav>
+      </div>
+
+      <!-- GST & Accounting -->
+      <div>
+        <div class="footer-col-title">GST &amp; Accounting</div>
+        <nav class="footer-links-list" aria-label="GST and accounting services">
+          <a href="#">GST Registration</a>
+          <a href="#">Monthly GST Return Filing</a>
+          <a href="#">Quarterly GST Return Filing</a>
+          <a href="#">Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
+          <a href="#">Bookkeeping / Accounting – Monthly</a>
+          <a href="#">Bookkeeping / Accounting – Quarterly</a>
+          <a href="#">Combined Monthly Package</a>
+          <a href="#">Combined Quarterly Package</a>
+          <a href="#">Combined Annual Package</a>
+        </nav>
+      </div>
+
+      <!-- Compliance, ID & Trademark -->
+      <div>
+        <div class="footer-col-title">Compliance &amp; Trademark</div>
+        <nav class="footer-links-list" aria-label="Compliance, ID and trademark links">
+          <a href="#">Private Limited Company – ROC Annual Compliance</a>
+          <a href="#">LLP Annual Compliance</a>
+          <a href="#">New DSC – Individual / Director</a>
+          <a href="#">DSC Renewal / Reissue</a>
+          <a href="#">DIN Application / Allotment</a>
+          <a href="trademark-search.html">Trademark Registration – Application Only</a>
+          <a href="trademark-search.html">Trademark Registration – Including Objection Reply &amp; Hearing</a>
+          <a href="msme-registration.html">Udyam / MSME Registration</a>
+          <a href="#">Startup India Registration</a>
+        </nav>
+      </div>
+
+    </div>
+
+    <!-- Legal Disclaimer -->
+    <div class="footer-legal">
+      <p>
+        Tax2Biz service fees cover the professional or platform services described for each package. Government fees, statutory payments, stamp duty, Digital Signature Certificate charges and other third-party expenses, where applicable, are charged separately at actuals unless explicitly stated otherwise. Applicable GST on Tax2Biz service fees is additional where required by law. Service availability, eligibility and deliverables depend on the selected service and the customer's circumstances.
+      </p>
+      <p>
+        Tax, legal, audit, certification and other regulated services are performed or reviewed only by appropriately qualified and eligible professionals where required. Availability depends on the nature of the engagement and applicable law.
+      </p>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <span>&copy; 2026 Tax2Biz. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#">Refund Policy</a>
+        <a href="https://trademarx.in/?utm_source=api&utm_medium=attribution&utm_content=55940401" rel="noopener" target="_blank">Trademark data powered by TradeMarx</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
   <!-- Scripts -->
-  <script src="funnel.js"></script>
+  <script src="funnel.js?v=20261127b"></script>
 </body>
 </html>

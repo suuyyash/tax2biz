@@ -15,10 +15,14 @@
 (function () {
   'use strict';
 
-  // Global service state
+  // Global service state (reads service context from body attributes when available)
+  const bodyData = (typeof document !== 'undefined' && document.body) ? document.body.dataset : {};
   const state = {
-    serviceName: 'Private Limited Company Registration',
-    selectedPackage: 'Incorporation (₹2,499)',
+    serviceType: bodyData.serviceType || 'pvt_ltd',
+    serviceName: bodyData.serviceName || 'Private Limited Company Registration',
+    selectedPackage: bodyData.defaultPackage || 'Incorporation (₹2,499)',
+    basePrice: parseInt(bodyData.basePrice || '2499', 10),
+    origPrice: parseInt(bodyData.origPrice || '4999', 10),
     lastTriggerEl: null,
     isSubmitting: false,
     formData: {
@@ -116,6 +120,43 @@
       }
     }
 
+    // Email (if present & required)
+    const emailInput = form.querySelector('[name="email"]');
+    const emailGroup = emailInput ? emailInput.closest('.srv-form-group') : null;
+    if (emailInput && emailGroup && emailInput.hasAttribute('required')) {
+      const emailVal = emailInput.value.trim();
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        emailGroup.classList.add('has-error');
+        isValid = false;
+      } else {
+        emailGroup.classList.remove('has-error');
+      }
+    }
+
+    // Business Name (if present & required, e.g. MSME Step 2)
+    const bizInput = form.querySelector('[name="businessName"]');
+    const bizGroup = bizInput ? bizInput.closest('.srv-form-group') : null;
+    if (bizInput && bizGroup && bizInput.hasAttribute('required')) {
+      if (!bizInput.value.trim() || bizInput.value.trim().length < 2) {
+        bizGroup.classList.add('has-error');
+        isValid = false;
+      } else {
+        bizGroup.classList.remove('has-error');
+      }
+    }
+
+    // Entity Constitution (if present & required, e.g. MSME Step 2)
+    const constSelect = form.querySelector('[name="constitution"]');
+    const constGroup = constSelect ? constSelect.closest('.srv-form-group') : null;
+    if (constSelect && constGroup && constSelect.hasAttribute('required')) {
+      if (!constSelect.value.trim()) {
+        constGroup.classList.add('has-error');
+        isValid = false;
+      } else {
+        constGroup.classList.remove('has-error');
+      }
+    }
+
     // Consent
     const consentInput = form.querySelector('[name="consent"]');
     const consentGroup = consentInput ? consentInput.closest('.srv-form-group') : null;
@@ -155,10 +196,18 @@
       phone: form.querySelector('[name="phone"]')?.value.trim() || '',
       email: form.querySelector('[name="email"]')?.value.trim() || '',
       state: form.querySelector('[name="state"]')?.value.trim() || '',
+      businessName: form.querySelector('[name="businessName"]')?.value.trim() || '',
+      constitution: form.querySelector('[name="constitution"]')?.value.trim() || '',
+      activity: form.querySelector('[name="activity"]')?.value.trim() || '',
+      serviceType: state.serviceType,
       service: state.serviceName,
       package: state.selectedPackage,
+      planId: 'plan_standard',
+      planName: state.serviceType === 'msme' ? 'Udyam MSME Registration' : 'Registration Only',
+      planPrice: state.basePrice,
+      originalPrice: state.origPrice,
       paymentStatus: 'UNPAID_LEAD',
-      source: 'service_page_inquiry'
+      source: form.getAttribute('data-multistep') === 'true' ? 'msme_cro_multistep' : 'service_page_inquiry'
     };
 
     try {
@@ -173,13 +222,22 @@
         window.Tax2BizModal.close();
       }
 
+      // Advance mini stepper to Verify stage if present
+      document.querySelectorAll('.msme-mini-step').forEach(dot => {
+        const s = parseInt(dot.getAttribute('data-stage'), 10);
+        dot.classList.remove('active', 'done');
+        if (s < 3) dot.classList.add('done');
+        else if (s === 3) dot.classList.add('active');
+      });
+
       // Trigger the un-dismissable OTP verification modal
       if (window.Tax2BizFunnel && typeof window.Tax2BizFunnel.openOtpModal === 'function') {
         window.Tax2BizFunnel.openOtpModal(payload);
       } else {
         // Fallback: direct redirect
         localStorage.setItem('tax2biz_lead_session', JSON.stringify(payload));
-        window.location.href = 'registration-plan-select.html';
+        const svcParam = '?service=' + encodeURIComponent(state.serviceType || 'pvt_ltd');
+        window.location.href = (state.serviceType === 'msme' ? 'payment-checkout.html' : 'registration-plan-select.html') + svcParam;
       }
 
     } catch (err) {
@@ -240,7 +298,7 @@
       state.formData.phone = phoneInput.value.trim();
       state.formData.state = stateVal;
       state.formData.consent = true;
-      state.selectedPackage = 'Incorporation (₹2,499)';
+      state.selectedPackage = bodyData.defaultPackage || 'Incorporation (₹2,499)';
 
       // Sync into hero & modal forms
       const heroForm = document.getElementById('hero-inquiry-form');
@@ -257,7 +315,7 @@
 
       // Open modal to confirm or review
       if (window.Tax2BizModal) {
-        window.Tax2BizModal.open(sbForm, 'Incorporation (₹2,499)');
+        window.Tax2BizModal.open(sbForm, state.selectedPackage);
       }
     });
   }
@@ -531,10 +589,25 @@
   function initBottomBar() {
     const bottomBar = document.getElementById('srv-bottom-bar');
     const heroSection = document.getElementById('hero');
+    const heroFormBtn = document.querySelector('#hero-inquiry-form .srv-btn-submit');
     if (!bottomBar) return;
 
-    // Show/hide bottom bar based on scroll past hero banner
+    // Keep floating CTA constantly visible once the visible hero form button leaves the lower half of the viewport
     function checkScroll() {
+      const step1Btn = document.getElementById('msme-step1-next');
+      const targetBtn = (heroFormBtn && heroFormBtn.offsetParent !== null)
+        ? heroFormBtn
+        : ((step1Btn && step1Btn.offsetParent !== null) ? step1Btn : null);
+
+      if (targetBtn) {
+        const rect = targetBtn.getBoundingClientRect();
+        if (rect.bottom <= window.innerHeight / 2) {
+          bottomBar.classList.add('visible');
+        } else {
+          bottomBar.classList.remove('visible');
+        }
+        return;
+      }
       if (!heroSection) {
         bottomBar.classList.add('visible');
         return;
@@ -548,7 +621,7 @@
     }
 
     let ticking = false;
-    window.addEventListener('scroll', () => {
+    function onViewportChange() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           checkScroll();
@@ -556,7 +629,10 @@
         });
         ticking = true;
       }
-    }, { passive: true });
+    }
+
+    window.addEventListener('scroll', onViewportChange, { passive: true });
+    window.addEventListener('resize', onViewportChange, { passive: true });
 
     // Initial check on load
     checkScroll();

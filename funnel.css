@@ -276,7 +276,7 @@
 html.t2b-funnel-html,
 body.t2b-funnel-page {
   max-width: 100vw;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
 }
 
 .t2b-funnel-page {
@@ -429,8 +429,13 @@ body.t2b-funnel-page {
 
 /* ── 3. Plan Selection Page Specifics ── */
 .t2b-plans-selection-section {
-  padding: 36px 0 160px;
+  padding: 36px 0 56px;
   width: 100%;
+  flex: 1 0 auto;
+}
+
+body.t2b-has-bottom-bar .footer {
+  padding-bottom: 145px;
 }
 
 .t2b-plans-hero {
@@ -493,9 +498,9 @@ body.t2b-funnel-page {
 
 .t2b-plan-card {
   background: #FFFFFF;
-  border: 2px solid #E2E8F0;
+  border: 1.5px solid #E2E8F0;
   border-radius: 20px;
-  padding: 26px 24px;
+  padding: 34px 30px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -834,14 +839,14 @@ body.t2b-funnel-page {
 
 /* ── 4. Payment Checkout Page (Demo) ── */
 .t2b-checkout-wrap {
-  padding: 40px 0 60px;
+  padding: 60px 0 84px;
 }
 
 .t2b-checkout-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 32px;
-  max-width: 960px;
+  gap: 36px;
+  max-width: 980px;
   margin: 0 auto;
   align-items: start;
 }
@@ -850,7 +855,7 @@ body.t2b-funnel-page {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 20px;
-  padding: 28px 24px;
+  padding: 34px 30px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
 }
 
@@ -983,10 +988,16 @@ body.t2b-funnel-page {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 0;
+  gap: 16px;
+  padding: 11px 0;
   font-size: 0.92rem;
   color: #475569;
   border-bottom: 1px solid #F1F5F9;
+}
+
+.t2b-summary-row > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .t2b-summary-row.total {
@@ -1015,8 +1026,8 @@ body.t2b-funnel-page {
 /* ── 5. Thank You & Assigned CA Page (Clean, Appealing & Minimal) ── */
 .t2b-thankyou-wrap,
 .t2b-success-wrap {
-  padding: 36px 0 60px;
-  max-width: 660px;
+  padding: 60px 0 84px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
@@ -1025,11 +1036,11 @@ body.t2b-funnel-page {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 24px;
-  padding: 40px 36px;
+  padding: 44px 40px;
   box-shadow: 0 12px 36px rgba(20, 45, 78, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 28px;
 }
 
 /* Confetti Canvas for Celebration */
@@ -1873,6 +1884,9 @@ body.t2b-funnel-page {
   }
 
   .no-print,
+  .header,
+  .mobile-drawer,
+  .footer,
   .t2b-invoice-toolbar {
     display: none !important;
   }
@@ -2049,11 +2063,15 @@ body.t2b-funnel-page {
 
   /* Plans Grid Minimal */
   .t2b-plans-selection-section {
-    padding: 28px 0 200px !important;
+    padding: 28px 0 40px !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
     overflow-x: hidden !important;
+  }
+
+  body.t2b-has-bottom-bar .footer {
+    padding-bottom: 195px;
   }
 
   .t2b-plans-hero-clean {
