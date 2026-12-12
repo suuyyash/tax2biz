@@ -1,618 +1,1648 @@
 /* ============================================================
-   TAX2BIZ — MSME UDYAM REGISTRATION CRO LANDING PAGE
-   msme.css
-   Distinct visual identity tailored for Udyam / MSME conversion:
-   - Sovereign light palette (#F4F7FA / #FFFFFF) with Emerald & Navy contrast
-   - Hero Banner with Org MSME Registration Visual Card
-   - Multi-step Guided Intake Form (Step 1: Basic -> Step 2: Business -> OTP -> Pay ₹999 -> Thank You)
-   - Minimal, scannable CRO sections with single ₹999 offer
+   Tax2Biz — Clean Minimal Udyam MSME Registration System
+   1. Minimal Landing Page (msme-registration.html)
+   2. Dedicated Post-OTP Form & Certificate Review (msme-application.html)
    ============================================================ */
 
-/* ── 1. Top Sovereign Accent Strip ── */
-.msme-tricolor-strip {
-  height: 3px;
-  width: 100%;
-  background: linear-gradient(90deg, #FF9933 0%, #FF9933 33.33%, #F1F5F9 33.33%, #F1F5F9 66.66%, #138808 66.66%, #138808 100%);
+:root {
+  --msme-bg: #FFFFFF;
+  --msme-soft: #F8FAFC;
+  --msme-border: #E2E8F0;
+  --msme-ink: #0F172A;
+  --msme-muted: #475569;
+  --msme-navy: #0F294A;
+  --msme-emerald: #059669;
+  --msme-emerald-hover: #047857;
+  --msme-emerald-tint: #ECFDF5;
+  /* Official Udyam Certificate tokens (Used on Review Certificate) */
+  --udyam-indigo: #4A467A;
+  --udyam-tan: #D9C08C;
+  --udyam-line: #475569;
+  --udyam-red: #DC2626;
 }
 
-.msme-gov-bar {
-  background: #0B2545;
-  color: #E2E8F0;
-  padding: 9px 0;
-  font-size: 0.79rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+body.msme-clean-page,
+body.msme-minimal-page {
+  background: var(--msme-bg);
+  color: var(--msme-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.msme-gov-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+/* ============================================================
+   1. FRESH ANIMATED & COMPLETE EDITORIAL MSME PAGE (msme-registration.html)
+   ============================================================ */
+
+body.msme-clean-page {
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.msme-gov-bar-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
+body.msme-clean-page .footer {
+  padding-bottom: 108px;
 }
 
-.msme-gov-bar-item i {
-  color: #34D399;
-  font-size: 14px;
+body.msme-clean-page .msme-container {
+  max-width: 1160px;
+  padding-left: 28px;
+  padding-right: 28px;
 }
 
-.msme-gov-bar-item strong {
-  color: #34D399;
-  font-weight: 700;
+/* Always-Visible Active Floating CTA Pill + Live Pulse */
+body.msme-clean-page #srv-bottom-bar,
+body.msme-clean-page #srv-bottom-bar.hidden,
+body.msme-clean-page #srv-bottom-bar.visible {
+  transform: translateX(-50%) translateY(0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  bottom: 18px !important;
+  z-index: 990;
 }
 
-/* ── 2. Hero Conversion Banner (Distinct 2-Column CRO Architecture) ── */
-.msme-hero {
-  position: relative;
-  padding: 48px 0 68px;
-  background:
-    radial-gradient(ellipse 900px 500px at 15% 10%, rgba(16, 185, 129, 0.07) 0%, transparent 65%),
-    radial-gradient(ellipse 700px 450px at 88% 20%, rgba(11, 37, 69, 0.05) 0%, transparent 70%),
-    linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 100%);
-  border-bottom: 1px solid #E2E8F0;
+.msme-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: msmeLivePing 2.2s infinite ease-out;
+}
+
+@keyframes msmeLivePing {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* Smooth Scroll Reveal Motion */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes msmeHeroEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.msme-hero-grid {
+/* --- 1. Complete, Balanced Editorial Hero Canvas --- */
+.msme-hero {
+  background:
+    radial-gradient(ellipse 65% 55% at 12% 8%, rgba(5, 150, 105, 0.07), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 88% 12%, rgba(15, 41, 74, 0.045), transparent 65%),
+    linear-gradient(160deg, #F3FAF6 0%, #F8FAFC 45%, #FFFFFF 100%);
+  border-bottom: 1px solid #E2E8F0;
+  padding: clamp(22px, 4.2vh, 52px) 0 clamp(38px, 6.2vh, 80px);
+}
+
+.msme-hero-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas:
+    "head form"
+    "proof form";
+  column-gap: clamp(32px, 4.2vw, 60px);
+  row-gap: clamp(14px, 2.2vh, 24px);
   align-items: start;
 }
 
-/* Left Column: Headline + Value + Org MSME Registration Visual */
-.msme-hero-left {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.msme-hero-head {
+  grid-area: head;
+  padding-top: clamp(2px, 0.6vh, 6px);
+  animation: msmeHeroEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.msme-trust-top-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+.msme-hero-proof {
+  grid-area: proof;
+  animation: msmeHeroEnter 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.msme-authority-badge {
+.msme-hero-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: #ECFDF5;
-  border: 1px solid #A7F3D0;
-  color: #065F46;
-  padding: 6px 13px;
-  border-radius: 9999px;
+  gap: 8px;
   font-size: 0.78rem;
   font-weight: 700;
-}
-
-.msme-rating-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #FFFBEB;
-  border: 1px solid #FDE68A;
-  color: #92400E;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.msme-rating-chip i {
-  color: #F59E0B;
+  color: #047857;
+  background: #ECFDF5;
+  border: 1px solid #CBE5D8;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: clamp(10px, 1.8vh, 18px);
 }
 
 .msme-hero-h1 {
-  font-size: 2.65rem;
+  font-size: clamp(2.05rem, 3.4vw, 3.05rem);
   font-weight: 800;
-  color: #0B2545;
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: #0B1528;
+  margin: 0 0 clamp(8px, 1.4vh, 14px);
 }
 
-.msme-hero-h1 span {
+.msme-hero-accent {
   color: #059669;
 }
 
 .msme-hero-lead {
   font-size: 1.04rem;
-  color: #475569;
   line-height: 1.62;
+  color: #475569;
   margin: 0;
-  max-width: 560px;
+  max-width: 520px;
 }
 
-/* Hero Visual Card with Org MSME Registration Image */
-.msme-visual-showcase {
-  position: relative;
+/* Complete 2x2 Metrics Panel + 2x2 Guarantees on Hero Left */
+.msme-hero-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vh, 14px);
+  margin-bottom: clamp(10px, 1.8vh, 18px);
+  max-width: 540px;
+}
+
+.msme-hm-card {
   background: #FFFFFF;
-  border: 1px solid #DCE4EE;
-  border-radius: 18px;
-  padding: 14px;
-  box-shadow: 0 14px 34px -8px rgba(11, 37, 69, 0.10), 0 4px 10px -2px rgba(11, 37, 69, 0.04);
-  margin-top: 4px;
-}
-
-.msme-visual-img-wrap {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #F8FAFC;
   border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: clamp(11px, 1.6vh, 15px) 18px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.msme-visual-img {
-  width: 100%;
-  height: auto;
+.msme-hm-card:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.14);
+}
+
+.msme-hm-card strong {
   display: block;
-  object-fit: cover;
-  max-height: 295px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0F294A;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 3px;
 }
 
-.msme-visual-caption-bar {
+.msme-hm-card span {
+  display: block;
+  font-size: 0.78rem;
+  color: #64748B;
+}
+
+.msme-hero-reassure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: clamp(11px, 1.6vh, 15px) 18px;
+  max-width: 540px;
+}
+
+.msme-hero-reassure-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.msme-hero-reassure-item i {
+  color: #059669;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+/* --- Elevated Form Card --- */
+.msme-hero-card {
+  grid-area: form;
+  background: #FFFFFF;
+  border: 1px solid #DCE5F0;
+  border-top: 4px solid #059669;
+  border-radius: 22px;
+  padding: clamp(16px, 2.5vh, 26px) 26px clamp(14px, 2.1vh, 22px);
+  box-shadow: 0 28px 60px -20px rgba(15, 41, 74, 0.16);
+  animation: msmeHeroEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.msme-hero-card .srv-form {
+  gap: clamp(6px, 1.1vh, 12px);
+}
+
+.msme-hero-card .srv-form-group {
+  gap: clamp(2px, 0.45vh, 5px);
+  margin-bottom: 0;
+}
+
+.msme-hero-card .srv-form-input,
+.msme-hero-card .srv-form-select {
+  height: clamp(36px, 4.8vh, 44px);
+}
+
+.msme-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 6px 2px;
-  flex-wrap: wrap;
+  margin-bottom: clamp(8px, 1.4vh, 14px);
 }
 
-.msme-caption-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #0B2545;
-}
-
-.msme-caption-left i {
-  color: #059669;
-  font-size: 17px;
-}
-
-.msme-caption-tags {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.msme-caption-tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #065F46;
-  background: #ECFDF5;
-  border: 1px solid #BBF7D0;
-  padding: 3px 9px;
-  border-radius: 6px;
-}
-
-.msme-hero-checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  margin-top: 2px;
-}
-
-.msme-check-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #1E293B;
-}
-
-.msme-check-pill i {
-  color: #059669;
-  font-size: 17px;
-}
-
-/* ── 3. Right Column: Multi-Step CRO Intake Card ── */
-.msme-form-card {
-  background: #FFFFFF;
-  border: 1.5px solid #DCE4EE;
-  border-radius: 22px;
-  box-shadow: 0 22px 48px -10px rgba(11, 37, 69, 0.14), 0 4px 14px -2px rgba(11, 37, 69, 0.05);
-  overflow: hidden;
-  position: relative;
-}
-
-/* 5-Stage Conversion Roadmap Bar at top of form card */
-.msme-journey-bar {
-  background: #0B2545;
-  padding: 14px 22px;
-  color: #FFFFFF;
-}
-
-.msme-journey-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.msme-journey-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #94A3B8;
-}
-
-.msme-journey-price-pill {
-  background: #059669;
-  color: #FFFFFF;
-  font-size: 0.75rem;
+.msme-card-head h2 {
+  font-size: 1.18rem;
   font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 9999px;
+  color: #0F172A;
+  margin: 0 0 2px;
 }
 
-.msme-journey-price-pill s {
-  opacity: 0.75;
-  font-weight: 500;
-  margin-left: 4px;
-}
-
-.msme-mini-stepper {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-
-.msme-mini-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  position: relative;
-}
-
-.msme-mini-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  color: #CBD5E1;
-  font-size: 0.72rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.25s ease;
-}
-
-.msme-mini-text {
-  font-size: 0.68rem;
-  color: #94A3B8;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.msme-mini-step.active .msme-mini-dot {
-  background: #10B981;
-  color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
-}
-
-.msme-mini-step.active .msme-mini-text {
-  color: #FFFFFF;
-  font-weight: 700;
-}
-
-.msme-mini-step.done .msme-mini-dot {
-  background: #059669;
-  color: #FFFFFF;
-}
-
-.msme-mini-step.done .msme-mini-text {
-  color: #34D399;
-}
-
-/* Inner Form Area */
-.msme-form-inner {
-  padding: 26px 28px 28px;
-}
-
-.msme-step-pane {
-  display: none;
-  animation: msmeStepFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.msme-step-pane.active {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-@keyframes msmeStepFade {
-  from { opacity: 0; transform: translateX(8px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.msme-step-header {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.msme-step-kicker {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #059669;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.msme-step-title {
-  font-size: 1.28rem;
-  font-weight: 800;
-  color: #0B2545;
-  margin: 0;
-}
-
-.msme-step-sub {
-  font-size: 0.84rem;
+.msme-card-sub {
+  font-size: 0.79rem;
   color: #64748B;
   margin: 0;
 }
 
-/* Applicant summary pill shown inside Step 2 */
-.msme-applicant-chip {
+.msme-fee-strip {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: #F0FDF4;
-  border: 1px solid #BBF7D0;
-  border-radius: 10px;
-  padding: 9px 12px;
-  font-size: 0.8rem;
-  color: #166534;
-}
-
-.msme-applicant-chip-info {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.msme-edit-basic-btn {
-  background: #FFFFFF;
-  border: 1px solid #86EFAC;
-  color: #15803D;
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 6px;
-  cursor: pointer;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
   flex-shrink: 0;
 }
 
-.msme-edit-basic-btn:hover {
-  background: #DCFCE7;
-}
-
-/* Form Fields */
-.msme-field-group {
+.msme-fee-row {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
   gap: 6px;
 }
 
-.msme-label {
-  font-size: 0.82rem;
+.msme-fee-old {
+  font-size: 0.8rem;
+  color: #94A3B8;
+  text-decoration: line-through;
   font-weight: 600;
-  color: #1E293B;
+}
+
+.msme-fee-now {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #059669;
+  line-height: 1;
+}
+
+.msme-fee-meta {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #065F46;
+  background: #ECFDF5;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.msme-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: #F1F5F9;
+  border-radius: 11px;
+  margin-bottom: clamp(8px, 1.4vh, 14px);
+}
+
+.msme-mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.msme-mode-btn.is-active {
+  background: #FFFFFF;
+  color: #0F294A;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.msme-cta-shimmer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: clamp(40px, 5.2vh, 46px);
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.msme-cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.25) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: msmeShimmer 3.2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes msmeShimmer {
+  0%, 55% { transform: translateX(-100%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Guarantee Pill Strip Inside Form */
+.msme-form-perks {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: clamp(7px, 1.1vh, 12px);
+  padding-top: clamp(7px, 1vh, 11px);
+  border-top: 1px solid #F1F5F9;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.msme-form-perks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.msme-form-perks i {
+  color: #059669;
+}
+
+/* --- Shared Editorial Section Frame --- */
+.msme-section {
+  padding: 96px 0;
+  background: #FFFFFF;
+}
+
+.msme-section.is-warm {
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.msme-sec-head {
+  margin-bottom: 48px;
+}
+
+.msme-sec-head.is-center {
+  text-align: center;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.msme-sec-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #059669;
+  margin-bottom: 10px;
+}
+
+.msme-sec-title {
+  font-size: clamp(1.62rem, 2.7vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: #0B1528;
+  margin: 0 0 12px;
+}
+
+.msme-sec-sub {
+  font-size: 1.01rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.64;
+}
+
+/* Shared Mid-Section CTA Strip */
+.msme-mid-cta {
+  margin-top: 44px;
+  background: #FFFFFF;
+  border: 1px solid #DCE5F0;
+  border-left: 4px solid #059669;
+  border-radius: 18px;
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.12);
+}
+
+.msme-mid-cta-copy strong {
+  display: block;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 3px;
+}
+
+.msme-mid-cta-copy span {
+  font-size: 0.89rem;
+  color: #64748B;
+}
+
+.msme-mid-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* --- 2. Interactive Benefit Spotlight --- */
+.msme-spotlight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 52px;
   align-items: center;
 }
 
-.msme-label .req {
-  color: #EF4444;
+.msme-benefit-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.msme-label .hint {
+.msme-benefit-tab {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  border-left: 3px solid #E2E8F0;
+  padding: 18px 22px;
+  border-radius: 0 14px 14px 0;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.msme-benefit-tab:hover {
+  background: #F8FAFC;
+  transform: translateX(3px);
+}
+
+.msme-benefit-tab.is-active {
+  background: #F3FAF6;
+  border-left-color: #059669;
+}
+
+.msme-benefit-tab strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 4px;
+}
+
+.msme-benefit-tab span {
+  display: block;
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.52;
+}
+
+.msme-spotlight-stage {
+  background: linear-gradient(155deg, #F8FAFC 0%, #EFF6F3 100%);
+  border: 1px solid #DCE7E2;
+  border-radius: 24px;
+  padding: 40px 36px;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.msme-spotlight-stage.is-updating {
+  opacity: 0.55;
+  transform: translateY(4px);
+}
+
+.msme-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: #FFFFFF;
+  border: 1px solid #CBE5D8;
+  color: #065F46;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+.msme-stage-figure {
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0F294A;
+  line-height: 1.12;
+  margin: 0 0 12px;
+}
+
+.msme-stage-copy {
+  font-size: 0.96rem;
+  color: #475569;
+  line-height: 1.62;
+  margin: 0;
+}
+
+.msme-stage-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 8px 22px -14px rgba(15, 23, 42, 0.12);
+}
+
+.msme-stage-card-left strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #0F172A;
+}
+
+.msme-stage-card-left span {
+  font-size: 0.8rem;
+  color: #64748B;
+}
+
+.msme-stage-cta {
+  background: #059669;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.msme-stage-cta:hover {
+  background: #047857;
+  transform: translateY(-1px);
+}
+
+/* --- 3. Animated Connecting Timeline (#process) --- */
+.msme-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+/* Horizontal Static Connector Track + Animated Energy Beam (Desktop) */
+.msme-timeline::before {
+  content: '';
+  position: absolute;
+  top: 29px;
+  left: 24px;
+  right: 22%;
+  height: 3px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  z-index: 0;
+}
+
+.msme-timeline::after {
+  content: '';
+  position: absolute;
+  top: 29px;
+  left: 24px;
+  width: 72%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #059669 0%, #34D399 50%, #059669 100%);
+  background-size: 200% 100%;
+  transform-origin: left center;
+  animation: msmeFlowLine 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes msmeFlowLine {
+  0% { transform: scaleX(0.08); background-position: 0% 50%; opacity: 0.7; }
+  55% { transform: scaleX(1); background-position: 100% 50%; opacity: 1; }
+  85% { transform: scaleX(1); opacity: 0.85; }
+  100% { transform: scaleX(0.08); opacity: 0.7; }
+}
+
+.msme-timeline-step {
+  position: relative;
+  z-index: 2;
+  padding-top: 6px;
+}
+
+.msme-tl-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #059669;
+  color: #059669;
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 16px -8px rgba(5, 150, 105, 0.35);
+  animation: msmeStepPulse 4s ease-in-out infinite;
+}
+
+.msme-timeline-step:nth-child(2) .msme-tl-num { animation-delay: 0.7s; }
+.msme-timeline-step:nth-child(3) .msme-tl-num { animation-delay: 1.4s; }
+.msme-timeline-step:nth-child(4) .msme-tl-num { animation-delay: 2.1s; }
+
+@keyframes msmeStepPulse {
+  0%, 100% { background: #FFFFFF; color: #059669; transform: scale(1); }
+  20%, 35% { background: #059669; color: #FFFFFF; transform: scale(1.08); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.16); }
+}
+
+.msme-timeline-step h3 {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 8px;
+}
+
+.msme-timeline-step p {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- 4. Unified Clean Classification Matrix (#eligibility) --- */
+.msme-matrix-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.14);
+}
+
+.msme-matrix-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.msme-matrix-col {
+  padding: 34px 30px;
+  border-right: 1px solid #EEF2F7;
+  transition: background 0.2s ease;
+}
+
+.msme-matrix-col:last-child {
+  border-right: none;
+}
+
+.msme-matrix-col.is-highlight {
+  background: #F6FBF8;
+}
+
+.msme-matrix-col:hover {
+  background: #F3FAF6;
+}
+
+.msme-matrix-tag {
+  display: inline-block;
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 700;
+  color: #065F46;
+  background: #ECFDF5;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.msme-matrix-col h3 {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 20px;
+}
+
+.msme-matrix-stat {
+  margin-bottom: 14px;
+}
+
+.msme-matrix-stat span {
+  display: block;
+  font-size: 0.78rem;
+  color: #64748B;
+  margin-bottom: 2px;
+}
+
+.msme-matrix-stat strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0F294A;
+}
+
+.msme-matrix-footer {
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.msme-matrix-footer strong {
+  color: #0F294A;
+}
+
+/* --- 5. Contrasting Navy Offer Centerpiece (#packages) --- */
+.msme-offer-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 52px;
+  align-items: center;
+}
+
+.msme-offer-navy {
+  background: linear-gradient(145deg, #0B1B33 0%, #102B52 100%);
+  color: #FFFFFF;
+  border-radius: 24px;
+  padding: 40px 38px;
+  box-shadow: 0 28px 56px -22px rgba(11, 27, 51, 0.45);
+}
+
+.msme-offer-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6EE7B7;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.msme-offer-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.msme-offer-top h3 {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 4px;
+}
+
+.msme-offer-top p {
+  font-size: 0.86rem;
+  color: #CBD5E1;
+  margin: 0;
+}
+
+.msme-offer-price-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.msme-offer-price-box .old {
+  display: block;
+  font-size: 0.86rem;
+  color: #94A3B8;
+  text-decoration: line-through;
+}
+
+.msme-offer-price-box .now {
+  font-size: 2.15rem;
+  font-weight: 800;
+  color: #6EE7B7;
+  line-height: 1.05;
+}
+
+.msme-offer-price-box .gst {
+  display: block;
+  font-size: 0.72rem;
+  color: #CBD5E1;
+}
+
+.msme-offer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msme-offer-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.94rem;
+  color: #E2E8F0;
+  line-height: 1.5;
+}
+
+.msme-offer-list i {
+  color: #34D399;
+  font-size: 1.15rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.msme-offer-list li.is-pocket-ca {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #FFFFFF;
+}
+
+.msme-pocket-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.22);
+  color: #6EE7B7;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.msme-offer-btn {
+  width: 100%;
+  background: #10B981;
+  color: #052E16;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 24px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.msme-offer-btn:hover {
+  background: #34D399;
+  transform: translateY(-1px);
+}
+
+.msme-assurance-col h3 {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 22px;
+}
+
+.msme-assurance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.msme-assurance-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.msme-assurance-item .msme-assurance-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ECFDF5;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.18rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.msme-assurance-icon i {
+  display: block;
+  line-height: 1;
+}
+
+.msme-assurance-item strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0F294A;
+  margin-bottom: 3px;
+}
+
+.msme-assurance-item > div > span {
+  display: block;
+  font-size: 0.87rem;
+  color: #475569;
+  line-height: 1.54;
+}
+
+/* --- 6. Dedicated Verified Founder Reviews Section (#reviews) --- */
+.msme-reviews-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.msme-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.msme-rev-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.msme-rev-card:hover {
+  transform: translateY(-3px);
+  border-color: #CBD5E1;
+  box-shadow: 0 18px 36px -18px rgba(15, 23, 42, 0.14);
+}
+
+.msme-rev-stars {
+  color: #F59E0B;
+  font-size: 0.94rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.08em;
+}
+
+.msme-rev-text {
+  font-size: 0.92rem;
+  color: #1E293B;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.msme-rev-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.msme-rev-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0F294A;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.msme-rev-author strong {
+  display: block;
+  font-size: 0.87rem;
+  color: #0F172A;
+}
+
+.msme-rev-author > div > span {
+  display: block;
+  font-size: 0.77rem;
+  color: #64748B;
+}
+
+/* --- 7. Swiss Hairline FAQs & Closing Band (#faq) --- */
+.msme-faq-wrap {
+  max-width: 780px;
+  margin: 0 auto 72px;
+}
+
+.msme-faq-wrap .accordion {
+  border: none;
+  border-bottom: 1px solid #E2E8F0;
+  border-radius: 0;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.msme-faq-wrap .accordion:first-child {
+  border-top: 1px solid #E2E8F0;
+}
+
+.msme-faq-wrap .accordion-trigger {
+  padding: 22px 8px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.msme-faq-wrap .accordion-body-inner {
+  padding: 0 8px 22px;
+  padding-top: 4px;
+  border-top: none;
+  font-size: 0.94rem;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.msme-closing-band {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 50px 32px;
+  background: #F4FAF6;
+  border: 1px solid #CFE7DA;
+  border-radius: 24px;
+}
+
+.msme-closing-band h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 10px;
+}
+
+.msme-closing-band p {
+  font-size: 0.98rem;
+  color: #475569;
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.msme-closing-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.msme-btn-solid {
+  background: #059669;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 11px;
+  padding: 14px 24px;
+  font-family: inherit;
+  font-size: 0.91rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.msme-btn-solid:hover {
+  background: #047857;
+  transform: translateY(-1px);
+}
+
+.msme-btn-outline {
+  background: #FFFFFF;
+  color: #0F294A;
+  border: 1px solid #CBD5E1;
+  border-radius: 11px;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-size: 0.89rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.16s ease;
+}
+
+.msme-btn-outline:hover {
+  border-color: #0F294A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msme-timeline::after,
+  .msme-tl-num,
+  .msme-live-dot,
+  .msme-cta-shimmer::after,
+  .msme-hero-head,
+  .msme-hero-proof,
+  .msme-hero-card {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   2. DEDICATED POST-OTP APPLICATION PAGE (msme-application.html)
+      - Modern clean SaaS form look on Steps 1 & 2
+      - Official Minimal Udyam Certificate look on Step 3 (Review)
+   ============================================================ */
+.msme-app-workspace {
+  padding: 28px 0 68px;
+  background: var(--msme-soft);
+  min-height: calc(100vh - 150px);
+}
+
+.msme-app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  transition: max-width 0.2s ease;
+}
+
+.msme-app-shell.is-review-mode {
+  max-width: 860px;
+}
+
+/* Modern Form Card (Steps 1 & 2) */
+.msme-form-card {
+  background: #FFFFFF;
+  border: 1px solid var(--msme-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+/* Clean Top Bar inside Form Card (Replaces bulky post-OTP page heading) */
+.msme-form-topbar {
+  padding: 14px 22px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--msme-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.msme-step-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.msme-step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.msme-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: #475569;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msme-step-chip.active {
+  color: var(--msme-navy);
+  font-weight: 700;
+}
+
+.msme-step-chip.active .msme-step-num {
+  background: var(--msme-navy);
+  color: #FFFFFF;
+}
+
+.msme-step-chip.done {
+  color: var(--msme-emerald);
+}
+
+.msme-step-chip.done .msme-step-num {
+  background: var(--msme-emerald);
+  color: #FFFFFF;
+}
+
+.msme-verified-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #065F46;
+  background: var(--msme-emerald-tint);
+  border: 1px solid #A7F3D0;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.msme-app-edit-btn {
+  background: none;
+  border: none;
+  color: var(--msme-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0 0 0 4px;
+}
+
+.msme-contact-inline {
+  display: none;
+  padding: 12px 22px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--msme-border);
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+}
+
+.msme-contact-inline.show {
+  display: grid;
+}
+
+.msme-sheet-body {
+  padding: 24px;
+}
+
+.msme-stage-pane {
+  display: none;
+}
+
+.msme-stage-pane.active {
+  display: block;
+  animation: msmeFadeIn 0.2s ease;
+}
+
+@keyframes msmeFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msme-stage-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.msme-stage-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--msme-ink);
+  margin: 0 0 3px;
+}
+
+.msme-stage-sub {
+  font-size: 0.82rem;
+  color: var(--msme-muted);
+  margin: 0;
+}
+
+.msme-helper-link {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.msme-helper-link:hover {
+  background: #E2E8F0;
+}
+
+/* Modern Inputs & Tactile Choice Cards */
+.msme-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.msme-form-full {
+  grid-column: 1 / -1;
+}
+
+.msme-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.msme-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.msme-label .req {
+  color: #DC2626;
+}
+
+.msme-label .opt {
+  font-weight: 400;
   color: #64748B;
 }
 
 .msme-input,
 .msme-select {
-  height: 46px;
-  padding: 0 14px;
-  border: 1.5px solid #CBD5E1;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  color: #0F172A;
-  background: #FFFFFF;
-  font-family: inherit;
   width: 100%;
   box-sizing: border-box;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  height: 44px;
+  padding: 0 13px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--msme-ink);
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .msme-input:focus,
 .msme-select:focus {
   outline: none;
-  border-color: #059669;
+  border-color: var(--msme-emerald);
   box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
 }
 
-.msme-field-group.has-error .msme-input,
-.msme-field-group.has-error .msme-select,
-.msme-field-group.has-error .msme-phone-box {
-  border-color: #EF4444;
+.msme-input.has-error,
+.msme-select.has-error {
+  border-color: #DC2626;
+  background: #FEF2F2;
 }
 
-.msme-field-error {
-  display: none;
-  font-size: 0.75rem;
-  color: #DC2626;
-  font-weight: 500;
+.msme-choice-block {
+  margin-bottom: 18px;
 }
 
-.msme-field-group.has-error .msme-field-error {
-  display: block;
-}
-
-.msme-phone-box {
-  display: flex;
-  border: 1.5px solid #CBD5E1;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #FFFFFF;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.msme-phone-box:focus-within {
-  border-color: #059669;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
-}
-
-.msme-phone-code {
-  padding: 0 12px;
-  background: #F8FAFC;
-  border-right: 1px solid #E2E8F0;
-  display: flex;
-  align-items: center;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #334155;
-  flex-shrink: 0;
-}
-
-.msme-phone-box .msme-input {
-  border: none;
-  border-radius: 0;
-}
-
-.msme-phone-box .msme-input:focus {
-  box-shadow: none;
-}
-
-/* Tactile Segmented Pills for Major Activity */
-.msme-activity-pills {
+.msme-choice-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
 }
 
-.msme-activity-pill {
-  padding: 10px 8px;
+.msme-choice-card {
   border: 1.5px solid #CBD5E1;
   border-radius: 10px;
+  padding: 14px 15px;
   background: #FFFFFF;
   cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 4px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #475569;
-  transition: all 0.2s ease;
-  font-family: inherit;
 }
 
-.msme-activity-pill i {
-  font-size: 18px;
-  color: #64748B;
-}
-
-.msme-activity-pill:hover {
+.msme-choice-card:hover {
   border-color: #94A3B8;
   background: #F8FAFC;
 }
 
-.msme-activity-pill.selected {
-  border-color: #059669;
+.msme-choice-card.selected {
+  border-color: var(--msme-emerald);
   background: #ECFDF5;
-  color: #065F46;
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
 }
 
-.msme-activity-pill.selected i {
-  color: #059669;
-}
-
-/* Reassurance Helper Note */
-.msme-smooth-note {
+.msme-choice-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 0.78rem;
-  color: #475569;
-  line-height: 1.45;
-}
-
-.msme-smooth-note i {
-  color: #059669;
-  font-size: 16px;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-/* Action Buttons */
-.msme-step-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.msme-btn-back {
-  height: 48px;
-  padding: 0 16px;
-  border-radius: 11px;
-  border: 1.5px solid #CBD5E1;
-  background: #FFFFFF;
-  color: #334155;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  cursor: pointer;
+  color: var(--msme-ink);
+}
+
+.msme-choice-radio {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2px solid #94A3B8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   flex-shrink: 0;
-  font-family: inherit;
 }
 
-.msme-btn-back:hover {
+.msme-choice-card.selected .msme-choice-radio {
+  border-color: var(--msme-emerald);
+}
+
+.msme-choice-card.selected .msme-choice-radio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--msme-emerald);
+}
+
+.msme-choice-desc {
+  font-size: 0.78rem;
+  color: var(--msme-muted);
+  line-height: 1.4;
+}
+
+.msme-conditional-box {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 14px;
   background: #F8FAFC;
-  border-color: #94A3B8;
+  border: 1px dashed #94A3B8;
+  border-radius: 8px;
+}
+
+.msme-conditional-box.show {
+  display: block;
+}
+
+/* Segmented Pill Controls */
+.msme-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.msme-pill-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.msme-pill-btn:hover {
+  border-color: var(--msme-navy);
+}
+
+.msme-pill-btn.active {
+  background: var(--msme-navy);
+  border-color: var(--msme-navy);
+  color: #FFFFFF;
+}
+
+.msme-nic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.msme-nic-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  cursor: pointer;
+}
+
+.msme-nic-chip:hover {
+  background: #ECFDF5;
+  border-color: var(--msme-emerald);
+  color: var(--msme-emerald-hover);
+}
+
+.msme-address-box {
+  border: 1px solid var(--msme-border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #FCFDFE;
+  margin-top: 4px;
+}
+
+.msme-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.msme-address-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.msme-error-msg {
+  font-size: 0.8rem;
+  color: #DC2626;
+  font-weight: 600;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+.msme-btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
 }
 
 .msme-btn-primary {
-  height: 50px;
-  flex: 1;
   width: 100%;
-  border-radius: 11px;
+  height: 46px;
   border: none;
-  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  border-radius: 10px;
+  background: var(--msme-emerald);
   color: #FFFFFF;
   font-size: 0.94rem;
   font-weight: 700;
@@ -621,731 +1651,927 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  font-family: inherit;
+  transition: background 0.15s ease;
 }
 
 .msme-btn-primary:hover {
-  background: linear-gradient(135deg, #047857 0%, #059669 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(5, 150, 105, 0.36);
+  background: var(--msme-emerald-hover);
 }
 
-.msme-form-trust-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding-top: 12px;
-  margin-top: 4px;
-  border-top: 1px solid #F1F5F9;
-  font-size: 0.74rem;
-  color: #64748B;
-  flex-wrap: wrap;
-}
-
-.msme-form-trust-row span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.msme-form-trust-row i {
-  color: #059669;
-}
-
-/* ── 4. Metrics & Quick Stats Bar ── */
-.msme-stats-strip {
-  background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
-  padding: 24px 0;
-}
-
-.msme-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.msme-stat-box {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 6px 10px;
-}
-
-.msme-stat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: #ECFDF5;
-  color: #059669;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-.msme-stat-val {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #0B2545;
-  line-height: 1.2;
-}
-
-.msme-stat-lbl {
-  font-size: 0.78rem;
-  color: #64748B;
-  font-weight: 500;
-}
-
-/* ── 5. Shared Clean Sections ── */
-.msme-section {
-  padding: 76px 0;
-  border-bottom: 1px solid #E2E8F0;
-}
-
-.msme-section.bg-slate {
-  background: #F8FAFC;
-}
-
-.msme-sec-head {
-  text-align: center;
-  max-width: 660px;
-  margin: 0 auto 44px;
-}
-
-.msme-sec-kicker {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #059669;
-  margin-bottom: 8px;
-}
-
-.msme-sec-title {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #0B2545;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
-  margin: 0 0 10px;
-}
-
-.msme-sec-sub {
-  font-size: 0.98rem;
-  color: #64748B;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* ── 6. Benefits Grid (4 Minimal Cards) ── */
-.msme-benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.msme-benefit-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 18px;
-  padding: 28px;
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.msme-benefit-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.08);
-}
-
-.msme-benefit-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: #ECFDF5;
-  color: #059669;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  flex-shrink: 0;
-}
-
-.msme-benefit-body h3 {
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: #0B2545;
-  margin: 0 0 6px;
-}
-
-.msme-benefit-body p {
-  font-size: 0.9rem;
-  color: #475569;
-  line-height: 1.58;
-  margin: 0 0 10px;
-}
-
-.msme-benefit-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #059669;
-  background: #F0FDF4;
-  padding: 3px 9px;
-  border-radius: 6px;
-}
-
-/* ── 7. Data Smoothness Split ("What You Need vs What We Handle") ── */
-.msme-smooth-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-.msme-smooth-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 18px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.msme-smooth-card.we-handle {
-  background: #0B2545;
-  border-color: #0B2545;
-  color: #FFFFFF;
-}
-
-.msme-smooth-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #059669;
-}
-
-.msme-smooth-card.we-handle .msme-smooth-badge {
-  color: #34D399;
-}
-
-.msme-smooth-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #0B2545;
-  margin: 0;
-}
-
-.msme-smooth-card.we-handle .msme-smooth-title {
-  color: #FFFFFF;
-}
-
-.msme-smooth-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.msme-smooth-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.92rem;
-  color: #334155;
-}
-
-.msme-smooth-card.we-handle .msme-smooth-list li {
-  color: #E2E8F0;
-}
-
-.msme-smooth-list li i {
-  color: #059669;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.msme-smooth-card.we-handle .msme-smooth-list li i {
-  color: #34D399;
-}
-
-/* ── 8. Statutory Classification Criteria Strip ── */
-.msme-criteria-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.msme-tier-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.msme-tier-card.popular {
-  border-color: #10B981;
-  background: #F0FDF4;
-}
-
-.msme-tier-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.msme-tier-head h3 {
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: #0B2545;
-  margin: 0;
-}
-
-.msme-tier-pill {
-  font-size: 0.7rem;
-  font-weight: 700;
-  background: #E2E8F0;
-  color: #334155;
-  padding: 3px 8px;
-  border-radius: 6px;
-}
-
-.msme-tier-card.popular .msme-tier-pill {
-  background: #DCFCE7;
-  color: #15803D;
-}
-
-.msme-tier-limits {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  border-top: 1px solid #E2E8F0;
-  padding-top: 14px;
-}
-
-.msme-limit-col span {
-  display: block;
-  font-size: 0.74rem;
-  color: #64748B;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.msme-limit-col strong {
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: #0B2545;
-}
-
-.msme-export-note {
-  text-align: center;
-  margin-top: 28px;
-  font-size: 0.85rem;
-  color: #475569;
-  background: #FFFFFF;
-  border: 1px dashed #CBD5E1;
-  padding: 12px 18px;
+.msme-btn-secondary {
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid #CBD5E1;
   border-radius: 10px;
-}
-
-.msme-export-note strong {
-  color: #059669;
-}
-
-/* ── 9. Single Crystal-Clear Offer Card (NO 2-Option Confusion!) ── */
-.msme-single-offer-card {
-  max-width: 880px;
-  margin: 0 auto;
   background: #FFFFFF;
-  border: 2px solid #059669;
-  border-radius: 24px;
-  box-shadow: 0 20px 44px -10px rgba(5, 150, 105, 0.16);
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  overflow: hidden;
-}
-
-.msme-offer-left {
-  background: linear-gradient(160deg, #0B2545 0%, #10325C 100%);
-  color: #FFFFFF;
-  padding: 38px 34px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.msme-offer-tag {
-  display: inline-block;
-  background: rgba(16, 185, 129, 0.2);
-  border: 1px solid rgba(52, 211, 153, 0.4);
-  color: #34D399;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  width: fit-content;
-}
-
-.msme-offer-price-wrap {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.msme-offer-price {
-  font-size: 3rem;
-  font-weight: 900;
-  color: #FFFFFF;
-  line-height: 1;
-}
-
-.msme-offer-was {
-  font-size: 1.25rem;
-  color: #94A3B8;
-  text-decoration: line-through;
-}
-
-.msme-offer-sub {
-  font-size: 0.84rem;
-  color: #CBD5E1;
-  line-height: 1.5;
-}
-
-.msme-offer-guarantee {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: #34D399;
+  color: #334155;
+  font-size: 0.86rem;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.07);
-  padding: 10px 12px;
-  border-radius: 10px;
-}
-
-.msme-offer-right {
-  padding: 38px 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.msme-offer-right h3 {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #0B2545;
-  margin: 0;
-}
-
-.msme-offer-features {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.msme-offer-features li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  color: #334155;
-  font-weight: 500;
-}
-
-.msme-offer-features li i {
-  color: #059669;
-  font-size: 17px;
-  flex-shrink: 0;
-}
-
-.msme-offer-cta {
-  height: 50px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
-  color: #FFFFFF;
-  font-size: 0.96rem;
-  font-weight: 700;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.25);
-  transition: transform 0.2s ease;
-  margin-top: auto;
-}
-
-.msme-offer-cta:hover {
-  transform: translateY(-1px);
-  background: linear-gradient(135deg, #047857 0%, #059669 100%);
-}
-
-/* ── 10. Concise Reviews & FAQs ── */
-.msme-reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.msme-review-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.msme-review-stars {
-  color: #F59E0B;
-  font-size: 0.9rem;
-  display: flex;
-  gap: 2px;
-}
-
-.msme-review-quote {
-  font-size: 0.88rem;
-  color: #334155;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.msme-review-author {
-  margin-top: auto;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #0B2545;
-}
-
-.msme-review-author span {
-  display: block;
-  font-weight: 500;
-  color: #64748B;
-  font-size: 0.75rem;
-}
-
-/* FAQ Accordion */
-.msme-faq-list {
-  max-width: 760px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.msme-faq-item {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.msme-faq-trigger {
-  width: 100%;
-  padding: 18px 22px;
-  background: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-align: left;
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #0B2545;
   cursor: pointer;
-  gap: 14px;
-}
-
-.msme-faq-trigger i {
-  color: #64748B;
-  transition: transform 0.25s ease;
-  flex-shrink: 0;
-}
-
-.msme-faq-item.active .msme-faq-trigger i {
-  transform: rotate(180deg);
-  color: #059669;
-}
-
-.msme-faq-body {
-  display: none;
-  padding: 0 22px 18px;
-  font-size: 0.9rem;
-  color: #475569;
-  line-height: 1.65;
-}
-
-.msme-faq-item.active .msme-faq-body {
-  display: block;
-}
-
-/* ── 11. Floating Bottom Conversion Pill ── */
-.msme-bottom-bar {
-  position: fixed;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%) translateY(130px);
-  background: #0B2545;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 9999px;
-  padding: 8px 14px 8px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-  z-index: 999;
-  max-width: 500px;
-  width: calc(100% - 32px);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-}
-
-.msme-bottom-bar.visible {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.msme-bottom-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.msme-bottom-title {
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
-.msme-bottom-price {
-  background: #059669;
-  color: #FFFFFF;
-  font-size: 0.78rem;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 6px;
-}
-
-.msme-bottom-btn {
-  background: #10B981;
-  color: #FFFFFF;
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 8px 16px;
-  border-radius: 9999px;
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+}
+
+.msme-btn-secondary:hover {
+  background: #F8FAFC;
+}
+
+/* ============================================================
+   3. STEP 3 ONLY: OFFICIAL MINIMAL UDYAM CERTIFICATE REVIEW
+   ============================================================ */
+.udyam-edit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.udyam-edit-link {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--msme-navy);
+  cursor: pointer;
+}
+
+.udyam-edit-link:hover {
+  background: #F8FAFC;
+  border-color: var(--msme-navy);
+}
+
+.udyam-review-paper {
+  position: relative;
+  border: 1.5px solid #1E293B;
+  background: #FFFFFF;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.udyam-demo-banner {
+  background: #FEF3C7;
+  border-bottom: 1px solid #F59E0B;
+  color: #92400E;
+  padding: 9px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.udyam-demo-banner strong {
+  color: #78350F;
+}
+
+.udyam-demo-watermark {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  font-size: clamp(1.35rem, 3.8vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: rgba(220, 38, 38, 0.14);
+  border: 3px dashed rgba(220, 38, 38, 0.22);
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 12;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.udyam-review-meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 14px;
+  font-size: 0.68rem;
+  color: #1E293B;
+  border-bottom: 1px solid #CBD5E1;
+  background: #FFFFFF;
+}
+
+.udyam-print-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 14px;
+  font-size: 0.65rem;
+  color: #334155;
+  border-top: 1px solid #CBD5E1;
+  background: #FFFFFF;
+}
+
+.udyam-urn-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #334155;
+}
+
+.udyam-demo-chip {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.udyam-filing-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 9px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--msme-border);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.msme-trust-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-left: 3px solid var(--msme-emerald);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #334155;
+}
+
+.msme-trust-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msme-trust-row i {
+  color: var(--msme-emerald);
   flex-shrink: 0;
 }
 
-.msme-bottom-btn:hover {
-  background: #059669;
+/* Sticky Payment Bar visible ONLY on Step 3 Review Page */
+.msme-app-workspace.has-sticky-review {
+  padding-bottom: 112px;
 }
 
-/* ── 12. Responsive Design ── */
+.msme-review-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-top: 1.5px solid #CBD5E1;
+  box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.12);
+  padding: 12px 18px;
+  z-index: 950;
+  display: none;
+}
+
+.msme-review-sticky-bar.is-visible {
+  display: block;
+}
+
+.msme-review-sticky-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.msme-sticky-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.msme-sticky-price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.msme-sticky-old {
+  font-size: 0.92rem;
+  color: #94A3B8;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.msme-sticky-now {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--msme-ink);
+}
+
+.msme-sticky-off {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+.msme-sticky-note {
+  font-size: 0.74rem;
+  color: var(--msme-muted);
+}
+
+.msme-sticky-pay-btn {
+  height: 46px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 10px;
+  background: var(--msme-emerald);
+  color: #FFFFFF;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.msme-sticky-pay-btn:hover {
+  background: var(--msme-emerald-hover);
+}
+
+.udyam-banner-bar {
+  background-color: var(--udyam-indigo);
+  background-image:
+    radial-gradient(circle at 18% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+    repeating-linear-gradient(60deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-60deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 16px);
+  color: #FFFFFF;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.udyam-banner-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.udyam-banner-center {
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.udyam-banner-hindi {
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+  display: block;
+}
+
+.udyam-banner-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 1px 0 0;
+}
+
+.udyam-banner-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.udyam-logo-txt {
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #FFFFFF;
+}
+
+.udyam-logo-sub {
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.udyam-review-inner {
+  padding: 18px 20px 20px;
+  position: relative;
+}
+
+.udyam-sheet-heading {
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #0F172A;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+.udyam-cert-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.udyam-cert-table > tbody > tr > th,
+.udyam-cert-table > tbody > tr > td {
+  padding: 8px 6px;
+  vertical-align: top;
+  border-bottom: 1px solid #F1F5F9;
+  text-align: left;
+}
+
+.udyam-cert-table > tbody > tr:last-child > th,
+.udyam-cert-table > tbody > tr:last-child > td {
+  border-bottom: none;
+}
+
+.udyam-cert-table > tbody > tr > th {
+  width: 34%;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #0F172A;
+  text-transform: uppercase;
+  padding-top: 10px;
+}
+
+.udyam-subgrid-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.udyam-subgrid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+}
+
+.udyam-subgrid th,
+.udyam-subgrid td {
+  border: 1px solid #475569;
+  padding: 5px 8px;
+  text-align: left;
+  color: #0F172A;
+}
+
+.udyam-subgrid th.is-label {
+  background: #F8FAFC;
+  font-weight: 700;
+  width: 24%;
+}
+
+.udyam-subgrid.is-tan thead th {
+  background: var(--udyam-tan);
+  color: #0F172A;
+  font-weight: 700;
+  text-align: center;
+}
+
+.udyam-subgrid.is-tan tbody td {
+  text-align: center;
+  font-weight: 700;
+}
+
+.udyam-activity-pill {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: var(--udyam-red);
+  border-radius: 2px;
+}
+
+.udyam-activity-pill.is-manufacturing {
+  background: #0B34D1;
+}
+
+.udyam-activity-pill.is-manufacturing .udyam-act-main {
+  color: #FEF08A;
+}
+
+.udyam-activity-pill.is-services {
+  background: #047857;
+}
+
+.udyam-activity-pill.is-services .udyam-act-main {
+  color: #FEF08A;
+}
+
+.udyam-activity-pill.is-trading {
+  background: #ED1C24;
+}
+
+.udyam-act-main {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.udyam-activity-pill.is-trading .udyam-act-main {
+  color: #FDE047;
+}
+
+.udyam-footnote-block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #CBD5E1;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: #1E293B;
+}
+
+.udyam-footnote-block p {
+  margin: 0 0 6px;
+}
+
+.udyam-footnote-disclaimer {
+  text-align: center;
+  color: #475569;
+  font-size: 0.66rem;
+}
+
+.udyam-footnote-disclaimer span {
+  color: #DC2626;
+}
+
+.msme-ssl-note {
+  margin-top: 14px;
+  padding: 9px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--msme-border);
+  border-radius: 8px;
+  font-size: 0.76rem;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msme-ssl-note i {
+  color: var(--msme-emerald);
+  flex-shrink: 0;
+}
+
+.udyam-act-sub {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+.msme-ca-gift-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-left: 3px solid #059669;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: #065F46;
+}
+
+.msme-ca-gift-note i {
+  color: #059669;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.msme-decl-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.45;
+  padding: 12px 14px;
+  background: var(--msme-soft);
+  border: 1px solid var(--msme-border);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   4. RESPONSIVE MOBILE RULES (Landing & Post-OTP Form)
+   ============================================================ */
 @media (max-width: 992px) {
-  .msme-hero-grid {
+  .msme-hero-wrap {
     grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-areas:
+      "head"
+      "form"
+      "proof";
+    gap: 20px;
   }
-  .msme-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .msme-benefits-grid {
-    grid-template-columns: 1fr;
-  }
-  .msme-smooth-grid {
-    grid-template-columns: 1fr;
-  }
-  .msme-criteria-row {
-    grid-template-columns: 1fr;
-  }
-  .msme-single-offer-card {
-    grid-template-columns: 1fr;
-  }
+  .msme-spotlight-grid,
+  .msme-offer-split,
+  .msme-matrix-cols,
   .msme-reviews-grid {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
+  .msme-matrix-col {
+    border-right: none;
+    border-bottom: 1px solid #EEF2F7;
+  }
+  .msme-matrix-col:last-child {
+    border-bottom: none;
+  }
+  /* Vertical Connecting Animation on Tablet/Mobile */
+  .msme-timeline {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-left: 62px;
+  }
+  .msme-timeline::before {
+    top: 24px;
+    bottom: 88px;
+    left: 22px;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+  .msme-timeline::after {
+    top: 24px;
+    left: 22px;
+    width: 3px;
+    height: calc(100% - 112px);
+    background: linear-gradient(180deg, #059669 0%, #34D399 50%, #059669 100%);
+    transform-origin: top center;
+    animation: msmeFlowLineVert 4s ease-in-out infinite;
+  }
+  .msme-timeline-step {
+    padding-top: 0;
+  }
+  .msme-tl-num {
+    position: absolute;
+    left: -62px;
+    top: 0;
+    margin-bottom: 0;
+  }
+}
+
+@keyframes msmeFlowLineVert {
+  0% { transform: scaleY(0.1); opacity: 0.7; }
+  55% { transform: scaleY(1); opacity: 1; }
+  85% { transform: scaleY(1); opacity: 0.85; }
+  100% { transform: scaleY(0.1); opacity: 0.7; }
 }
 
 @media (max-width: 640px) {
+  body.msme-clean-page .msme-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
   .msme-hero {
-    padding: 28px 0 48px;
+    padding: clamp(8px, 1.3vh, 14px) 0 42px;
+  }
+  .msme-hero-wrap {
+    gap: clamp(8px, 1.1vh, 12px);
+  }
+  .msme-hero-head {
+    padding-top: 0;
+  }
+  .msme-hero-kicker {
+    font-size: 0.66rem;
+    padding: 3px 9px;
+    margin-bottom: 5px;
   }
   .msme-hero-h1 {
-    font-size: 1.95rem;
+    font-size: clamp(1.72rem, 7vw, 1.96rem);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .msme-hero-lead {
+    font-size: 0.79rem;
+    line-height: 1.34;
+  }
+  .msme-hero-card {
+    padding: clamp(10px, 1.5vh, 14px) 15px clamp(9px, 1.3vh, 12px);
+    border-radius: 16px;
+  }
+  .msme-card-head {
+    margin-bottom: 6px;
+  }
+  .msme-card-head h2 {
+    font-size: 0.96rem;
+  }
+  .msme-card-sub {
+    font-size: 0.7rem;
+  }
+  .msme-mode-switch {
+    margin-bottom: clamp(6px, 0.9vh, 9px);
+  }
+  .msme-mode-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+  .msme-hero-card .srv-form {
+    gap: clamp(4px, 0.7vh, 7px);
+  }
+  .msme-hero-card .srv-form-group {
+    gap: 2px;
+    margin-bottom: 0;
+  }
+  .msme-hero-card .srv-form-label {
+    font-size: 0.69rem;
+  }
+  .msme-hero-card .srv-form-input,
+  .msme-hero-card .srv-form-select {
+    height: clamp(31px, 4.1vh, 36px);
+    font-size: 0.82rem;
+    padding: 4px 10px;
+  }
+  .msme-hero-card .srv-consent-row {
+    margin: 1px 0;
+    font-size: 0.69rem;
+  }
+  .msme-cta-shimmer {
+    min-height: clamp(36px, 4.8vh, 42px);
+    font-size: 0.85rem;
+  }
+  .msme-form-perks {
+    margin-top: clamp(6px, 0.9vh, 9px);
+    padding-top: clamp(6px, 0.8vh, 8px);
+    gap: 5px 10px;
+    font-size: 0.65rem;
+  }
+  .msme-hero-metrics-grid {
+    gap: 10px;
+  }
+  .msme-hm-card {
+    padding: 13px 14px;
+  }
+  .msme-hm-card strong {
+    font-size: 1.08rem;
+  }
+  .msme-hero-reassure-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 13px 14px;
+    gap: 8px 10px;
+  }
+  .msme-hero-reassure-item {
+    font-size: 0.77rem;
   }
   .msme-section {
-    padding: 52px 0;
+    padding: 60px 0;
   }
-  .msme-sec-title {
-    font-size: 1.65rem;
+  .msme-sec-head {
+    margin-bottom: 30px;
   }
-  .msme-stats-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .msme-benefit-tab {
+    padding: 14px 16px;
   }
-  .msme-form-inner {
-    padding: 22px 18px 24px;
+  .msme-spotlight-stage {
+    padding: 24px 20px;
+    min-height: auto;
   }
-  .msme-journey-bar {
-    padding: 12px 14px;
+  .msme-stage-card {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  .msme-mini-text {
-    font-size: 0.62rem;
-  }
-  .msme-activity-pills {
-    grid-template-columns: 1fr;
-  }
-  .msme-activity-pill {
-    flex-direction: row;
+  .msme-stage-cta {
+    width: 100%;
     justify-content: center;
+  }
+  .msme-mid-cta {
+    padding: 20px 18px;
+    margin-top: 28px;
+  }
+  .msme-mid-cta-actions {
+    width: 100%;
+  }
+  .msme-matrix-col {
+    padding: 24px 20px;
+  }
+  .msme-matrix-footer {
+    padding: 18px 20px;
+  }
+  .msme-offer-navy {
+    padding: 26px 20px;
+  }
+  .msme-rev-card {
+    padding: 22px 20px;
+  }
+  .msme-closing-band {
+    padding: 34px 20px;
+  }
+  .msme-btn-solid,
+  .msme-btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+  body.msme-clean-page .footer {
+    padding-bottom: 90px;
+  }
+  /* Dedicated msme-application.html mobile */
+  .msme-app-workspace {
+    padding: 10px 0 36px;
+  }
+  .msme-form-topbar {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .msme-step-crumbs {
+    gap: 8px;
+  }
+  .msme-step-chip {
+    font-size: 0.7rem;
+  }
+  .msme-sheet-body {
+    padding: 16px 14px 18px;
+  }
+  .msme-form-grid,
+  .msme-choice-row,
+  .msme-address-grid,
+  .msme-address-grid-3,
+  .msme-contact-inline {
+    grid-template-columns: 1fr;
+  }
+  .msme-pill-group {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .msme-btn-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .msme-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+  .udyam-banner-bar {
+    padding: 10px 10px;
+    gap: 8px;
+  }
+  .udyam-banner-emblem {
+    width: 26px;
+    height: 26px;
+  }
+  .udyam-logo-sub {
+    display: none;
+  }
+  .udyam-banner-hindi {
+    font-size: 0.56rem;
+  }
+  .udyam-banner-title {
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+  .udyam-print-footer {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 0.58rem;
+    overflow-wrap: anywhere;
+  }
+  .udyam-review-meta {
+    font-size: 0.6rem;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+  }
+  .udyam-review-inner {
+    padding: 12px;
+  }
+  .udyam-cert-table,
+  .udyam-cert-table > tbody,
+  .udyam-cert-table > tbody > tr,
+  .udyam-cert-table > tbody > tr > th,
+  .udyam-cert-table > tbody > tr > td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .udyam-cert-table > tbody > tr {
+    border-bottom: 1px solid var(--msme-border);
+    padding: 6px 0;
+  }
+  .udyam-cert-table > tbody > tr > th,
+  .udyam-cert-table > tbody > tr > td {
+    border-bottom: none;
+    padding: 2px 0;
+  }
+  .udyam-subgrid-wrap {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .udyam-addr-subgrid,
+  .udyam-addr-subgrid > tbody {
+    display: block;
+    width: 100%;
+    border-top: 1px solid #475569;
+    border-left: 1px solid #475569;
+  }
+  .udyam-addr-subgrid tr {
+    display: grid;
+    grid-template-columns: minmax(108px, 40%) minmax(0, 1fr);
+    width: 100%;
+  }
+  .udyam-addr-subgrid th.is-label {
+    width: auto !important;
+    border-top: none;
+    border-left: none;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  .udyam-addr-subgrid td {
+    width: auto !important;
+    border-top: none;
+    border-left: none;
+    overflow-wrap: anywhere;
+  }
+  .udyam-subgrid.is-tan th,
+  .udyam-subgrid.is-tan td {
+    padding: 4px 4px;
+    font-size: 0.65rem;
+  }
+  .udyam-nic-subgrid th,
+  .udyam-nic-subgrid td {
+    padding: 4px 5px;
+    font-size: 0.65rem;
+  }
+  .msme-app-workspace.has-sticky-review {
+    padding-bottom: 92px;
+  }
+  .msme-review-sticky-bar {
     padding: 10px 14px;
   }
-  .msme-offer-left,
-  .msme-offer-right {
-    padding: 28px 22px;
+  .msme-review-sticky-inner {
+    gap: 10px;
   }
-  .msme-bottom-bar {
-    padding: 8px 12px;
-    bottom: 14px;
+  .msme-sticky-now {
+    font-size: 1.15rem;
   }
-  .msme-bottom-title {
-    font-size: 0.76rem;
+  .msme-sticky-note {
+    display: none;
+  }
+  .msme-sticky-pay-btn {
+    padding: 0 16px;
+    height: 42px;
+    font-size: 0.86rem;
   }
   .srv-scroll-top-btn {
-    bottom: 84px !important;
+    bottom: 78px !important;
     right: 14px !important;
   }
 }

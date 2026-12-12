@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" class="t2b-funnel-html">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udyam MSME Application &amp; Demo Certificate | Tax2Biz India</title>
+  <meta name="description" content="Complete quick business details & personal KYC, preview your personalised Demo Udyam Certificate, and pay ₹999 all-inclusive." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css?v=20261210" />
+  <link rel="stylesheet" href="funnel.css?v=20261210m" />
+  <link rel="stylesheet" href="msme.css?v=20261212f" />
+</head>
+<body class="t2b-funnel-page msme-minimal-page" data-service-type="msme">
+
+  <!-- Clean Nav-Free Funnel Header -->
+  <header class="t2b-funnel-header" role="banner">
+    <div class="container">
+      <div class="t2b-funnel-header-inner">
+        <a href="msme-registration.html" class="t2b-funnel-logo" aria-label="Tax2Biz – Back to MSME Registration">
+          <img src="tax2biz.png" alt="Tax2Biz" width="128" height="44" />
+        </a>
+
+        <div class="t2b-funnel-support">
+          <i class="ph-bold ph-lock-key"></i>
+          <span>Bank-Grade 256-Bit SSL</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact 4-Step Funnel Stepper -->
+  <div class="t2b-stepper-wrap" aria-label="Application Progress">
+    <div class="container">
+      <div class="t2b-stepper">
+        <div class="t2b-stepper-line"></div>
+        <div class="t2b-stepper-progress" style="width: calc(38% - 20px);"></div>
+
+        <div class="t2b-step-item completed">
+          <div class="t2b-step-bubble"><i class="ph-bold ph-check"></i></div>
+          <span class="t2b-step-label">OTP Verified</span>
+        </div>
+
+        <div class="t2b-step-item active">
+          <div class="t2b-step-bubble">2</div>
+          <span class="t2b-step-label">Details &amp; Demo Preview</span>
+        </div>
+
+        <div class="t2b-step-item">
+          <div class="t2b-step-bubble">3</div>
+          <span class="t2b-step-label">Pay ₹999</span>
+        </div>
+
+        <div class="t2b-step-item">
+          <div class="t2b-step-bubble">4</div>
+          <span class="t2b-step-label">Certificate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Immediate Form Workspace -->
+  <main class="msme-app-workspace" id="msme-app-top">
+    <div class="container">
+      <div class="msme-app-shell" id="msme-app-shell">
+
+        <div class="msme-form-card" id="msme-form-sheet">
+
+          <!-- Compact Top Bar with 4 Focused Micro-Step Crumbs -->
+          <div class="msme-form-topbar">
+            <div class="msme-step-crumbs" aria-label="Application steps">
+              <div class="msme-step-chip active" id="app-chip-1"><span class="msme-step-num">1</span><span>Udyam &amp; GST</span></div>
+              <div class="msme-step-chip" id="app-chip-2"><span class="msme-step-num">2</span><span>Business</span></div>
+              <div class="msme-step-chip" id="app-chip-3"><span class="msme-step-num">3</span><span>Personal KYC</span></div>
+              <div class="msme-step-chip" id="app-chip-4"><span class="msme-step-num">4</span><span>Certificate</span></div>
+            </div>
+
+            <div class="msme-verified-chip">
+              <i class="ph-bold ph-check-circle" aria-hidden="true"></i>
+              <span id="app-lead-summary">Verified</span>
+              <button type="button" class="msme-app-edit-btn" id="btn-toggle-edit-contact">Edit</button>
+            </div>
+          </div>
+
+          <!-- Inline Contact Editor -->
+          <div class="msme-contact-inline" id="msme-contact-inline">
+            <input type="text" id="inline-name" class="msme-input" placeholder="Full Name *" />
+            <input type="tel" id="inline-phone" class="msme-input" placeholder="10-digit Mobile *" maxlength="10" />
+            <input type="email" id="inline-email" class="msme-input" placeholder="Email Address *" />
+            <button type="button" class="msme-btn-secondary" id="btn-save-inline-contact" style="height:44px;">Save</button>
+          </div>
+
+          <div class="msme-sheet-body">
+
+            <!-- STEP 1: NEW UDYAM VS MIGRATION + GST YES/NO -->
+            <div class="msme-stage-pane active" id="wiz-panel-1">
+              <div class="msme-stage-head">
+                <div>
+                  <h2 class="msme-stage-title" id="step1-greeting">Confirm 2 quick questions</h2>
+                  <p class="msme-stage-sub">Select your registration type and GST status.</p>
+                </div>
+              </div>
+
+              <div class="msme-choice-block">
+                <span class="msme-label">1. New Udyam or Migrate Udyog to Udyam? <span class="req">*</span></span>
+                <div class="msme-choice-row" id="udyam-mode-group">
+                  <button type="button" class="msme-choice-card" data-udyam-mode="New Udyam Registration">
+                    <span class="msme-choice-top">
+                      <span>New Udyam Registration</span>
+                      <span class="msme-choice-radio" aria-hidden="true"></span>
+                    </span>
+                    <span class="msme-choice-desc">Registering for the first time.</span>
+                  </button>
+
+                  <button type="button" class="msme-choice-card" data-udyam-mode="Migrate Udyog Aadhaar (UAM) to Udyam">
+                    <span class="msme-choice-top">
+                      <span>Migrate Udyog to Udyam</span>
+                      <span class="msme-choice-radio" aria-hidden="true"></span>
+                    </span>
+                    <span class="msme-choice-desc">Converting an old UAM certificate.</span>
+                  </button>
+                </div>
+
+                <div class="msme-conditional-box" id="uam-conditional-box">
+                  <div class="msme-field">
+                    <label class="msme-label" for="wiz-uam-number">Old UAM Number <span class="opt">(Optional)</span></label>
+                    <input type="text" id="wiz-uam-number" class="msme-input" placeholder="e.g. GJ22A0045123" maxlength="16" style="text-transform: uppercase;" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="msme-choice-block">
+                <span class="msme-label">2. Do you have GST? <span class="req">*</span></span>
+                <div class="msme-choice-row" id="gst-choice-group">
+                  <button type="button" class="msme-choice-card" data-gst-choice="Yes">
+                    <span class="msme-choice-top">
+                      <span>Yes, I have GST</span>
+                      <span class="msme-choice-radio" aria-hidden="true"></span>
+                    </span>
+                    <span class="msme-choice-desc">Active 15-digit GSTIN.</span>
+                  </button>
+
+                  <button type="button" class="msme-choice-card" data-gst-choice="No">
+                    <span class="msme-choice-top">
+                      <span>No, I don't have GST</span>
+                      <span class="msme-choice-radio" aria-hidden="true"></span>
+                    </span>
+                    <span class="msme-choice-desc">Non-GST / exempt business.</span>
+                  </button>
+                </div>
+
+                <div class="msme-conditional-box" id="gstin-conditional-box">
+                  <div class="msme-field">
+                    <label class="msme-label" for="wiz-gstin">15-Digit GSTIN <span class="opt">(Optional)</span></label>
+                    <input type="text" id="wiz-gstin" class="msme-input" placeholder="e.g. 24AABCU9603R1ZM" maxlength="15" style="text-transform: uppercase;" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="msme-error-msg" id="wiz-err-1" role="alert"></div>
+
+              <div class="msme-btn-row">
+                <button type="button" class="msme-btn-primary" id="btn-wiz-next-1">
+                  <span>Next: Business Details</span>
+                  <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: BUSINESS DETAILS ONLY (NO BUSINESS SECTOR DROPDOWN, LOW FRICTION) -->
+            <div class="msme-stage-pane" id="wiz-panel-2">
+              <div class="msme-stage-head">
+                <div>
+                  <h2 class="msme-stage-title">Business Details</h2>
+                  <p class="msme-stage-sub">Tell us a few quick details about your enterprise.</p>
+                </div>
+                <button type="button" class="msme-helper-link" id="btn-autofill-biz">Auto-Fill Sample</button>
+              </div>
+
+              <div class="msme-form-grid">
+                <div class="msme-field msme-form-full">
+                  <label class="msme-label" for="wiz-biz-name">Enterprise / Business Name <span class="req">*</span></label>
+                  <input type="text" id="wiz-biz-name" class="msme-input" placeholder="e.g. I Khodiyar Fabrication" />
+                </div>
+
+                <div class="msme-field">
+                  <label class="msme-label" for="wiz-org-type">Entity Type <span class="req">*</span></label>
+                  <select id="wiz-org-type" class="msme-select">
+                    <option value="Proprietary">Proprietary</option>
+                    <option value="Partnership">Partnership Firm</option>
+                    <option value="Limited Liability Partnership">LLP</option>
+                    <option value="Private Limited Company">Private Limited Company</option>
+                    <option value="One Person Company">One Person Company (OPC)</option>
+                    <option value="Hindu Undivided Family">HUF / Trust / Society</option>
+                  </select>
+                </div>
+
+                <div class="msme-field">
+                  <label class="msme-label" for="wiz-state">Business State <span class="req">*</span></label>
+                  <select id="wiz-state" class="msme-select">
+                    <option value="">Select State</option>
+                    <option value="Gujarat" data-code="GJ">Gujarat</option>
+                    <option value="Maharashtra" data-code="MH">Maharashtra</option>
+                    <option value="Karnataka" data-code="KA">Karnataka</option>
+                    <option value="Delhi" data-code="DL">Delhi (NCT)</option>
+                    <option value="Tamil Nadu" data-code="TN">Tamil Nadu</option>
+                    <option value="Uttar Pradesh" data-code="UP">Uttar Pradesh</option>
+                    <option value="Haryana" data-code="HR">Haryana</option>
+                    <option value="Telangana" data-code="TS">Telangana</option>
+                    <option value="West Bengal" data-code="WB">West Bengal</option>
+                    <option value="Rajasthan" data-code="RJ">Rajasthan</option>
+                    <option value="Kerala" data-code="KL">Kerala</option>
+                    <option value="Andhra Pradesh" data-code="AP">Andhra Pradesh</option>
+                    <option value="Other" data-code="IN">Other State / UT</option>
+                  </select>
+                </div>
+
+                <div class="msme-field msme-form-full">
+                  <span class="msme-label">Major Activity <span class="req">*</span></span>
+                  <div class="msme-pill-group" id="wiz-act-pills">
+                    <button type="button" class="msme-pill-btn active" data-val="Manufacturing">Manufacturing</button>
+                    <button type="button" class="msme-pill-btn" data-val="Services">Services</button>
+                    <button type="button" class="msme-pill-btn" data-val="Trading">Trading</button>
+                  </div>
+                </div>
+
+                <div class="msme-field msme-form-full">
+                  <span class="msme-label">Enterprise Scale <span class="req">*</span></span>
+                  <div class="msme-pill-group" id="wiz-tier-pills">
+                    <button type="button" class="msme-pill-btn active" data-val="Micro">Micro (≤₹1 Cr Inv)</button>
+                    <button type="button" class="msme-pill-btn" data-val="Small">Small (≤₹10 Cr Inv)</button>
+                    <button type="button" class="msme-pill-btn" data-val="Medium">Medium (≤₹50 Cr Inv)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="msme-error-msg" id="wiz-err-2" role="alert"></div>
+
+              <div class="msme-btn-row">
+                <button type="button" class="msme-btn-secondary" id="btn-wiz-back-2"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Back</button>
+                <button type="button" class="msme-btn-primary" id="btn-wiz-next-2">
+                  <span>Next: Personal KYC</span>
+                  <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: PERSONAL KYC DETAILS (AADHAAR, PAN, SOCIAL CATEGORY — COMMITMENT STEP BEFORE DEMO & PAY) -->
+            <div class="msme-stage-pane" id="wiz-panel-3">
+              <div class="msme-stage-head">
+                <div>
+                  <h2 class="msme-stage-title">Personal &amp; KYC Details</h2>
+                  <p class="msme-stage-sub">Needed to prepare your Demo Certificate Preview &amp; Udyam filing.</p>
+                </div>
+                <button type="button" class="msme-helper-link" id="btn-autofill-kyc">Auto-Fill Sample</button>
+              </div>
+
+              <div class="msme-form-grid">
+                <div class="msme-field">
+                  <label class="msme-label" for="wiz-aadhaar">Aadhaar Number <span class="req">*</span></label>
+                  <input type="tel" id="wiz-aadhaar" class="msme-input" placeholder="12-digit Aadhaar Number" maxlength="12" inputmode="numeric" />
+                </div>
+
+                <div class="msme-field">
+                  <label class="msme-label" for="wiz-pan">PAN Number <span class="req">*</span></label>
+                  <input type="text" id="wiz-pan" class="msme-input" placeholder="ABCDE1234F" maxlength="10" style="text-transform: uppercase;" />
+                </div>
+
+                <div class="msme-field msme-form-full">
+                  <span class="msme-label">Social Category <span class="req">*</span></span>
+                  <div class="msme-pill-group" id="wiz-cat-pills">
+                    <button type="button" class="msme-pill-btn active" data-val="General">General</button>
+                    <button type="button" class="msme-pill-btn" data-val="OBC">OBC</button>
+                    <button type="button" class="msme-pill-btn" data-val="SC">SC</button>
+                    <button type="button" class="msme-pill-btn" data-val="ST">ST</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="msme-ssl-note">
+                <i class="ph-bold ph-lock-key" aria-hidden="true"></i>
+                <span>256-bit SSL encrypted &bull; Prepared securely by Certified Tax2Biz CAs</span>
+              </div>
+
+              <div class="msme-error-msg" id="wiz-err-3" role="alert"></div>
+
+              <div class="msme-btn-row">
+                <button type="button" class="msme-btn-secondary" id="btn-wiz-back-3"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Back</button>
+                <button type="button" class="msme-btn-primary" id="btn-wiz-next-3">
+                  <span>Generate Demo Certificate</span>
+                  <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 4: EXACT 1:1 COPY OF ORIGINAL UDYAM PDF (DEMO PREVIEW + WATERMARK) -->
+            <div class="msme-stage-pane" id="wiz-panel-4">
+              <div class="udyam-edit-bar">
+                <div>
+                  <h2 class="msme-stage-title">Demo Certificate Preview</h2>
+                  <p class="msme-stage-sub">Visual replica using your inputs. Complete ₹999 payment to file &amp; issue your official certificate.</p>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="udyam-edit-link" data-edit-step="1">Edit Udyam &amp; GST</button>
+                  <button type="button" class="udyam-edit-link" data-edit-step="2">Edit Business</button>
+                  <button type="button" class="udyam-edit-link" data-edit-step="3">Edit KYC</button>
+                </div>
+              </div>
+
+              <!-- Applicant Summary Strip -->
+              <div class="udyam-filing-meta-strip">
+                <span><strong>Filing:</strong> <span id="rev-filing-mode">—</span></span>
+                <span><strong>GST:</strong> <span id="rev-gst-badge">—</span></span>
+                <span><strong>PAN:</strong> <span id="rev-pan-badge">—</span></span>
+                <span><strong>Aadhaar:</strong> <span id="rev-aadhaar-badge">—</span></span>
+              </div>
+
+              <!-- EXACT PDF REPLICA WITH DEMO WATERMARK -->
+              <div class="udyam-review-paper" id="udyam-review-paper">
+                <div class="udyam-demo-banner">
+                  <i class="ph-bold ph-info" aria-hidden="true"></i>
+                  <span><strong>DEMO PREVIEW ONLY:</strong> Pay <strong>₹999</strong> below to complete official Udyam filing and receive your valid Ministry certificate.</span>
+                </div>
+
+                <div class="udyam-review-meta">
+                  <span id="rev-print-time">Demo Preview</span>
+                  <span>Print : Udyam Registration Certificate</span>
+                </div>
+
+                <!-- Ministry of MSME Indigo Banner matching Page 1 -->
+                <div class="udyam-banner-bar" style="background:#534A87;">
+                  <div class="udyam-banner-emblem" style="border:none; background:transparent; width:auto; height:auto; padding:0;">
+                    <img src="msme-govt-emblem.jpg" alt="Government of India" style="height:46px; width:auto; display:block; border-radius:4px;" />
+                  </div>
+                  <div class="udyam-banner-center">
+                    <span class="udyam-banner-hindi">भारत सरकार &bull; Government of India</span>
+                    <div class="udyam-banner-title">सूक्ष्म, लघु एवं मध्यम उद्यम मंत्रालय &bull; Ministry of Micro, Small and Medium Enterprises</div>
+                  </div>
+                  <div class="udyam-banner-badge" style="border:none; background:transparent; padding:0;">
+                    <img src="msme-official-logo.jpg" alt="MSME Official Logo" style="height:44px; width:auto; display:block; border-radius:4px;" />
+                  </div>
+                </div>
+
+                <div class="udyam-review-inner">
+                  <h3 class="udyam-sheet-heading">UDYAM REGISTRATION CERTIFICATE</h3>
+
+                  <table class="udyam-cert-table">
+                    <tbody>
+                      <tr>
+                        <th>UDYAM REGISTRATION NUMBER</th>
+                        <td>
+                          <span class="udyam-urn-demo-pill">
+                            <span id="rev-urn-demo">UDYAM-XX-00-XXXXXXX</span>
+                            <span class="udyam-demo-chip">DEMO PREVIEW</span>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>NAME OF ENTERPRISE</th>
+                        <td id="rev-enterprise" style="font-weight:700;">—</td>
+                      </tr>
+                      <tr>
+                        <th>TYPE OF ENTERPRISE *</th>
+                        <td>
+                          <div class="udyam-subgrid-wrap">
+                            <table class="udyam-subgrid is-tan">
+                              <thead>
+                                <tr>
+                                  <th>SNo.</th>
+                                  <th>Classification Year</th>
+                                  <th>Enterprise Type</th>
+                                  <th>Classification Date</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>1</td>
+                                  <td>2026-27</td>
+                                  <td id="rev-tier">Micro</td>
+                                  <td id="rev-draft-date">10/12/2026</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>MAJOR ACTIVITY</th>
+                        <td>
+                          <div class="udyam-activity-pill is-manufacturing" id="rev-activity-banner">
+                            <span class="udyam-act-main">MANUFACTURING</span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>SOCIAL CATEGORY OF ENTREPRENEUR</th>
+                        <td id="rev-social-cat" style="font-weight:600;">GENERAL</td>
+                      </tr>
+                      <tr>
+                        <th>NAME OF UNIT(S)</th>
+                        <td>
+                          <div class="udyam-subgrid-wrap">
+                            <table class="udyam-subgrid">
+                              <thead>
+                                <tr>
+                                  <th style="width:48px;">S.No.</th>
+                                  <th>Name of Unit(s)</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>1</td>
+                                  <td id="rev-unit-name">—</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>OFFICAL ADDRESS OF ENTERPRISE</th>
+                        <td>
+                          <div class="udyam-subgrid-wrap">
+                            <table class="udyam-subgrid udyam-addr-subgrid">
+                              <tbody>
+                                <tr>
+                                  <th class="is-label">Flat / Door / Block No.</th>
+                                  <td>—</td>
+                                  <th class="is-label">Name of Premises / Building</th>
+                                  <td>—</td>
+                                </tr>
+                                <tr>
+                                  <th class="is-label">Village / Town</th>
+                                  <td>—</td>
+                                  <th class="is-label">Block</th>
+                                  <td>—</td>
+                                </tr>
+                                <tr>
+                                  <th class="is-label">Road / Street / Lane</th>
+                                  <td>—</td>
+                                  <th class="is-label">City</th>
+                                  <td>—</td>
+                                </tr>
+                                <tr>
+                                  <th class="is-label">State</th>
+                                  <td id="rev-addr-state" style="font-weight:700;">—</td>
+                                  <th class="is-label">District</th>
+                                  <td>—</td>
+                                </tr>
+                                <tr>
+                                  <th class="is-label">Mobile</th>
+                                  <td id="rev-addr-phone">—</td>
+                                  <th class="is-label">Email:</th>
+                                  <td id="rev-addr-email">—</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>DATE OF INCORPORATION / REGISTRATION OF ENTERPRISE</th>
+                        <td id="rev-incorp-date">—</td>
+                      </tr>
+                      <tr>
+                        <th>DATE OF COMMENCEMENT OF PRODUCTION/BUSINESS</th>
+                        <td id="rev-comm-date">—</td>
+                      </tr>
+                      <tr>
+                        <th>NATIONAL INDUSTRY CLASSIFICATION CODE(S)</th>
+                        <td>
+                          <div class="udyam-subgrid-wrap">
+                            <table class="udyam-subgrid udyam-nic-subgrid">
+                              <thead>
+                                <tr>
+                                  <th style="width:42px;">SNo.</th>
+                                  <th>NIC 2 Digit</th>
+                                  <th>NIC 4 Digit</th>
+                                  <th>NIC 5 Digit</th>
+                                  <th>Activity</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>1</td>
+                                  <td id="rev-nic-2">—</td>
+                                  <td id="rev-nic-4">—</td>
+                                  <td id="rev-nic-5">—</td>
+                                  <td id="rev-nic-act">—</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>DATE OF UDYAM REGISTRATION</th>
+                        <td id="rev-reg-date">—</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <!-- Exact Page 1 Notification Footnote + Disclaimer -->
+                  <div class="udyam-footnote-block">
+                    <p><sup>*</sup> In case of graduation (upward/reverse) of status of an enterprise, the benefit of the Government Schemes will be availed as per the provisions of Notification No. S.O. 2119(E) dated 26.06.2020 issued by the M/o MSME.</p>
+                    <p class="udyam-footnote-disclaimer">
+                      Disclaimer: This is a computer generated <span>DEMO PREVIEW</span> sample from Tax2Biz. Official Government Udyam Certificate from <span>https://udyamregistration.gov.in</span> is issued upon ₹999 filing completion.
+                    </p>
+                  </div>
+
+                  <!-- Diagonal Floating Demo Stamp over Certificate -->
+                  <div class="udyam-demo-watermark" aria-hidden="true">DEMO PREVIEW<br />PAY ₹999 TO FILE</div>
+                </div>
+
+                <div class="udyam-print-footer">
+                  <span>https://udyamregistration.gov.in/Udyam_User/Udyam_PrintApplication.aspx</span>
+                  <span>1/1 (DEMO)</span>
+                </div>
+              </div>
+
+              <div class="msme-ca-gift-note" role="note">
+                <i class="ph-fill ph-sparkle" aria-hidden="true"></i>
+                <span><strong>Congratulations!</strong> You get <strong>1 Year Free CA Consultation</strong> from Tax2Biz with your MSME Certificate.</span>
+              </div>
+
+              <label class="msme-decl-label" for="cert-final-decl">
+                <input type="checkbox" id="cert-final-decl" style="margin-top:2px;" />
+                <span>I confirm this <strong>Demo Certificate Preview</strong> details are accurate and authorize Tax2Biz to process my official Udyam filing for <strong>₹999</strong> (₹1,999 discounted).</span>
+              </label>
+
+              <div class="msme-error-msg" id="wiz-err-4" role="alert"></div>
+
+              <div class="msme-btn-row">
+                <button type="button" class="msme-btn-secondary" id="btn-wiz-back-4"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Edit KYC</button>
+                <button type="button" class="msme-btn-primary" id="btn-msme-proceed-pay">
+                  <span>Pay ₹999 (Save ₹1,000) &amp; File</span>
+                  <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+          </div><!-- /.msme-sheet-body -->
+        </div><!-- /.msme-form-card -->
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Sticky Pay ₹999 CTA Bar (Visible ONLY on Step 4 Demo Certificate Page) -->
+  <aside class="msme-review-sticky-bar" id="review-sticky-cta" aria-label="Pay ₹999 to File Official Udyam">
+    <div class="msme-review-sticky-inner">
+      <div class="msme-sticky-pricing">
+        <div class="msme-sticky-price-line">
+          <span class="msme-sticky-old">₹1,999</span>
+          <span class="msme-sticky-now">₹999</span>
+          <span class="msme-sticky-off">50% Off Today</span>
+        </div>
+        <span class="msme-sticky-note">All-Inclusive (Includes GST) &bull; Official CA Filing</span>
+      </div>
+      <button type="button" class="msme-sticky-pay-btn" id="btn-sticky-proceed-pay">
+        <span>Pay ₹999 Now</span>
+        <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Minimal Footer -->
+  <footer style="padding: 18px 0 28px; text-align: center; font-size: 0.78rem; color: #64748B; background: #F8FAFC; border-top: 1px solid #E2E8F0;">
+    <div class="container">
+      &copy; 2026 Tax2Biz &bull; Udyam MSME Filing Desk &bull; Need help? <strong>+91 98765 43210</strong>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="funnel.js?v=20261210e"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const existingLead = (window.Tax2BizFunnel && typeof window.Tax2BizFunnel.getLeadData === 'function')
+        ? window.Tax2BizFunnel.getLeadData()
+        : {};
+
+      let verifiedContact = {
+        name: existingLead.name || '',
+        phone: existingLead.phone || '',
+        email: existingLead.email || '',
+        state: existingLead.state || ''
+      };
+
+      const formState = {
+        udyamMode: existingLead.udyamMode || '',
+        uamNumber: existingLead.uamNumber || '',
+        gstStatus: existingLead.gstStatus === 'GST Registered' ? 'Yes' : (existingLead.gstStatus === 'Non-GST' ? 'No' : ''),
+        gstin: existingLead.gstin || '',
+        socialCategory: existingLead.socialCategory || 'General',
+        msmeTier: (existingLead.msmeTier || 'Micro').replace(' Enterprise', ''),
+        activity: existingLead.activity || 'Manufacturing'
+      };
+
+      const workspaceEl = document.getElementById('msme-app-top');
+      const appShell = document.getElementById('msme-app-shell');
+      const stickyBar = document.getElementById('review-sticky-cta');
+
+      const wizUamBox = document.getElementById('uam-conditional-box');
+      const wizUamInput = document.getElementById('wiz-uam-number');
+      const wizGstinBox = document.getElementById('gstin-conditional-box');
+      const wizGstinInput = document.getElementById('wiz-gstin');
+
+      const wizBiz = document.getElementById('wiz-biz-name');
+      const wizOrgType = document.getElementById('wiz-org-type');
+      const wizState = document.getElementById('wiz-state');
+      const wizAadhaar = document.getElementById('wiz-aadhaar');
+      const wizPan = document.getElementById('wiz-pan');
+      const finalDecl = document.getElementById('cert-final-decl');
+
+      const contactInlineBox = document.getElementById('msme-contact-inline');
+      const inlineName = document.getElementById('inline-name');
+      const inlinePhone = document.getElementById('inline-phone');
+      const inlineEmail = document.getElementById('inline-email');
+
+      function refreshApplicantPersonalisation() {
+        const firstName = (verifiedContact.name || '').trim().split(/\s+/)[0];
+        const greetEl = document.getElementById('step1-greeting');
+        if (greetEl) {
+          greetEl.textContent = firstName ? `Hi ${firstName}, confirm 2 quick questions` : 'Confirm 2 quick questions';
+        }
+        const sumEl = document.getElementById('app-lead-summary');
+        if (sumEl) {
+          sumEl.textContent = (verifiedContact.name && verifiedContact.phone)
+            ? `${verifiedContact.name} • +91 ${verifiedContact.phone}`
+            : 'Add Contact Details';
+        }
+        if (inlineName) inlineName.value = verifiedContact.name;
+        if (inlinePhone) inlinePhone.value = verifiedContact.phone;
+        if (inlineEmail) inlineEmail.value = verifiedContact.email;
+      }
+
+      document.getElementById('btn-toggle-edit-contact')?.addEventListener('click', () => {
+        contactInlineBox?.classList.toggle('show');
+      });
+
+      document.getElementById('btn-save-inline-contact')?.addEventListener('click', () => {
+        const n = (inlineName?.value || '').trim();
+        const p = (inlinePhone?.value || '').replace(/\D/g, '').slice(0, 10);
+        const e = (inlineEmail?.value || '').trim();
+        if (n.length >= 2) verifiedContact.name = n;
+        if (p.length === 10) verifiedContact.phone = p;
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) verifiedContact.email = e;
+        if (window.Tax2BizFunnel && typeof window.Tax2BizFunnel.saveLeadData === 'function') {
+          window.Tax2BizFunnel.saveLeadData(verifiedContact);
+        }
+        refreshApplicantPersonalisation();
+        contactInlineBox?.classList.remove('show');
+      });
+
+      if (wizState && verifiedContact.state && Array.from(wizState.options).some(o => o.value === verifiedContact.state)) {
+        wizState.value = verifiedContact.state;
+      }
+      if (!verifiedContact.name || !verifiedContact.phone) {
+        contactInlineBox?.classList.add('show');
+      }
+      refreshApplicantPersonalisation();
+
+      function formatDateDDMMYYYY() {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        return dd + '/' + mm + '/' + d.getFullYear();
+      }
+
+      function maskPan(val) {
+        const s = (val || '').trim().toUpperCase();
+        if (s.length === 10) return s.slice(0, 5) + '****' + s.slice(9);
+        return s;
+      }
+
+      function maskAadhaar(val) {
+        const d = (val || '').replace(/\D/g, '');
+        if (d.length >= 4) return 'XXXX-XXXX-' + d.slice(-4);
+        return 'XXXX-XXXX-XXXX';
+      }
+
+      function setSheetProgress(stepNum) {
+        [1, 2, 3, 4].forEach(n => {
+          const chip = document.getElementById('app-chip-' + n);
+          if (!chip) return;
+          chip.classList.remove('active', 'done');
+          if (n < stepNum) chip.classList.add('done');
+          else if (n === stepNum) chip.classList.add('active');
+        });
+      }
+
+      if (wizAadhaar) {
+        wizAadhaar.addEventListener('input', function () {
+          this.value = this.value.replace(/\D/g, '').slice(0, 12);
+        });
+      }
+
+      [wizPan, wizUamInput, wizGstinInput].forEach(el => {
+        if (!el) return;
+        el.addEventListener('input', function () {
+          this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+      });
+
+      // Step 1 Decision Cards
+      document.querySelectorAll('#udyam-mode-group .msme-choice-card').forEach(card => {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('#udyam-mode-group .msme-choice-card').forEach(c => c.classList.remove('selected'));
+          this.classList.add('selected');
+          formState.udyamMode = this.getAttribute('data-udyam-mode') || 'New Udyam Registration';
+          if (wizUamBox) wizUamBox.classList.toggle('show', formState.udyamMode.includes('Migrate'));
+          document.getElementById('wiz-err-1').textContent = '';
+        });
+      });
+
+      try {
+        const preMode = sessionStorage.getItem('tax2biz_msme_prefill_mode') || localStorage.getItem('tax2biz_msme_prefill_mode');
+        if (preMode) {
+          const matchCard = Array.from(document.querySelectorAll('#udyam-mode-group .msme-choice-card')).find(
+            c => (c.getAttribute('data-udyam-mode') || '') === preMode
+          );
+          if (matchCard) matchCard.click();
+        }
+      } catch (e) {}
+
+      document.querySelectorAll('#gst-choice-group .msme-choice-card').forEach(card => {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('#gst-choice-group .msme-choice-card').forEach(c => c.classList.remove('selected'));
+          this.classList.add('selected');
+          formState.gstStatus = this.getAttribute('data-gst-choice') || 'No';
+          if (wizGstinBox) wizGstinBox.classList.toggle('show', formState.gstStatus === 'Yes');
+          document.getElementById('wiz-err-1').textContent = '';
+        });
+      });
+
+      function bindPillGroup(selector, key) {
+        const btns = document.querySelectorAll(selector + ' .msme-pill-btn');
+        btns.forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-val') === formState[key]);
+          btn.addEventListener('click', function () {
+            btns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            formState[key] = this.getAttribute('data-val') || '';
+          });
+        });
+      }
+      bindPillGroup('#wiz-cat-pills', 'socialCategory');
+      bindPillGroup('#wiz-tier-pills', 'msmeTier');
+      bindPillGroup('#wiz-act-pills', 'activity');
+
+      function goToStep(stepNum) {
+        [1, 2, 3, 4].forEach(n => {
+          const panel = document.getElementById('wiz-panel-' + n);
+          if (panel) panel.classList.toggle('active', n === stepNum);
+        });
+        const isReview = stepNum === 4;
+        if (appShell) appShell.classList.toggle('is-review-mode', isReview);
+        if (workspaceEl) workspaceEl.classList.toggle('has-sticky-review', isReview);
+        if (stickyBar) stickyBar.classList.toggle('is-visible', isReview);
+
+        setSheetProgress(stepNum);
+        if (isReview) populateCertificateReview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function markError(el, ok) {
+        if (!el) return;
+        el.classList.toggle('has-error', !ok);
+      }
+
+      function validateStep1() {
+        const err = document.getElementById('wiz-err-1');
+        if (!formState.udyamMode) {
+          if (err) err.textContent = 'Please select New Udyam or Migrate Udyog to Udyam.';
+          return false;
+        }
+        if (!formState.gstStatus) {
+          if (err) err.textContent = 'Please select whether you have GST (Yes or No).';
+          return false;
+        }
+        const gstinVal = wizGstinInput ? wizGstinInput.value.trim().toUpperCase() : '';
+        if (formState.gstStatus === 'Yes' && gstinVal && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstinVal)) {
+          markError(wizGstinInput, false);
+          if (err) err.textContent = 'Enter a valid 15-character GSTIN or leave blank.';
+          return false;
+        }
+        markError(wizGstinInput, true);
+        if (err) err.textContent = '';
+        return true;
+      }
+
+      function validateStep2Business() {
+        const err = document.getElementById('wiz-err-2');
+        const bizOk = Boolean(wizBiz && wizBiz.value.trim().length >= 2);
+        const stateOk = Boolean(wizState && wizState.value);
+
+        markError(wizBiz, bizOk);
+        markError(wizState, stateOk);
+
+        const allOk = bizOk && stateOk;
+        if (!allOk && err) {
+          if (!bizOk) err.textContent = 'Please enter your business / enterprise name.';
+          else err.textContent = 'Please select your business state.';
+        } else if (err) {
+          err.textContent = '';
+        }
+        return allOk;
+      }
+
+      function validateStep3Kyc() {
+        const err = document.getElementById('wiz-err-3');
+        const aadVal = wizAadhaar ? wizAadhaar.value.replace(/\D/g, '') : '';
+        const aadOk = /^\d{12}$/.test(aadVal);
+        const panVal = wizPan ? wizPan.value.trim().toUpperCase() : '';
+        const panOk = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(panVal);
+
+        markError(wizAadhaar, aadOk);
+        markError(wizPan, panOk);
+
+        const allOk = aadOk && panOk;
+        if (!allOk && err) {
+          if (!aadOk) err.textContent = 'Please enter a valid 12-digit Aadhaar number.';
+          else err.textContent = 'Please enter a valid 10-character PAN (e.g. ABCDE1234F).';
+        } else if (err) {
+          err.textContent = '';
+        }
+        return allOk;
+      }
+
+      function deriveNicForActivity(activity) {
+        if (activity === 'Manufacturing') {
+          return {
+            n2: '25 - Manufacture of fabricated & industrial products',
+            n4: '2511 - Structural & manufactured goods',
+            n5: '25111 - Manufacturing activities (Exact 5-digit mapped by CA)'
+          };
+        }
+        if (activity === 'Trading') {
+          return {
+            n2: '47 - Retail & wholesale trade activities',
+            n4: '4771 - Commercial retail & distribution',
+            n5: '47711 - Wholesale / retail trading (Exact 5-digit mapped by CA)'
+          };
+        }
+        return {
+          n2: '62 - Computer programming, consultancy & services',
+          n4: '6201 - Professional & IT service activities',
+          n5: '62011 - Service delivery & consulting (Exact 5-digit mapped by CA)'
+        };
+      }
+
+      function populateCertificateReview() {
+        const stateOpt = wizState && wizState.options[wizState.selectedIndex];
+        const stCode = (stateOpt && stateOpt.getAttribute('data-code')) || 'XX';
+        const uamVal = wizUamInput ? wizUamInput.value.trim().toUpperCase() : '';
+        const gstinVal = wizGstinInput ? wizGstinInput.value.trim().toUpperCase() : '';
+        const biz = wizBiz.value.trim().toUpperCase();
+        const org = wizOrgType ? wizOrgType.value : 'Proprietary';
+        const todayStr = formatDateDDMMYYYY();
+
+        const uamNote = (formState.udyamMode.includes('Migrate') && uamVal) ? ` (${uamVal})` : '';
+        document.getElementById('rev-filing-mode').textContent = formState.udyamMode + uamNote;
+        document.getElementById('rev-gst-badge').textContent = formState.gstStatus === 'Yes'
+          ? (gstinVal ? `GST (${gstinVal})` : 'Yes (GST)')
+          : 'No GST';
+        document.getElementById('rev-pan-badge').textContent = maskPan(wizPan.value) + ` (${org})`;
+        document.getElementById('rev-aadhaar-badge').textContent = maskAadhaar(wizAadhaar.value);
+
+        document.getElementById('rev-print-time').textContent = `${todayStr} • Demo`;
+        document.getElementById('rev-urn-demo').textContent = `UDYAM-${stCode}-00-XXXXXXX`;
+        document.getElementById('rev-enterprise').textContent = biz;
+        document.getElementById('rev-tier').textContent = formState.msmeTier;
+        document.getElementById('rev-draft-date').textContent = todayStr;
+        document.getElementById('rev-incorp-date').textContent = todayStr;
+        document.getElementById('rev-comm-date').textContent = todayStr;
+        document.getElementById('rev-reg-date').textContent = todayStr + ' (DEMO)';
+
+        const revActBanner = document.getElementById('rev-activity-banner');
+        revActBanner.className = 'udyam-activity-pill ' + (
+          formState.activity === 'Manufacturing' ? 'is-manufacturing'
+          : (formState.activity === 'Trading' ? 'is-trading' : 'is-services')
+        );
+        if (formState.activity === 'Trading') {
+          revActBanner.innerHTML = '<span class="udyam-act-main">TRADING</span><span class="udyam-act-sub">[For availing benefits of Priority Sector Lending(PSL) ONLY]</span>';
+        } else {
+          revActBanner.innerHTML = `<span class="udyam-act-main">${formState.activity.toUpperCase()}</span>`;
+        }
+
+        document.getElementById('rev-social-cat').textContent = formState.socialCategory.toUpperCase();
+        document.getElementById('rev-unit-name').textContent = wizBiz.value.trim();
+        document.getElementById('rev-addr-state').textContent = (wizState.value || '').toUpperCase();
+        document.getElementById('rev-addr-phone').textContent = verifiedContact.phone || 'Verified';
+        document.getElementById('rev-addr-email').textContent = verifiedContact.email || '—';
+
+        const nic = deriveNicForActivity(formState.activity);
+        document.getElementById('rev-nic-2').textContent = nic.n2;
+        document.getElementById('rev-nic-4').textContent = nic.n4;
+        document.getElementById('rev-nic-5').textContent = nic.n5;
+        document.getElementById('rev-nic-act').textContent = formState.activity;
+      }
+
+      document.getElementById('btn-wiz-next-1')?.addEventListener('click', () => {
+        if (validateStep1()) goToStep(2);
+      });
+      document.getElementById('btn-wiz-back-2')?.addEventListener('click', () => goToStep(1));
+      document.getElementById('btn-wiz-next-2')?.addEventListener('click', () => {
+        if (validateStep2Business()) goToStep(3);
+      });
+      document.getElementById('btn-wiz-back-3')?.addEventListener('click', () => goToStep(2));
+      document.getElementById('btn-wiz-next-3')?.addEventListener('click', () => {
+        if (validateStep3Kyc()) goToStep(4);
+      });
+      document.getElementById('btn-wiz-back-4')?.addEventListener('click', () => goToStep(3));
+
+      document.querySelectorAll('.udyam-edit-link[data-edit-step]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          goToStep(parseInt(this.getAttribute('data-edit-step'), 10) || 1);
+        });
+      });
+
+      document.getElementById('btn-autofill-biz')?.addEventListener('click', () => {
+        if (!wizBiz.value.trim()) wizBiz.value = 'I Khodiyar Fabrication';
+        if (wizState && !wizState.value) wizState.value = 'Gujarat';
+      });
+
+      document.getElementById('btn-autofill-kyc')?.addEventListener('click', () => {
+        if (wizAadhaar && !wizAadhaar.value.trim()) wizAadhaar.value = '451289012345';
+        if (wizPan && !wizPan.value.trim()) wizPan.value = 'ABCDE1234F';
+      });
+
+      async function triggerProceedToPayment() {
+        const err = document.getElementById('wiz-err-4');
+        if (!finalDecl || !finalDecl.checked) {
+          if (err) err.textContent = 'Please check the confirmation box below the certificate to proceed to ₹999 payment.';
+          finalDecl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          finalDecl?.focus();
+          return;
+        }
+        if (err) err.textContent = '';
+
+        const primaryPayBtn = document.getElementById('btn-msme-proceed-pay');
+        const stickyPayBtn = document.getElementById('btn-sticky-proceed-pay');
+        [primaryPayBtn, stickyPayBtn].forEach(b => {
+          if (b) {
+            b.disabled = true;
+            b.innerHTML = '<span>Opening Checkout...</span> <i class="ph-bold ph-spinner"></i>';
+          }
+        });
+
+        const gstShort = formState.gstStatus === 'Yes' ? 'GST Registered' : 'Non-GST';
+        const finalPayload = {
+          serviceType: 'msme',
+          serviceName: 'Udyam MSME Registration',
+          planId: 'plan_msme_std',
+          planName: 'Udyam MSME Registration (₹999)',
+          planPrice: 999,
+          originalPrice: 1999,
+          otpVerified: true,
+          name: verifiedContact.name || 'Applicant',
+          phone: verifiedContact.phone || '',
+          email: verifiedContact.email || '',
+          businessName: wizBiz.value.trim(),
+          unitName: wizBiz.value.trim(),
+          udyamMode: formState.udyamMode,
+          uamNumber: wizUamInput ? wizUamInput.value.trim().toUpperCase() : '',
+          gstStatus: gstShort,
+          gstin: wizGstinInput ? wizGstinInput.value.trim().toUpperCase() : '',
+          pan: wizPan.value.trim().toUpperCase(),
+          aadhaarMasked: maskAadhaar(wizAadhaar.value),
+          constitution: wizOrgType ? wizOrgType.value : 'Proprietary',
+          socialCategory: formState.socialCategory,
+          msmeTier: formState.msmeTier + ' Enterprise',
+          activity: formState.activity,
+          state: wizState.value || verifiedContact.state || 'Gujarat',
+          source: 'msme-4step-business-then-kyc'
+        };
+
+        if (window.Tax2BizFunnel && typeof window.Tax2BizFunnel.saveLeadData === 'function') {
+          window.Tax2BizFunnel.saveLeadData(finalPayload);
+        }
+
+        try {
+          await fetch('/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(finalPayload)
+          });
+        } catch (e) {}
+
+        window.location.href = 'payment-checkout.html?service=msme';
+      }
+
+      document.getElementById('btn-msme-proceed-pay')?.addEventListener('click', triggerProceedToPayment);
+      document.getElementById('btn-sticky-proceed-pay')?.addEventListener('click', triggerProceedToPayment);
+    })();
+  </script>
+</body>
+</html>

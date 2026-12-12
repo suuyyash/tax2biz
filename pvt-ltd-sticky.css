@@ -1,0 +1,835 @@
+/* ============================================================
+   TAX2BIZ — PRIVATE LIMITED REGISTRATION STICKY-NOTE UI SYSTEM
+   pvt-ltd-sticky.css
+   Scoped cleanly to body.srv-sticky-ui (preserves header, footer,
+   and all sibling service pages untouched).
+   ============================================================ */
+
+body.srv-sticky-ui {
+  /* Sticky Note Color Tokens (Matched to Reference + Tax2Biz Palette) */
+  --note-yellow-top: #FEF4A9;
+  --note-yellow-btm: #FBEA92;
+  --note-yellow-fold: #DCD07D;
+
+  --note-mint-top: #D2F7E7;
+  --note-mint-btm: #C3EFE0;
+  --note-mint-fold: #9DD6BE;
+
+  --note-sky-top: #E3F1FE;
+  --note-sky-btm: #D6E9FC;
+  --note-sky-fold: #ADC9E6;
+
+  --note-peach-top: #FFEBDC;
+  --note-peach-btm: #FFE0C9;
+  --note-peach-fold: #DFBA9E;
+
+  --note-lavender-top: #EFEAFE;
+  --note-lavender-btm: #E5DEFC;
+  --note-lavender-fold: #C3B8E8;
+
+  --note-ivory-top: #FFFEF5;
+  --note-ivory-btm: #FBF9E8;
+  --note-ivory-fold: #DCD8BC;
+
+  --tape-bg: rgba(196, 214, 238, 0.72);
+  --tape-edge: rgba(255, 255, 255, 0.45);
+  --note-navy: #0D2442;
+  --note-emerald: #0E9B6E;
+  --note-emerald-hover: #0B825C;
+
+  background-color: #F7FAFD;
+}
+
+/* Safe horizontal overflow protection on rotated elements */
+body.srv-sticky-ui main,
+body.srv-sticky-ui section {
+  overflow-x: clip;
+}
+
+/* ── Subtle Desk Dotted Pinboard Background Pattern ── */
+body.srv-sticky-ui .srv-hero-section {
+  background:
+    radial-gradient(rgba(13, 36, 66, 0.055) 1.1px, transparent 1.1px),
+    radial-gradient(circle 800px at 50% -40px, rgba(16, 185, 129, 0.08) 0%, rgba(254, 244, 169, 0.16) 45%, transparent 80%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7FAFD 100%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  padding: 46px 0 68px;
+}
+
+body.srv-sticky-ui .srv-packages-section,
+body.srv-sticky-ui .srv-why-section {
+  background:
+    radial-gradient(rgba(13, 36, 66, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, #F8FAFC 0%, #F4F8FB 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* ── Scroll Entrance Reveal Keyframes (Smooth Paper Drop-In) ── */
+@keyframes stickyPaperDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--note-tilt, 0deg));
+  }
+}
+
+@keyframes stickyTapeFloat {
+  0%, 100% {
+    transform: translateX(-50%) rotate(var(--tape-tilt, -1.5deg)) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) rotate(calc(var(--tape-tilt, -1.5deg) + 0.6deg)) scale(1.015);
+  }
+}
+
+.sticky-anim-ready {
+  opacity: 0;
+}
+
+.sticky-anim-ready.is-visible {
+  animation: stickyPaperDrop 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .sticky-anim-ready {
+    opacity: 1 !important;
+  }
+  .sticky-anim-ready.is-visible {
+    animation: none !important;
+  }
+  body.srv-sticky-ui * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Core Tactile Sticky-Note Surface Mixin Behavior ── */
+.sticky-note-surface {
+  --note-top: var(--note-yellow-top);
+  --note-btm: var(--note-yellow-btm);
+  --note-fold: var(--note-yellow-fold);
+  --note-tilt: 0deg;
+  --tape-tilt: -1.2deg;
+
+  position: relative;
+  border-radius: 3px !important;
+  border: 1px solid rgba(15, 23, 42, 0.05) !important;
+  /* Diagonal bottom-right 22px dog-ear transparent cutout so ANY bg shows cleanly behind */
+  background: linear-gradient(
+    315deg,
+    transparent 15.5px,
+    var(--note-btm) 16px,
+    var(--note-top) 100%
+  ) !important;
+  filter: drop-shadow(0 12px 24px rgba(13, 36, 66, 0.09)) drop-shadow(0 3px 7px rgba(13, 36, 66, 0.05)) !important;
+  box-shadow: none !important;
+  transform: rotate(var(--note-tilt));
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+  overflow: visible !important;
+  will-change: transform;
+}
+
+/* Frosted Translucent Scotch Masking Tape Centered on Top Edge */
+.sticky-note-surface::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 82px;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(212, 226, 245, 0.78) 0%, rgba(186, 208, 234, 0.68) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 2px 5px rgba(13, 36, 66, 0.08);
+  transform: translateX(-50%) rotate(var(--tape-tilt));
+  pointer-events: none;
+  z-index: 6;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Tactile Bottom-Right Folded Paper Corner Flap */
+.sticky-note-surface::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 22.5px;
+  height: 22.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    var(--note-fold) 49.2%,
+    transparent 50.2%
+  );
+  border-radius: 3px 0 0 0;
+  box-shadow: -2px -2px 5px rgba(13, 36, 66, 0.07);
+  pointer-events: none;
+  z-index: 4;
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  .sticky-note-surface:hover {
+    transform: rotate(0deg) translateY(-7px) scale(1.015) !important;
+    filter: drop-shadow(0 20px 34px rgba(13, 36, 66, 0.14)) drop-shadow(0 6px 12px rgba(13, 36, 66, 0.08)) !important;
+    z-index: 12;
+  }
+
+  .sticky-note-surface:hover::before {
+    transform: translateX(-50%) rotate(0deg) scale(1.03);
+  }
+}
+
+/* Pastel Variant Helpers */
+.note-yellow {
+  --note-top: var(--note-yellow-top);
+  --note-btm: var(--note-yellow-btm);
+  --note-fold: var(--note-yellow-fold);
+}
+
+.note-mint {
+  --note-top: var(--note-mint-top);
+  --note-btm: var(--note-mint-btm);
+  --note-fold: var(--note-mint-fold);
+}
+
+.note-sky {
+  --note-top: var(--note-sky-top);
+  --note-btm: var(--note-sky-btm);
+  --note-fold: var(--note-sky-fold);
+}
+
+.note-peach {
+  --note-top: var(--note-peach-top);
+  --note-btm: var(--note-peach-btm);
+  --note-fold: var(--note-peach-fold);
+}
+
+.note-lavender {
+  --note-top: var(--note-lavender-top);
+  --note-btm: var(--note-lavender-btm);
+  --note-fold: var(--note-lavender-fold);
+}
+
+.note-ivory {
+  --note-top: var(--note-ivory-top);
+  --note-btm: var(--note-ivory-btm);
+  --note-fold: var(--note-ivory-fold);
+}
+
+/* ============================================================
+   1. HERO SUPERCARD AS TACTILE DESK PINBOARD
+   ============================================================ */
+body.srv-sticky-ui .srv-hero-supercard {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  max-width: 1120px;
+}
+
+body.srv-sticky-ui .srv-hero-card-grid {
+  gap: 28px;
+  align-items: stretch;
+  padding-top: 12px;
+}
+
+/* Left Hero Kit Note — Warm Butter Yellow */
+body.srv-sticky-ui .srv-hero-card-left {
+  --note-top: var(--note-yellow-top);
+  --note-btm: var(--note-yellow-btm);
+  --note-fold: var(--note-yellow-fold);
+  --note-tilt: -0.9deg;
+  --tape-tilt: -2deg;
+
+  position: relative;
+  border-radius: 4px !important;
+  border: none !important;
+  padding: 36px 32px !important;
+  background: linear-gradient(315deg, transparent 16px, var(--note-btm) 16.5px, var(--note-top) 100%) !important;
+  filter: drop-shadow(0 16px 30px rgba(13, 36, 66, 0.1)) !important;
+  transform: rotate(var(--note-tilt));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+body.srv-sticky-ui .srv-hero-card-left::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(212, 226, 245, 0.8) 0%, rgba(186, 208, 234, 0.7) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 5px rgba(13, 36, 66, 0.08);
+  transform: translateX(-50%) rotate(var(--tape-tilt));
+  z-index: 6;
+}
+
+body.srv-sticky-ui .srv-hero-card-left::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 23px;
+  height: 23px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, var(--note-fold) 49.5%, transparent 50.5%);
+  box-shadow: -2px -2px 5px rgba(13, 36, 66, 0.08);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  body.srv-sticky-ui .srv-hero-card-left:hover {
+    transform: rotate(0deg) translateY(-4px);
+    filter: drop-shadow(0 22px 38px rgba(13, 36, 66, 0.14)) !important;
+  }
+}
+
+body.srv-sticky-ui .srv-deliverable-item {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(13, 36, 66, 0.08);
+  border-radius: 10px;
+}
+
+body.srv-sticky-ui .srv-hero-assurance-bar {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(14, 155, 110, 0.25);
+}
+
+/* Right Hero Form Note — Crisp Pinned White Legal Sheet */
+body.srv-sticky-ui .srv-hero-card-right {
+  position: relative;
+  background: linear-gradient(315deg, transparent 16px, #FAFBFD 16.5px, #FFFFFF 100%) !important;
+  border: 1px solid rgba(203, 213, 225, 0.7) !important;
+  border-radius: 4px !important;
+  padding: 36px 32px !important;
+  filter: drop-shadow(0 18px 34px rgba(13, 36, 66, 0.11)) !important;
+  transform: rotate(0.55deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+body.srv-sticky-ui .srv-hero-card-right::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(167, 243, 208, 0.72) 0%, rgba(110, 231, 183, 0.56) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 5px rgba(13, 36, 66, 0.08);
+  transform: translateX(-50%) rotate(1.3deg);
+  z-index: 6;
+}
+
+body.srv-sticky-ui .srv-hero-card-right::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 23px;
+  height: 23px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, #D9E2EC 49.5%, transparent 50.5%);
+  box-shadow: -2px -2px 5px rgba(13, 36, 66, 0.08);
+  pointer-events: none;
+}
+
+body.srv-sticky-ui .srv-hero-card-right:focus-within,
+body.srv-sticky-ui .srv-hero-card-right:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+/* Integrated Trust Strip below Supercard as clean Paper Strip */
+body.srv-sticky-ui .srv-hero-card-trust-strip {
+  margin-top: 30px;
+  background: #FFFFFF;
+  border: 1px solid #DDE3EE;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(13, 36, 66, 0.05);
+}
+
+/* ============================================================
+   2. PRICING SECTION (#packages) — SIGNATURE REFERENCE MATCH
+   ============================================================ */
+body.srv-sticky-ui .srv-packages-section {
+  padding: 90px 0 96px;
+}
+
+body.srv-sticky-ui .srv-packages-section .srv-section-title {
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #0B2341;
+  letter-spacing: -0.028em;
+}
+
+body.srv-sticky-ui .srv-packages-section .srv-section-subtext {
+  font-size: 1.02rem;
+  color: #475569;
+}
+
+body.srv-sticky-ui .srv-packages-grid {
+  max-width: 980px;
+  gap: 38px;
+  padding-top: 24px;
+  align-items: stretch;
+}
+
+/* Sticky Note Package Cards */
+body.srv-sticky-ui .srv-package-card {
+  position: relative;
+  border-radius: 3px !important;
+  border: none !important;
+  padding: 36px 34px 34px !important;
+  display: flex;
+  flex-direction: column;
+  --note-top: var(--note-yellow-top);
+  --note-btm: var(--note-yellow-btm);
+  --note-fold: var(--note-yellow-fold);
+  --note-tilt: -1.45deg;
+  --tape-tilt: -1.8deg;
+
+  background: linear-gradient(
+    315deg,
+    transparent 17.5px,
+    var(--note-btm) 18px,
+    var(--note-top) 100%
+  ) !important;
+  filter: drop-shadow(0 14px 28px rgba(13, 36, 66, 0.11)) drop-shadow(0 4px 10px rgba(13, 36, 66, 0.05)) !important;
+  box-shadow: none !important;
+  transform: rotate(var(--note-tilt));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
+  overflow: visible !important;
+}
+
+body.srv-sticky-ui .srv-package-card::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 98px;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(208, 224, 245, 0.82) 0%, rgba(180, 204, 233, 0.72) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 2px 6px rgba(13, 36, 66, 0.09);
+  transform: translateX(-50%) rotate(var(--tape-tilt));
+  z-index: 6;
+  pointer-events: none;
+  transition: transform 0.32s ease;
+}
+
+body.srv-sticky-ui .srv-package-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25px;
+  height: 25px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    var(--note-fold) 49.4%,
+    transparent 50.4%
+  );
+  box-shadow: -2px -2px 6px rgba(13, 36, 66, 0.09);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Second Package Card (Mint Green + Crisp Most Popular Ribbon) */
+body.srv-sticky-ui .srv-package-card.recommended {
+  --note-top: var(--note-mint-top);
+  --note-btm: var(--note-mint-btm);
+  --note-fold: var(--note-mint-fold);
+  --note-tilt: 0.45deg;
+  --tape-tilt: 1.4deg;
+}
+
+@media (hover: hover) {
+  body.srv-sticky-ui .srv-package-card:hover {
+    transform: rotate(0deg) translateY(-8px) scale(1.015) !important;
+    filter: drop-shadow(0 24px 40px rgba(13, 36, 66, 0.16)) drop-shadow(0 8px 14px rgba(13, 36, 66, 0.08)) !important;
+    z-index: 10;
+  }
+
+  body.srv-sticky-ui .srv-package-card:hover::before {
+    transform: translateX(-50%) rotate(0deg);
+  }
+}
+
+/* Top-Right Floating Pill ("MOST POPULAR") */
+body.srv-sticky-ui .srv-package-badge {
+  position: absolute;
+  top: -13px;
+  right: 16px;
+  left: auto !important;
+  background: #0E9B6E !important;
+  color: #FFFFFF !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(14, 155, 110, 0.3);
+  transform: rotate(1deg);
+  z-index: 7;
+}
+
+/* Inner Pale Pill Category Label ("INCORPORATION", "INCORPORATION & COMPLIANCE") */
+body.srv-sticky-ui .sticky-pkg-tag {
+  display: inline-block;
+  width: fit-content;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #0D7A56;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  margin-bottom: 18px;
+}
+
+/* Bold Inline Price Row matching Reference Image */
+body.srv-sticky-ui .sticky-pkg-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+body.srv-sticky-ui .srv-pkg-amount {
+  font-size: 2.55rem !important;
+  font-weight: 800 !important;
+  color: #0B2341 !important;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+body.srv-sticky-ui .srv-pkg-tax-sub {
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  margin: 0 !important;
+}
+
+body.srv-sticky-ui .srv-pkg-desc {
+  font-size: 0.92rem !important;
+  color: #1E293B !important;
+  margin: 0 0 22px !important;
+  min-height: auto !important;
+  font-weight: 500;
+}
+
+body.srv-sticky-ui .srv-inclusions-list {
+  gap: 11px !important;
+  margin-bottom: 26px !important;
+}
+
+body.srv-sticky-ui .srv-inclusion-item {
+  font-size: 0.92rem !important;
+  color: #1E293B !important;
+  font-weight: 500 !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+body.srv-sticky-ui .srv-inclusion-item i {
+  color: #0E9B6E !important;
+  font-size: 19px !important;
+  margin-top: 0 !important;
+}
+
+/* Signature Sticky Card CTA Buttons */
+body.srv-sticky-ui .sticky-cta-navy {
+  background: #0D2442 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  height: 48px;
+  border-radius: 10px !important;
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  width: 100%;
+  box-shadow: 0 6px 16px rgba(13, 36, 66, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.srv-sticky-ui .sticky-cta-navy:hover {
+  background: #143661 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(13, 36, 66, 0.3);
+}
+
+body.srv-sticky-ui .sticky-cta-emerald {
+  background: #0E9B6E !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  height: 48px;
+  border-radius: 10px !important;
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  width: 100%;
+  box-shadow: 0 6px 16px rgba(14, 155, 110, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.srv-sticky-ui .sticky-cta-emerald:hover {
+  background: #0B825C !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(14, 155, 110, 0.34);
+}
+
+/* ============================================================
+   3. DETAIL SECTIONS (#benefits, #eligibility, #documents, #process, #compliance)
+   ============================================================ */
+
+/* Benefits Grid (6 Colorful Sticky Notes) */
+body.srv-sticky-ui .srv-benefits-grid {
+  gap: 26px 22px;
+  padding-top: 10px;
+}
+
+body.srv-sticky-ui .srv-benefit-card {
+  padding: 26px 24px 26px;
+}
+
+body.srv-sticky-ui .srv-benefit-card:nth-child(1) { --note-top: var(--note-yellow-top); --note-btm: var(--note-yellow-btm); --note-fold: var(--note-yellow-fold); --note-tilt: -1deg; --tape-tilt: -2deg; }
+body.srv-sticky-ui .srv-benefit-card:nth-child(2) { --note-top: var(--note-mint-top); --note-btm: var(--note-mint-btm); --note-fold: var(--note-mint-fold); --note-tilt: 0.7deg; --tape-tilt: 1.5deg; }
+body.srv-sticky-ui .srv-benefit-card:nth-child(3) { --note-top: var(--note-sky-top); --note-btm: var(--note-sky-btm); --note-fold: var(--note-sky-fold); --note-tilt: -0.6deg; --tape-tilt: -1.2deg; }
+body.srv-sticky-ui .srv-benefit-card:nth-child(4) { --note-top: var(--note-peach-top); --note-btm: var(--note-peach-btm); --note-fold: var(--note-peach-fold); --note-tilt: 0.9deg; --tape-tilt: 1.8deg; }
+body.srv-sticky-ui .srv-benefit-card:nth-child(5) { --note-top: var(--note-lavender-top); --note-btm: var(--note-lavender-btm); --note-fold: var(--note-lavender-fold); --note-tilt: -0.8deg; --tape-tilt: -1.4deg; }
+body.srv-sticky-ui .srv-benefit-card:nth-child(6) { --note-top: var(--note-ivory-top); --note-btm: var(--note-ivory-btm); --note-fold: var(--note-ivory-fold); --note-tilt: 0.6deg; --tape-tilt: 1deg; }
+
+body.srv-sticky-ui .srv-benefit-icon-wrap {
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #0D2442 !important;
+  border: 1px solid rgba(13, 36, 66, 0.08);
+  box-shadow: 0 3px 8px rgba(13, 36, 66, 0.06);
+}
+
+/* Eligibility Checklist Note Cards */
+body.srv-sticky-ui .srv-checklist-grid {
+  gap: 20px;
+  padding-top: 8px;
+}
+
+body.srv-sticky-ui .srv-checklist-item {
+  padding: 20px 20px 22px;
+}
+
+body.srv-sticky-ui .srv-checklist-item:nth-child(odd) {
+  --note-top: var(--note-ivory-top);
+  --note-btm: var(--note-ivory-btm);
+  --note-fold: var(--note-ivory-fold);
+  --note-tilt: -0.5deg;
+  --tape-tilt: -1.2deg;
+}
+
+body.srv-sticky-ui .srv-checklist-item:nth-child(even) {
+  --note-top: var(--note-sky-top);
+  --note-btm: var(--note-sky-btm);
+  --note-fold: var(--note-sky-fold);
+  --note-tilt: 0.55deg;
+  --tape-tilt: 1.4deg;
+}
+
+/* Document Groups (3 Categorized Folder Notes) */
+body.srv-sticky-ui .srv-docs-groups {
+  gap: 26px;
+  padding-top: 10px;
+}
+
+body.srv-sticky-ui .srv-doc-category-card {
+  padding: 28px 26px 26px;
+}
+
+body.srv-sticky-ui .srv-doc-category-card:nth-child(1) { --note-top: var(--note-yellow-top); --note-btm: var(--note-yellow-btm); --note-fold: var(--note-yellow-fold); --note-tilt: -0.55deg; --tape-tilt: -1.2deg; }
+body.srv-sticky-ui .srv-doc-category-card:nth-child(2) { --note-top: var(--note-sky-top); --note-btm: var(--note-sky-btm); --note-fold: var(--note-sky-fold); --note-tilt: 0.45deg; --tape-tilt: 1deg; }
+body.srv-sticky-ui .srv-doc-category-card:nth-child(3) { --note-top: var(--note-mint-top); --note-btm: var(--note-mint-btm); --note-fold: var(--note-mint-fold); --note-tilt: -0.4deg; --tape-tilt: -0.9deg; }
+
+body.srv-sticky-ui .srv-doc-item {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(13, 36, 66, 0.07);
+  border-radius: 8px;
+}
+
+/* Process Timeline Step Cards (6 Pinned Process Steps) */
+body.srv-sticky-ui .srv-steps-timeline {
+  gap: 22px;
+  padding-top: 8px;
+}
+
+body.srv-sticky-ui .srv-step-card {
+  padding: 22px 24px;
+}
+
+body.srv-sticky-ui .srv-step-card:nth-child(3n+1) { --note-top: var(--note-ivory-top); --note-btm: var(--note-ivory-btm); --note-fold: var(--note-ivory-fold); --note-tilt: -0.45deg; }
+body.srv-sticky-ui .srv-step-card:nth-child(3n+2) { --note-top: var(--note-mint-top); --note-btm: var(--note-mint-btm); --note-fold: var(--note-mint-fold); --note-tilt: 0.4deg; }
+body.srv-sticky-ui .srv-step-card:nth-child(3n)   { --note-top: var(--note-sky-top); --note-btm: var(--note-sky-btm); --note-fold: var(--note-sky-fold); --note-tilt: -0.35deg; }
+
+/* Post-Registration Compliance Deadline Reminder Sticky Notes */
+body.srv-sticky-ui .srv-compliance-grid {
+  gap: 24px 20px;
+  padding-top: 10px;
+}
+
+body.srv-sticky-ui .srv-compliance-card {
+  padding: 24px 22px 24px !important;
+  border-left: none !important;
+}
+
+body.srv-sticky-ui .srv-compliance-card:nth-child(1) { --note-top: var(--note-peach-top); --note-btm: var(--note-peach-btm); --note-fold: var(--note-peach-fold); --note-tilt: -0.9deg; --tape-tilt: -1.5deg; }
+body.srv-sticky-ui .srv-compliance-card:nth-child(2) { --note-top: var(--note-yellow-top); --note-btm: var(--note-yellow-btm); --note-fold: var(--note-yellow-fold); --note-tilt: 0.75deg; --tape-tilt: 1.3deg; }
+body.srv-sticky-ui .srv-compliance-card:nth-child(3) { --note-top: var(--note-sky-top); --note-btm: var(--note-sky-btm); --note-fold: var(--note-sky-fold); --note-tilt: -0.65deg; --tape-tilt: -1.1deg; }
+body.srv-sticky-ui .srv-compliance-card:nth-child(4) { --note-top: var(--note-mint-top); --note-btm: var(--note-mint-btm); --note-fold: var(--note-mint-fold); --note-tilt: 0.85deg; --tape-tilt: 1.6deg; }
+
+body.srv-sticky-ui .srv-comp-badge {
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: #0D2442 !important;
+  border: 1px solid rgba(13, 36, 66, 0.1);
+}
+
+/* Sticky Sidebar Consultation Card */
+body.srv-sticky-ui .srv-sidebar-action-card {
+  --note-top: var(--note-ivory-top);
+  --note-btm: var(--note-ivory-btm);
+  --note-fold: var(--note-ivory-fold);
+  --note-tilt: 0.55deg;
+  --tape-tilt: 1.2deg;
+  padding: 28px 22px 24px;
+}
+
+/* ============================================================
+   4. TAX2BIZ DIFFERENCE 4 KPI STICKY POST-ITS (#why-tax2biz)
+   ============================================================ */
+body.srv-sticky-ui .srv-diff-stats-grid {
+  gap: 24px 20px;
+  padding-top: 12px;
+}
+
+body.srv-sticky-ui .srv-diff-stat-card {
+  padding: 26px 20px 24px;
+}
+
+body.srv-sticky-ui .srv-diff-stat-card:nth-child(1) { --note-top: var(--note-mint-top); --note-btm: var(--note-mint-btm); --note-fold: var(--note-mint-fold); --note-tilt: -1.3deg; --tape-tilt: -1.8deg; }
+body.srv-sticky-ui .srv-diff-stat-card:nth-child(2) { --note-top: var(--note-yellow-top); --note-btm: var(--note-yellow-btm); --note-fold: var(--note-yellow-fold); --note-tilt: 1deg; --tape-tilt: 1.4deg; }
+body.srv-sticky-ui .srv-diff-stat-card:nth-child(3) { --note-top: var(--note-sky-top); --note-btm: var(--note-sky-btm); --note-fold: var(--note-sky-fold); --note-tilt: -0.9deg; --tape-tilt: -1.3deg; }
+body.srv-sticky-ui .srv-diff-stat-card:nth-child(4) { --note-top: var(--note-peach-top); --note-btm: var(--note-peach-btm); --note-fold: var(--note-peach-fold); --note-tilt: 1.2deg; --tape-tilt: 1.7deg; }
+
+/* ============================================================
+   5. CUSTOMER REVIEWS STICKY NOTES MARQUEE (#feedback)
+   ============================================================ */
+body.srv-sticky-ui .marquee-row {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+body.srv-sticky-ui .reviews-marquee-container .review-card {
+  border-radius: 3px !important;
+  border: none !important;
+  position: relative;
+  overflow: visible !important;
+  --note-top: var(--note-ivory-top);
+  --note-btm: var(--note-ivory-btm);
+  --note-fold: var(--note-ivory-fold);
+  --note-tilt: -0.7deg;
+
+  background: linear-gradient(
+    315deg,
+    transparent 13.5px,
+    var(--note-btm) 14px,
+    var(--note-top) 100%
+  ) !important;
+  filter: drop-shadow(0 8px 16px rgba(13, 36, 66, 0.08)) !important;
+  box-shadow: none !important;
+  transform: rotate(var(--note-tilt));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+body.srv-sticky-ui .reviews-marquee-container .review-card:nth-child(4n+1) { --note-top: var(--note-yellow-top); --note-btm: var(--note-yellow-btm); --note-fold: var(--note-yellow-fold); --note-tilt: -0.8deg; }
+body.srv-sticky-ui .reviews-marquee-container .review-card:nth-child(4n+2) { --note-top: var(--note-mint-top); --note-btm: var(--note-mint-btm); --note-fold: var(--note-mint-fold); --note-tilt: 0.65deg; }
+body.srv-sticky-ui .reviews-marquee-container .review-card:nth-child(4n+3) { --note-top: var(--note-sky-top); --note-btm: var(--note-sky-btm); --note-fold: var(--note-sky-fold); --note-tilt: -0.55deg; }
+body.srv-sticky-ui .reviews-marquee-container .review-card:nth-child(4n)   { --note-top: var(--note-peach-top); --note-btm: var(--note-peach-btm); --note-fold: var(--note-peach-fold); --note-tilt: 0.75deg; }
+
+body.srv-sticky-ui .reviews-marquee-container .review-card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 66px;
+  height: 18px;
+  background: rgba(196, 214, 238, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 4px rgba(13, 36, 66, 0.07);
+  transform: translateX(-50%) rotate(-1deg);
+  pointer-events: none;
+}
+
+body.srv-sticky-ui .reviews-marquee-container .review-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 19px;
+  height: 19px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, var(--note-fold) 49.5%, transparent 50.5%);
+  box-shadow: -2px -2px 4px rgba(13, 36, 66, 0.06);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  body.srv-sticky-ui .reviews-marquee-container .review-card:hover {
+    transform: rotate(0deg) translateY(-5px) scale(1.01);
+    filter: drop-shadow(0 16px 28px rgba(13, 36, 66, 0.14)) !important;
+    z-index: 8;
+  }
+}
+
+/* ============================================================
+   6. MOBILE & TABLET RESPONSIVENESS
+   ============================================================ */
+@media (max-width: 860px) {
+  body.srv-sticky-ui .srv-packages-grid {
+    gap: 36px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  body.srv-sticky-ui .srv-package-card,
+  body.srv-sticky-ui .srv-hero-card-left,
+  body.srv-sticky-ui .srv-hero-card-right {
+    --note-tilt: 0deg !important;
+    transform: rotate(0deg) !important;
+  }
+
+  body.srv-sticky-ui .sticky-note-surface {
+    --note-tilt: 0deg !important;
+    transform: rotate(0deg) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body.srv-sticky-ui .srv-packages-section .srv-section-title {
+    font-size: 1.75rem;
+  }
+
+  body.srv-sticky-ui .srv-package-card {
+    padding: 30px 22px 26px !important;
+  }
+
+  body.srv-sticky-ui .srv-pkg-amount {
+    font-size: 2.15rem !important;
+  }
+
+  body.srv-sticky-ui .srv-benefits-grid,
+  body.srv-sticky-ui .srv-compliance-grid,
+  body.srv-sticky-ui .srv-diff-stats-grid {
+    gap: 24px;
+  }
+}

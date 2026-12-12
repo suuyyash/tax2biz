@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Interview &amp; Evaluation Form | Tax2Biz Talent Acquisition</title>
+  <meta name="description" content="Official printable and fillable Candidate Interview &amp; Assessment Dossier for Tax2Biz India." />
+
+  <!-- Inter Typography & Phosphor Icons (Screen Toolbar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+
+  <style>
+    /* ============================================================
+       TAX2BIZ BRAND DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --navy: #142D4E;
+      --navy-dark: #0D2038;
+      --navy-tint: #EFF4FA;
+      --green: #18A078;
+      --green-dark: #118160;
+      --green-bg: #E8F8F3;
+      --green-border: #9EE4CE;
+      --slate: #475569;
+      --muted: #64748B;
+      --border: #D5DEE9;
+      --border-soft: #E6ECF4;
+      --surface: #F7F9FC;
+      --white: #FFFFFF;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FCD34D;
+      --amber-text: #92400E;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font);
+      background: #E2E8F0;
+      color: #0F172A;
+      line-height: 1.4;
+      padding-bottom: 48px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* ============================================================
+       SCREEN-ONLY CONTROL TOOLBAR (.no-print)
+       ============================================================ */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--green);
+      box-shadow: 0 4px 18px rgba(13, 32, 56, 0.2);
+      padding: 12px 24px;
+    }
+
+    .toolbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar-logo-pill {
+      background: var(--white);
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .toolbar-logo-pill img {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    .toolbar-meta h1 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1px;
+    }
+
+    .toolbar-meta p {
+      font-size: 0.74rem;
+      color: #CBD5E1;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .tb-btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: var(--white);
+    }
+
+    .tb-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .tb-btn-primary {
+      background: var(--green);
+      color: var(--white);
+      box-shadow: 0 2px 10px rgba(24, 160, 120, 0.35);
+    }
+
+    .tb-btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .screen-hint-bar {
+      max-width: 210mm;
+      margin: 18px auto 0;
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--slate);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .screen-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .screen-hint-pill i {
+      color: var(--green);
+      font-size: 14px;
+    }
+
+    /* ============================================================
+       A4 PRINTABLE SHEETS (Exact 2-Page Architecture)
+       ============================================================ */
+    .sheets-stack {
+      max-width: 210mm;
+      margin: 14px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--white);
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 10mm 12mm 9mm;
+    }
+
+    /* Top Brand Bar Ribbon */
+    .sheet-top-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 70%, var(--green) 70%, var(--green) 100%);
+    }
+
+    /* ── Letterhead Header (Page 1) ── */
+    .doc-letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .lh-brand-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .lh-logo {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      object-position: left center;
+      align-self: flex-start;
+      display: block;
+    }
+
+    .lh-tagline {
+      font-size: 0.63rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .lh-doc-box {
+      border: 1.2px solid var(--navy);
+      border-radius: 6px;
+      overflow: hidden;
+      min-width: 225px;
+      font-size: 0.68rem;
+    }
+
+    .lh-doc-box-head {
+      background: var(--navy);
+      color: var(--white);
+      padding: 4px 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lh-doc-tag {
+      background: var(--green);
+      color: var(--white);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 0.6rem;
+    }
+
+    .lh-doc-box-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+    }
+
+    .lh-meta-cell {
+      padding: 4px 9px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lh-meta-cell:first-child {
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .lh-meta-cell span {
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .lh-meta-cell input {
+      border: none;
+      background: transparent;
+      font-family: var(--font);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 0;
+      width: 100%;
+      outline: none;
+    }
+
+    /* Compact Page 2 Header */
+    .doc-running-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .rh-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rh-logo {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    .rh-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+    }
+
+    .rh-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rh-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
+      color: var(--slate);
+    }
+
+    .rh-cand-echo {
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 4px;
+      min-width: 140px;
+    }
+
+    .rh-badge {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Form Main Title Banner */
+    .form-title-strip {
+      background: var(--navy-tint);
+      border-left: 4px solid var(--green);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .form-title-strip h2 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .form-title-strip p {
+      font-size: 0.68rem;
+      color: var(--slate);
+    }
+
+    .confidential-stamp {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* ── Section Blocks ── */
+    .sec-block {
+      margin-bottom: 10px;
+    }
+
+    .sec-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 4px 10px;
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .sec-header-num {
+      color: #6EE7B7;
+      margin-right: 6px;
+    }
+
+    .sec-header-hint {
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: #CBD5E1;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .sec-body {
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      padding: 8px 10px;
+      background: var(--white);
+    }
+
+    /* ── Grids & Field Cells ── */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 10px; }
+    .col-span-2 { grid-column: span 2; }
+    .col-span-3 { grid-column: span 3; }
+
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .f-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+
+    .f-input {
+      width: 100%;
+      height: 26px;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-bottom: 1.5px solid #B7C5D6;
+      border-radius: 4px;
+      background: var(--surface);
+      font-family: var(--font);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: #0F172A;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .f-input:focus {
+      background: var(--white);
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(24, 160, 120, 0.15);
+    }
+
+    .f-input::placeholder {
+      color: #94A3B8;
+      font-weight: 400;
+      font-size: 0.7rem;
+    }
+
+    /* Textarea with ruled lines effect & auto print mirror */
+    .f-textarea-wrap {
+      position: relative;
+    }
+
+    .f-textarea {
+      width: 100%;
+      min-height: 52px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--surface);
+      background-image: repeating-linear-gradient(transparent, transparent 17px, #E2E8F0 17px, #E2E8F0 18px);
+      font-family: var(--font);
+      font-size: 0.74rem;
+      line-height: 18px;
+      color: #0F172A;
+      resize: none;
+      outline: none;
+    }
+
+    .f-textarea:focus {
+      background-color: var(--white);
+      border-color: var(--green);
+    }
+
+    .print-mirror {
+      display: none;
+    }
+
+    /* Checkboxes & Radio Chips */
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: #1E293B;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"],
+    .check-item input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 13px;
+      height: 13px;
+      border: 1.4px solid var(--navy);
+      border-radius: 3px;
+      background: var(--white);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item input[type="radio"] {
+      border-radius: 50%;
+    }
+
+    .check-item input[type="checkbox"]::before,
+    .check-item input[type="radio"]::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      transform: scale(0);
+      transition: 0.1s transform ease-in-out;
+      background: var(--green);
+    }
+
+    .check-item input[type="checkbox"]::before {
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      width: 9px;
+      height: 9px;
+    }
+
+    .check-item input[type="radio"]::before {
+      border-radius: 50%;
+      width: 7px;
+      height: 7px;
+    }
+
+    .check-item input[type="checkbox"]:checked,
+    .check-item input[type="radio"]:checked {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .check-item input[type="checkbox"]:checked::before,
+    .check-item input[type="radio"]:checked::before {
+      transform: scale(1);
+    }
+
+    /* Domain Pills Grid */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    /* Clean Tables (Education & Scorecard) */
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+
+    .form-table th {
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+    }
+
+    .form-table td {
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .form-table td input {
+      width: 100%;
+      height: 22px;
+      border: none;
+      background: transparent;
+      font-family: var(--font);
+      font-size: 0.74rem;
+      color: #0F172A;
+      outline: none;
+    }
+
+    .form-table td input:focus {
+      background: var(--surface);
+      border-radius: 3px;
+    }
+
+    /* Candidate Declaration Box */
+    .declaration-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-top: auto;
+    }
+
+    .declaration-text {
+      font-size: 0.67rem;
+      color: var(--slate);
+      line-height: 1.42;
+      margin-bottom: 10px;
+    }
+
+    .cand-sign-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.3fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .sign-line-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sign-line {
+      height: 24px;
+      border-bottom: 1.2px solid var(--navy);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .sign-line input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: var(--font);
+      font-size: 0.74rem;
+      color: #0F172A;
+      padding-bottom: 2px;
+      outline: none;
+    }
+
+    .sign-caption {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── Page 2 Evaluation Scorecard Styling ── */
+    .score-guide-strip {
+      background: var(--navy-tint);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      color: var(--navy);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .score-guide-strip strong {
+      font-weight: 700;
+    }
+
+    .score-table th {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .score-table tbody tr:nth-child(even) {
+      background: var(--surface);
+    }
+
+    .crit-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.74rem;
+      display: block;
+    }
+
+    .crit-sub {
+      font-size: 0.63rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Interactive 1-5 Rating Pills */
+    .rating-scale {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .rate-opt {
+      position: relative;
+      display: inline-flex;
+      cursor: pointer;
+    }
+
+    .rate-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rate-opt span {
+      width: 21px;
+      height: 21px;
+      border-radius: 4px;
+      border: 1.2px solid #B7C5D6;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .rate-opt input:checked + span {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .score-total-row td {
+      background: var(--green-bg) !important;
+      border-color: var(--green-border);
+      padding: 6px 8px;
+    }
+
+    .total-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .total-score-val {
+      color: var(--green-dark);
+      font-size: 0.96rem;
+    }
+
+    /* Side-by-Side Strengths & Concerns */
+    .notes-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .note-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .note-card-head {
+      padding: 5px 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .note-card-head.strengths {
+      background: var(--green-bg);
+      color: #065F46;
+      border-bottom: 1.5px solid var(--green);
+    }
+
+    .note-card-head.concerns {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-bottom: 1.5px solid #F59E0B;
+    }
+
+    .note-card .f-textarea {
+      border: none;
+      border-radius: 0;
+      min-height: 76px;
+      background-color: var(--white);
+    }
+
+    /* Final Hiring Decision Box */
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .decision-card {
+      border: 1.3px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+
+    .decision-card:has(input:checked) {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .decision-card.reject:has(input:checked) {
+      border-color: #EF4444;
+      background: #FEF2F2;
+    }
+
+    .decision-card strong {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--navy);
+    }
+
+    .decision-card small {
+      display: block;
+      font-size: 0.6rem;
+      color: var(--muted);
+    }
+
+    /* Panel Sign-off */
+    .panel-sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .panel-sign-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: var(--surface);
+    }
+
+    .panel-role {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-line {
+      border-bottom: 1px solid #94A3B8;
+      height: 22px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .panel-line input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: var(--font);
+      font-size: 0.72rem;
+      color: #0F172A;
+      outline: none;
+    }
+
+    .panel-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Running Page Footer */
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+
+    .sheet-footer strong {
+      color: var(--navy);
+    }
+
+    /* ============================================================
+       PRINT STYLES (@page A4 & Clean Exact Color Fidelity)
+       ============================================================ */
+    @page {
+      size: A4 portrait;
+      margin: 9mm 10mm;
+    }
+
+    @media print {
+      body {
+        background: var(--white) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      .screen-toolbar,
+      .screen-hint-bar {
+        display: none !important;
+      }
+
+      .sheets-stack {
+        margin: 0 !important;
+        gap: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        min-height: 277mm !important;
+        height: 277mm !important;
+        padding: 5mm 2mm 3mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+
+      .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* Hide screen placeholder hints so blank sheets stay crisp for handwriting */
+      input::placeholder,
+      textarea::placeholder {
+        color: transparent !important;
+      }
+
+      /* Print textarea mirror neatly so long notes never scroll or clip */
+      .f-textarea {
+        display: none !important;
+      }
+
+      .print-mirror {
+        display: block !important;
+        min-height: 50px;
+        padding: 4px 7px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background-color: var(--surface);
+        background-image: repeating-linear-gradient(transparent, transparent 16px, #E2E8F0 16px, #E2E8F0 17px);
+        font-size: 0.72rem;
+        line-height: 17px;
+        color: #0F172A;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .note-card .print-mirror {
+        min-height: 76px;
+        border: none;
+        border-radius: 0;
+        background-color: var(--white);
+      }
+
+      .f-input {
+        background: var(--white) !important;
+      }
+    }
+
+    /* Mobile Screen Fallback */
+    @media (max-width: 820px) {
+      body {
+        padding-bottom: 24px;
+      }
+      .sheets-stack {
+        padding: 0 10px;
+      }
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 16px 14px;
+      }
+      .doc-letterhead,
+      .doc-running-head,
+      .form-title-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .grid-2, .grid-3, .grid-4,
+      .domain-grid, .notes-split,
+      .decision-grid, .panel-sign-grid,
+      .cand-sign-row {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2, .col-span-3 {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN-ONLY CONTROL TOOLBAR -->
+  <header class="screen-toolbar no-print" role="banner">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">
+        <span class="toolbar-logo-pill">
+          <img src="tax2biz.png" alt="Tax2Biz Logo" width="90" height="24" />
+        </span>
+        <div class="toolbar-meta">
+          <h1>Candidate Interview &amp; Evaluation Dossier</h1>
+          <p>Form TXB-HR-INT-01 &bull; Fill digitally or print blank sheets for pen &amp; paper interviews</p>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="tb-btn tb-btn-ghost" id="btn-clear-form" title="Reset all inputs for blank A4 print">
+          <i class="ph-bold ph-eraser"></i>
+          <span>Clear Blank Form</span>
+        </button>
+        <button type="button" class="tb-btn tb-btn-primary" id="btn-print-form">
+          <i class="ph-bold ph-printer"></i>
+          <span>Print / Save A4 PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="screen-hint-bar no-print">
+    <span class="screen-hint-pill"><i class="ph-bold ph-file-pdf"></i> Formatted for 2 Clean A4 Portrait Sheets (Page 1: Candidate Profile &bull; Page 2: Panel Scorecard)</span>
+    <span class="screen-hint-pill"><i class="ph-bold ph-paint-brush-broad"></i> Tip: Enable "Background graphics" in Print dialog for Navy &amp; Emerald branding</span>
+  </div>
+
+  <!-- 2-PAGE A4 SHEET CONTAINER -->
+  <main class="sheets-stack" id="interview-dossier">
+
+    <!-- ==========================================================
+         PAGE 1 — CANDIDATE APPLICATION & PROFILE SHEET
+         ========================================================== -->
+    <section class="a4-sheet" aria-label="Page 1: Candidate Profile Form">
+      <div class="sheet-top-ribbon" aria-hidden="true"></div>
+
+      <!-- Tax2Biz Official Letterhead -->
+      <div class="doc-letterhead">
+        <div class="lh-brand-col">
+          <img src="tax2biz.png" alt="Tax2Biz" class="lh-logo" />
+          <span class="lh-tagline">Tax &bull; Business Registration &bull; GST &bull; Enterprise Compliance</span>
+        </div>
+
+        <div class="lh-doc-box">
+          <div class="lh-doc-box-head">
+            <span>Interview Dossier</span>
+            <span class="lh-doc-tag">TXB-HR-INT-01</span>
+          </div>
+          <div class="lh-doc-box-grid">
+            <div class="lh-meta-cell">
+              <span>Date of Interview</span>
+              <input type="text" id="meta-date" placeholder="DD / MM / YYYY" />
+            </div>
+            <div class="lh-meta-cell">
+              <span>Candidate Ref No.</span>
+              <input type="text" id="meta-ref" placeholder="TXB-2026-____" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Banner Strip -->
+      <div class="form-title-strip">
+        <div>
+          <h2>Candidate Interview &amp; Assessment Form</h2>
+          <p>To be completed accurately prior to or during the candidate evaluation session.</p>
+        </div>
+        <span class="confidential-stamp">Confidential &bull; HR Record</span>
+      </div>
+
+      <!-- Section 1: Position & Interview Logistics -->
+      <div class="sec-block">
+        <div class="sec-header">
+          <div><span class="sec-header-num">01</span>Position &amp; Interview Details</div>
+          <span class="sec-header-hint">For HR &amp; Candidate</span>
+        </div>
+        <div class="sec-body">
+          <div class="grid-3" style="margin-bottom: 7px;">
+            <div class="f-group">
+              <label class="f-label" for="pos-title">Position Applied For *</label>
+              <input type="text" id="pos-title" class="f-input" placeholder="e.g. Senior Tax Associate / CA" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="pos-dept">Department / Vertical</label>
+              <input type="text" id="pos-dept" class="f-input" placeholder="Tax & Audit / Corporate / Tech" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="pos-location">Preferred Work Location</label>
+              <input type="text" id="pos-location" class="f-input" placeholder="Mumbai / Delhi NCR / Remote" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="f-group">
+              <span class="f-label">Interview Mode</span>
+              <div class="check-row">
+                <label class="check-item"><input type="radio" name="interview_mode" value="In-Person" /> In-Person Office</label>
+                <label class="check-item"><input type="radio" name="interview_mode" value="Video" /> Video Call</label>
+                <label class="check-item"><input type="radio" name="interview_mode" value="Telephonic" /> Telephonic</label>
+              </div>
+            </div>
+            <div class="f-group">
+              <span class="f-label">Assessment Stage</span>
+              <div class="check-row">
+                <label class="check-item"><input type="checkbox" /> R1: Screening</label>
+                <label class="check-item"><input type="checkbox" /> R2: Technical</label>
+                <label class="check-item"><input type="checkbox" /> R3: Partner / Final</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Candidate Personal Information -->
+      <div class="sec-block">
+        <div class="sec-header">
+          <div><span class="sec-header-num">02</span>Candidate Personal Profile</div>
+          <span class="sec-header-hint">Print Clearly in Block Letters</span>
+        </div>
+        <div class="sec-body">
+          <div class="grid-3" style="margin-bottom: 7px;">
+            <div class="f-group">
+              <label class="f-label" for="cand-name">Full Name (as per PAN / ID) *</label>
+              <input type="text" id="cand-name" class="f-input" placeholder="Enter candidate full name" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="cand-phone">Mobile Number (+91) *</label>
+              <input type="tel" id="cand-phone" class="f-input" placeholder="10-digit mobile number" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="cand-email">Email Address *</label>
+              <input type="email" id="cand-email" class="f-input" placeholder="candidate@email.com" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="f-group">
+              <label class="f-label" for="cand-city">Current City &amp; State</label>
+              <input type="text" id="cand-city" class="f-input" placeholder="e.g. Pune, Maharashtra" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="cand-linkedin">LinkedIn / Portfolio URL</label>
+              <input type="text" id="cand-linkedin" class="f-input" placeholder="linkedin.com/in/..." />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="cand-notice">Notice Period / Availability</label>
+              <input type="text" id="cand-notice" class="f-input" placeholder="Immediate / 15 Days / 30 Days" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Academic & Professional Credentials -->
+      <div class="sec-block">
+        <div class="sec-header">
+          <div><span class="sec-header-num">03</span>Education, Credentials &amp; Compensation</div>
+        </div>
+        <div class="sec-body">
+          <table class="form-table" style="margin-bottom: 8px;">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Degree / Qualification</th>
+                <th style="width: 30%;">University / Board / Institute</th>
+                <th style="width: 26%;">Membership / Reg. No. (ICAI/ICSI)</th>
+                <th style="width: 16%;">Year &amp; % / Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" placeholder="e.g. CA / CS / MBA" /></td>
+                <td><input type="text" placeholder="e.g. ICAI / Delhi University" /></td>
+                <td><input type="text" placeholder="e.g. M.No. 54XXXX / NA" /></td>
+                <td><input type="text" placeholder="2023 · 68%" /></td>
+              </tr>
+              <tr>
+                <td><input type="text" placeholder="e.g. B.Com / LLB / B.Tech" /></td>
+                <td><input type="text" placeholder="University / College name" /></td>
+                <td><input type="text" placeholder="Registration / Bar No. if any" /></td>
+                <td><input type="text" placeholder="2020 · 74%" /></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-4">
+            <div class="f-group">
+              <label class="f-label" for="exp-years">Total Experience (Yrs)</label>
+              <input type="text" id="exp-years" class="f-input" placeholder="e.g. 3.5 Years" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="exp-org">Current / Last Employer</label>
+              <input type="text" id="exp-org" class="f-input" placeholder="Firm / Company name" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="ctc-curr">Current CTC (₹ LPA)</label>
+              <input type="text" id="ctc-curr" class="f-input" placeholder="e.g. ₹6.5 LPA" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="ctc-exp">Expected CTC (₹ LPA)</label>
+              <input type="text" id="ctc-exp" class="f-input" placeholder="e.g. ₹8.5 LPA" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Core Functional Expertise & Skills -->
+      <div class="sec-block">
+        <div class="sec-header">
+          <div><span class="sec-header-num">04</span>Core Practice &amp; Domain Proficiency</div>
+          <span class="sec-header-hint">Check All Relevant Areas</span>
+        </div>
+        <div class="sec-body">
+          <div class="domain-grid">
+            <label class="check-item"><input type="checkbox" /> Direct Tax (ITR 1–7)</label>
+            <label class="check-item"><input type="checkbox" /> GST Filings &amp; Audits</label>
+            <label class="check-item"><input type="checkbox" /> MCA / ROC Incorporation</label>
+            <label class="check-item"><input type="checkbox" /> Statutory &amp; Tax Audit</label>
+            <label class="check-item"><input type="checkbox" /> Trademark / IPR Legal</label>
+            <label class="check-item"><input type="checkbox" /> Accounting / Tally / Zoho</label>
+            <label class="check-item"><input type="checkbox" /> Client Advisory / Sales</label>
+            <label class="check-item"><input type="checkbox" /> Product / Software Engg.</label>
+          </div>
+
+          <div class="f-group">
+            <label class="f-label" for="cand-skills">Technical Stack, Compliance Software, or Notable Achievements</label>
+            <div class="f-textarea-wrap">
+              <textarea id="cand-skills" class="f-textarea" placeholder="List software proficiency (Tally Prime, ClearTax, Winman, MCA V3, Excel, SQL/Python) or notable client/project milestones..."></textarea>
+              <div class="print-mirror" data-mirror="cand-skills"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate Declaration & Sign-Off -->
+      <div class="declaration-box">
+        <p class="declaration-text">
+          <strong>Candidate Declaration:</strong> I certify that all information provided in this form and attached resume is true, complete, and accurate to the best of my knowledge. I understand that any misrepresentation or omission may lead to disqualification or termination of employment with Tax2Biz.
+        </p>
+        <div class="cand-sign-row">
+          <div class="sign-line-wrap">
+            <div class="sign-line"><input type="text" placeholder="DD / MM / YYYY" /></div>
+            <span class="sign-caption">Date</span>
+          </div>
+          <div class="sign-line-wrap">
+            <div class="sign-line"><input type="text" placeholder="City" /></div>
+            <span class="sign-caption">Place</span>
+          </div>
+          <div class="sign-line-wrap">
+            <div class="sign-line"><input type="text" placeholder="" /></div>
+            <span class="sign-caption">Candidate Signature</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span><strong>Tax2Biz India</strong> &bull; Talent Acquisition &amp; People Operations</span>
+        <span>Form TXB-HR-INT-01 &bull; <strong>Page 1 of 2</strong></span>
+      </footer>
+    </section>
+
+    <!-- ==========================================================
+         PAGE 2 — INTERVIEWER SCORECARD & HIRING DECISION
+         ========================================================== -->
+    <section class="a4-sheet" aria-label="Page 2: Interviewer Assessment & Decision">
+      <div class="sheet-top-ribbon" aria-hidden="true"></div>
+
+      <!-- Compact Page 2 Running Header -->
+      <div class="doc-running-head">
+        <div class="rh-left">
+          <img src="tax2biz.png" alt="Tax2Biz" class="rh-logo" />
+          <span class="rh-divider"></span>
+          <span class="rh-title">Panel Scorecard</span>
+        </div>
+        <div class="rh-right">
+          <span>Candidate:</span>
+          <span class="rh-cand-echo" id="echo-cand-name">&nbsp;</span>
+          <span class="rh-badge">Internal Evaluation Only</span>
+        </div>
+      </div>
+
+      <!-- Rating Guide Strip -->
+      <div class="score-guide-strip">
+        <span><strong>Scoring Scale:</strong></span>
+        <span><strong>1</strong> = Does Not Meet</span>
+        <span><strong>2</strong> = Needs Development</span>
+        <span><strong>3</strong> = Meets Expectations</span>
+        <span><strong>4</strong> = Exceeds Expectations</span>
+        <span><strong>5</strong> = Exceptional / Top 5%</span>
+      </div>
+
+      <!-- Section 5: Structured Competency Scorecard -->
+      <div class="sec-block">
+        <div class="sec-header">
+          <div><span class="sec-header-num">05</span>Competency &amp; Technical Evaluation Matrix</div>
+          <span class="sec-header-hint">Select or Circle Rating 1–5 per Row</span>
+        </div>
+        <div class="sec-body" style="padding: 0; border-top: none;">
+          <table class="form-table score-table">
+            <thead>
+              <tr>
+                <th style="width: 34%;">Evaluation Dimension</th>
+                <th style="width: 24%; text-align: center;">Score (1 to 5)</th>
+                <th style="width: 42%;">Interviewer Observations &amp; Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="crit-name">1. Domain &amp; Technical Mastery</span>
+                  <span class="crit-sub">Accuracy in Tax / GST / MCA rules or core technical skills</span>
+                </td>
+                <td>
+                  <div class="rating-scale" data-crit="1">
+                    <label class="rate-opt"><input type="radio" name="score_1" value="1" /><span>1</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_1" value="2" /><span>2</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_1" value="3" /><span>3</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_1" value="4" /><span>4</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_1" value="5" /><span>5</span></label>
+                  </div>
+                </td>
+                <td><input type="text" placeholder="Case accuracy, depth of statutory/tech concepts..." /></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="crit-name">2. Analytical &amp; Problem Solving</span>
+                  <span class="crit-sub">Structured reasoning, attention to detail &amp; edge cases</span>
+                </td>
+                <td>
+                  <div class="rating-scale" data-crit="2">
+                    <label class="rate-opt"><input type="radio" name="score_2" value="1" /><span>1</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_2" value="2" /><span>2</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_2" value="3" /><span>3</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_2" value="4" /><span>4</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_2" value="5" /><span>5</span></label>
+                  </div>
+                </td>
+                <td><input type="text" placeholder="Scenario breakdown, logical speed & accuracy..." /></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="crit-name">3. Communication &amp; Client Presence</span>
+                  <span class="crit-sub">Clarity, confidence, active listening &amp; advisory poise</span>
+                </td>
+                <td>
+                  <div class="rating-scale" data-crit="3">
+                    <label class="rate-opt"><input type="radio" name="score_3" value="1" /><span>1</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_3" value="2" /><span>2</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_3" value="3" /><span>3</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_3" value="4" /><span>4</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_3" value="5" /><span>5</span></label>
+                  </div>
+                </td>
+                <td><input type="text" placeholder="Clarity explaining complex rules simply..." /></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="crit-name">4. Ownership &amp; Execution Speed</span>
+                  <span class="crit-sub">Accountability, deadline discipline under compliance peaks</span>
+                </td>
+                <td>
+                  <div class="rating-scale" data-crit="4">
+                    <label class="rate-opt"><input type="radio" name="score_4" value="1" /><span>1</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_4" value="2" /><span>2</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_4" value="3" /><span>3</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_4" value="4" /><span>4</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_4" value="5" /><span>5</span></label>
+                  </div>
+                </td>
+                <td><input type="text" placeholder="Examples of high ownership & turnaround times..." /></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="crit-name">5. Practical Case / Live Assignment</span>
+                  <span class="crit-sub">Tax computation, drafting test, audit review or live task</span>
+                </td>
+                <td>
+                  <div class="rating-scale" data-crit="5">
+                    <label class="rate-opt"><input type="radio" name="score_5" value="1" /><span>1</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_5" value="2" /><span>2</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_5" value="3" /><span>3</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_5" value="4" /><span>4</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_5" value="5" /><span>5</span></label>
+                  </div>
+                </td>
+                <td><input type="text" placeholder="Test accuracy, tool speed & error rate..." /></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="crit-name">6. Culture Alignment &amp; Growth</span>
+                  <span class="crit-sub">Integrity, coachability &amp; founder-first mindset at Tax2Biz</span>
+                </td>
+                <td>
+                  <div class="rating-scale" data-crit="6">
+                    <label class="rate-opt"><input type="radio" name="score_6" value="1" /><span>1</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_6" value="2" /><span>2</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_6" value="3" /><span>3</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_6" value="4" /><span>4</span></label>
+                    <label class="rate-opt"><input type="radio" name="score_6" value="5" /><span>5</span></label>
+                  </div>
+                </td>
+                <td><input type="text" placeholder="Long-term motivation, curiosity & collaboration..." /></td>
+              </tr>
+
+              <!-- Total Composite Score -->
+              <tr class="score-total-row">
+                <td>
+                  <strong style="color: var(--navy); font-size: 0.78rem;">TOTAL COMPOSITE SCORE</strong>
+                </td>
+                <td style="text-align: center;">
+                  <div class="total-score-pill">
+                    <span class="total-score-val" id="total-score-display">___</span>
+                    <span>/ 30</span>
+                  </div>
+                </td>
+                <td style="font-size: 0.65rem; color: var(--slate); font-weight: 600;">
+                  25–30: Strong Hire &bull; 19–24: Hire &bull; 14–18: Hold &bull; &lt;14: Reject
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 6: Qualitative Summary (Strengths vs Concerns) -->
+      <div class="sec-block">
+        <div class="sec-header">
+          <div><span class="sec-header-num">06</span>Qualitative Interview Summary</div>
+        </div>
+        <div class="notes-split" style="margin-top: 6px;">
+          <div class="note-card">
+            <div class="note-card-head strengths">Key Strengths &amp; Standout Highlights</div>
+            <textarea id="eval-strengths" class="f-textarea" placeholder="Document verified achievements, technical edge, and positive behavioral cues..."></textarea>
+            <div class="print-mirror" data-mirror="eval-strengths"></div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-card-head concerns">Gaps, Red Flags &amp; Verification Areas</div>
+            <textarea id="eval-concerns" class="f-textarea" placeholder="Note skill gaps, training needs, compensation variance, or reference check items..."></textarea>
+            <div class="print-mirror" data-mirror="eval-concerns"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7: Final Recommendation & Offer Inputs -->
+      <div class="sec-block">
+        <div class="sec-header">
+          <div><span class="sec-header-num">07</span>Final Hiring Panel Recommendation</div>
+        </div>
+        <div class="sec-body">
+          <div class="decision-grid">
+            <label class="decision-card">
+              <input type="radio" name="hiring_decision" value="Strong Hire" />
+              <div>
+                <strong>Strong Hire</strong>
+                <small>Fast-track final offer</small>
+              </div>
+            </label>
+            <label class="decision-card">
+              <input type="radio" name="hiring_decision" value="Hire" />
+              <div>
+                <strong>Recommend Hire</strong>
+                <small>Meets role bar</small>
+              </div>
+            </label>
+            <label class="decision-card">
+              <input type="radio" name="hiring_decision" value="Hold" />
+              <div>
+                <strong>Hold / Next Round</strong>
+                <small>Needs further review</small>
+              </div>
+            </label>
+            <label class="decision-card reject">
+              <input type="radio" name="hiring_decision" value="Do Not Proceed" />
+              <div>
+                <strong>Do Not Proceed</strong>
+                <small>Not aligned for role</small>
+              </div>
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <div class="f-group">
+              <label class="f-label" for="rec-role">Recommended Role / Band</label>
+              <input type="text" id="rec-role" class="f-input" placeholder="e.g. Associate Partner (L2)" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="rec-ctc">Approved Offer Range (₹ LPA)</label>
+              <input type="text" id="rec-ctc" class="f-input" placeholder="e.g. ₹7.8 LPA Fixed + Variable" />
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="rec-join">Target Joining Date</label>
+              <input type="text" id="rec-join" class="f-input" placeholder="DD / MM / YYYY" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 8: Panel & HR Sign-off -->
+      <div class="sec-block" style="margin-bottom: 6px;">
+        <div class="sec-header">
+          <div><span class="sec-header-num">08</span>Panel Sign-Off &amp; Authorization</div>
+        </div>
+        <div class="panel-sign-grid">
+          <div class="panel-sign-box">
+            <div class="panel-role">Interviewer 1 (Technical / CA)</div>
+            <div class="panel-line"><input type="text" placeholder="Name &amp; Designation" /></div>
+            <div class="panel-sub"><span>Signature</span><span>Date: ____/____</span></div>
+          </div>
+
+          <div class="panel-sign-box">
+            <div class="panel-role">Hiring Manager / Practice Head</div>
+            <div class="panel-line"><input type="text" placeholder="Name &amp; Designation" /></div>
+            <div class="panel-sub"><span>Signature</span><span>Date: ____/____</span></div>
+          </div>
+
+          <div class="panel-sign-box">
+            <div class="panel-role">HR / Talent Acquisition Lead</div>
+            <div class="panel-line"><input type="text" placeholder="Name &amp; Designation" /></div>
+            <div class="panel-sub"><span>Signature</span><span>Date: ____/____</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span><strong>Tax2Biz India</strong> &bull; Strictly Confidential Internal Evaluation Sheet</span>
+        <span>Form TXB-HR-INT-01 &bull; <strong>Page 2 of 2</strong></span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Live Echo Candidate Name onto Page 2 Running Header
+      const candNameInput = document.getElementById('cand-name');
+      const echoCandName = document.getElementById('echo-cand-name');
+
+      function syncCandidateEcho() {
+        if (!echoCandName || !candNameInput) return;
+        const val = candNameInput.value.trim();
+        echoCandName.textContent = val || '\u00A0';
+      }
+
+      if (candNameInput) {
+        candNameInput.addEventListener('input', syncCandidateEcho);
+        candNameInput.addEventListener('change', syncCandidateEcho);
+      }
+
+      // 2. Sync Multi-line Textareas to Print Mirrors (Prevents PDF/Print Clipping)
+      const textareas = document.querySelectorAll('.f-textarea');
+      function syncTextareaMirror(ta) {
+        if (!ta || !ta.id) return;
+        const mirror = document.querySelector('.print-mirror[data-mirror="' + ta.id + '"]');
+        if (mirror) {
+          mirror.textContent = ta.value || '';
+        }
+      }
+
+      document.addEventListener('input', function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains('f-textarea')) {
+          syncTextareaMirror(e.target);
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains('f-textarea')) {
+          syncTextareaMirror(e.target);
+        }
+      });
+
+      textareas.forEach(ta => {
+        syncTextareaMirror(ta);
+      });
+
+      // 3. Live Total Score Calculator (6 Dimensions x 5 = 30 Max)
+      const scoreRadios = document.querySelectorAll('.rating-scale input[type="radio"]');
+      const totalDisplay = document.getElementById('total-score-display');
+
+      function recalculateScore() {
+        if (!totalDisplay) return;
+        let total = 0;
+        let count = 0;
+        for (let i = 1; i <= 6; i++) {
+          const checked = document.querySelector('input[name="score_' + i + '"]:checked');
+          if (checked) {
+            total += parseInt(checked.value, 10);
+            count++;
+          }
+        }
+        totalDisplay.textContent = count > 0 ? String(total) : '___';
+      }
+
+      scoreRadios.forEach(radio => {
+        radio.addEventListener('change', recalculateScore);
+      });
+
+      // 4. Print Trigger (Ensures Mirrors Are Synced First)
+      const printBtn = document.getElementById('btn-print-form');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          textareas.forEach(syncTextareaMirror);
+          syncCandidateEcho();
+          window.print();
+        });
+      }
+
+      window.addEventListener('beforeprint', function () {
+        textareas.forEach(syncTextareaMirror);
+        syncCandidateEcho();
+      });
+
+      // 5. Clear Form Utility (For Generating Spotless Blank Printable Sheets)
+      const clearBtn = document.getElementById('btn-clear-form');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          document.querySelectorAll('#interview-dossier input').forEach(inp => {
+            if (inp.type === 'checkbox' || inp.type === 'radio') {
+              inp.checked = false;
+            } else {
+              inp.value = '';
+            }
+          });
+          textareas.forEach(ta => {
+            ta.value = '';
+            syncTextareaMirror(ta);
+          });
+          recalculateScore();
+          syncCandidateEcho();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

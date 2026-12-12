@@ -237,7 +237,7 @@
         // Fallback: direct redirect
         localStorage.setItem('tax2biz_lead_session', JSON.stringify(payload));
         const svcParam = '?service=' + encodeURIComponent(state.serviceType || 'pvt_ltd');
-        window.location.href = (state.serviceType === 'msme' ? 'payment-checkout.html' : 'registration-plan-select.html') + svcParam;
+        window.location.href = (state.serviceType === 'msme' ? 'msme-application.html' : 'registration-plan-select.html') + svcParam;
       }
 
     } catch (err) {
@@ -257,7 +257,7 @@
 
   function initHeroForm() {
     const heroForm = document.getElementById('hero-inquiry-form');
-    if (!heroForm) return;
+    if (!heroForm || heroForm.getAttribute('data-msme-cert-flow') === 'true') return;
 
     heroForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -594,6 +594,28 @@
 
     // Keep floating CTA constantly visible once the visible hero form button leaves the lower half of the viewport
     function checkScroll() {
+      const otpModal = document.getElementById('t2b-otp-modal');
+      if (otpModal && otpModal.classList.contains('active')) {
+        bottomBar.classList.remove('visible');
+        return;
+      }
+
+      // On the MSME Certificate Portal, never occlude the interactive Charter / Multi-Step Wizard:
+      // show only after scrolling cleanly past the Certificate Charter into Schedules I–IV, and hide near Footer.
+      const isMsmeCertFlow = Boolean(document.querySelector('#hero-inquiry-form[data-msme-cert-flow="true"]'));
+      if (isMsmeCertFlow) {
+        const certWrap = document.getElementById('hero-inquiry');
+        const footerEl = document.querySelector('footer.footer');
+        const pastCharter = certWrap ? certWrap.getBoundingClientRect().bottom < 90 : false;
+        const aboveFooter = footerEl ? footerEl.getBoundingClientRect().top > (window.innerHeight - 20) : true;
+        if (pastCharter && aboveFooter) {
+          bottomBar.classList.add('visible');
+        } else {
+          bottomBar.classList.remove('visible');
+        }
+        return;
+      }
+
       const step1Btn = document.getElementById('msme-step1-next');
       const targetBtn = (heroFormBtn && heroFormBtn.offsetParent !== null)
         ? heroFormBtn
@@ -644,10 +666,12 @@
         if (isKeyboardOpen) {
           bottomBar.classList.add('hidden');
         } else {
-          // If modal is not active, restore bottom bar
+          // If modal is not active, restore bottom bar and recompute scroll bounds
           const modal = document.getElementById('srv-inquiry-modal');
-          if (!modal || !modal.classList.contains('active')) {
+          const otpModal = document.getElementById('t2b-otp-modal');
+          if ((!modal || !modal.classList.contains('active')) && (!otpModal || !otpModal.classList.contains('active'))) {
             bottomBar.classList.remove('hidden');
+            checkScroll();
           }
         }
       });

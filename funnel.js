@@ -55,6 +55,10 @@
   window.Tax2BizFunnel = {
     openOtpModal: function (formData) {
       if (formData) {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          sessionStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
         saveLeadData(formData);
       }
       const modal = document.getElementById('t2b-otp-modal');
@@ -68,8 +72,12 @@
       }
 
       const otpSubmitBtn = document.getElementById('t2b-otp-submit-btn');
-      if (otpSubmitBtn && svcKey === 'msme') {
-        otpSubmitBtn.innerHTML = '<span>Verify &amp; Proceed to Payment (₹999)</span><i class="ph-bold ph-arrow-right"></i>';
+      if (otpSubmitBtn) {
+        otpSubmitBtn.disabled = false;
+        otpSubmitBtn.style.background = '';
+        if (svcKey === 'msme') {
+          otpSubmitBtn.innerHTML = '<span>Verify &amp; Continue to Udyam Application</span><i class="ph-bold ph-arrow-right"></i>';
+        }
       }
 
       // Lock body scroll
@@ -102,17 +110,23 @@
       modal.classList.remove('active');
       modal.setAttribute('aria-hidden', 'true');
 
-      // Restore mini-stepper stage if returning to Step 2 on MSME CRO page
-      const step2Active = document.getElementById('msme-step-2')?.classList.contains('active');
-      if (step2Active) {
-        document.querySelectorAll('.msme-mini-step').forEach(dot => {
-          const s = parseInt(dot.getAttribute('data-stage'), 10);
-          dot.classList.remove('active', 'done');
-          if (s < 2) dot.classList.add('done');
-          else if (s === 2) dot.classList.add('active');
+      // Restore mini-stepper stage if returning to Basic stage on MSME page
+      const certBasicActive = document.getElementById('cert-stage-basic')?.classList.contains('active');
+      if (certBasicActive) {
+        document.querySelectorAll('.cert-step-node').forEach(node => {
+          const s = parseInt(node.getAttribute('data-global-stage'), 10);
+          node.classList.remove('active', 'done');
+          if (s === 1) node.classList.add('active');
+        });
+        document.querySelectorAll('.msme-step-chip').forEach((chip, idx) => {
+          chip.classList.remove('active', 'done');
+          if (idx === 0) chip.classList.add('active');
         });
       }
-    }
+    },
+
+    saveLeadData: saveLeadData,
+    getLeadData: getLeadData
   };
 
   let otpTimerInterval = null;
@@ -187,12 +201,32 @@
       });
     }
 
-    // Digit inputs handling (Auto-focus next, backspace, paste)
+    // Digit inputs handling (Auto-focus next, backspace, paste, and multi-digit autofill)
     const inputs = modal.querySelectorAll('.t2b-otp-digit');
+    if (inputs[0]) {
+      inputs[0].setAttribute('maxlength', '6');
+    }
     inputs.forEach((input, index) => {
       input.addEventListener('input', function (e) {
         const val = this.value.replace(/\D/g, '');
-        this.value = val ? val[val.length - 1] : '';
+
+        // Support pasting or OS SMS autofilling multiple digits into a single box
+        if (val.length > 1) {
+          const digits = val.slice(0, inputs.length - index).split('');
+          digits.forEach((d, offset) => {
+            const target = inputs[index + offset];
+            if (target) {
+              target.value = d;
+              target.classList.add('has-value');
+            }
+          });
+          const nextIdx = Math.min(inputs.length - 1, index + digits.length);
+          if (inputs[nextIdx]) inputs[nextIdx].focus();
+          checkAndTriggerOtpSubmit();
+          return;
+        }
+
+        this.value = val ? val[0] : '';
 
         if (this.value) {
           this.classList.add('has-value');
@@ -291,7 +325,7 @@
           const updatedLead = getLeadData();
           const svcKey = resolveServiceKey(updatedLead);
           if (svcKey === 'msme') {
-            window.location.href = 'payment-checkout.html?service=msme';
+            window.location.href = 'msme-application.html?service=msme';
           } else {
             window.location.href = 'registration-plan-select.html?service=' + encodeURIComponent(svcKey);
           }
@@ -891,14 +925,14 @@
     const svcKey = resolveServiceKey(lead);
     const cfg = SERVICE_CONFIGS[svcKey];
 
-    // Adapt 4-step progress bar labels for MSME single-package direct flow
+    // Adapt 4-step progress bar labels for MSME flow
     if (svcKey === 'msme') {
       const stepLabels = document.querySelectorAll('.t2b-stepper .t2b-step-label');
       if (stepLabels.length >= 4) {
-        stepLabels[0].textContent = 'Basic & Business';
-        stepLabels[1].textContent = 'Mobile Verified';
+        stepLabels[0].textContent = 'Basic & OTP Verified';
+        stepLabels[1].textContent = 'Certificate Draft Approved';
         stepLabels[2].textContent = 'Payment (₹999)';
-        stepLabels[3].textContent = 'Thank You & CA';
+        stepLabels[3].textContent = 'Udyam Certificate & CA';
       }
     }
 
@@ -936,7 +970,10 @@
         const bizLine = document.createElement('div');
         bizLine.id = 'checkout-client-business';
         bizLine.style.cssText = 'font-size: 0.8rem; color: #059669; font-weight: 600; margin-top: 4px;';
-        bizLine.textContent = `Enterprise: ${lead.businessName}${lead.constitution ? ' (' + lead.constitution + ')' : ''}${lead.activity ? ' • ' + lead.activity : ''}`;
+        const modeTxt = lead.udyamMode ? `${lead.udyamMode} • ` : '';
+        const tierTxt = lead.msmeTier ? ` • ${lead.msmeTier}` : '';
+        const gstTxt = lead.gstStatus ? ` • ${lead.gstStatus}` : '';
+        bizLine.textContent = `${modeTxt}${lead.businessName}${lead.activity ? ' • ' + lead.activity : ''}${tierTxt}${gstTxt}`;
         clientPhoneDisplay.insertAdjacentElement('afterend', bizLine);
       }
     }
@@ -1164,7 +1201,8 @@
     const subEl = document.querySelector('.t2b-thankyou-subtitle');
     if (subEl) {
       const baseThankYou = (cfg.thankyouSub || '').replace(/\.$/, '');
-      const bizSummary = (svcKey === 'msme' && lead.businessName) ? ` for <strong>${lead.businessName}</strong>` : '';
+      const tierSuffix = (svcKey === 'msme' && lead.msmeTier) ? ` (${lead.msmeTier})` : '';
+      const bizSummary = (svcKey === 'msme' && lead.businessName) ? ` for <strong>${lead.businessName}${tierSuffix}</strong>` : '';
       subEl.innerHTML = `${baseThankYou}${bizSummary}.<br />Order <strong id="success-order-id">${orderId}</strong> &bull; Amount Paid <strong id="success-amount-paid">₹${price.toLocaleString('en-IN')}</strong>`;
     }
 
@@ -1207,6 +1245,12 @@
     const calloutP = document.querySelector('.t2b-ca-callout-bubble p');
     if (calloutP) {
       calloutP.innerHTML = cfg.calloutMsg(clientPhone);
+    }
+    const perkEl = document.getElementById('t2b-ca-perk-pill');
+    if (perkEl) {
+      perkEl.innerHTML = svcKey === 'msme'
+        ? '<i class="ph-bold ph-sparkle" aria-hidden="true"></i><span><strong>1 Year Free CA Consultation</strong> included with your MSME Certificate (CA in Your Pocket).</span>'
+        : '<i class="ph-bold ph-sparkle" aria-hidden="true"></i><span><strong>1 Year Free CA Consultation</strong> included with your registration.</span>';
     }
     const waBtn = document.querySelector('.t2b-contact-btn.whatsapp');
     if (waBtn) {
