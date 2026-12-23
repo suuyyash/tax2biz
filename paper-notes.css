@@ -1134,11 +1134,24 @@ body.pn-home .cta-section .cta-micro-guarantee {
 
   body.pn-home .hero-service-tabs {
     border-radius: 14px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
     max-width: 100%;
-    -webkit-overflow-scrolling: touch;
+    padding: 5px;
+    overflow-x: visible;
+  }
+
+  body.pn-home .hst-tab {
+    padding: 8px 6px !important;
+    font-size: 11.8px !important;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    flex-direction: column;
+    gap: 3px;
   }
 }
 
