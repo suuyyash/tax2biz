@@ -14,7 +14,7 @@
   /* ── Sticky header shadow ─────────────────────────── */
   const header = $('.header');
   const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 12);
+    if (header) header.classList.toggle('scrolled', window.scrollY > 12);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

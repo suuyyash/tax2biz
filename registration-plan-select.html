@@ -16,8 +16,10 @@
   <link rel="stylesheet" href="styles.css?v=20261126d" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
   <link rel="stylesheet" href="funnel.css?v=20261126d" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261223i" />
 </head>
-<body class="t2b-funnel-page t2b-has-bottom-bar">
+<body class="t2b-funnel-page t2b-has-bottom-bar pn-theme pn-funnel">
 
   <!-- Minimal Header -->
     <!-- Minimal Header -->
@@ -36,35 +38,14 @@
     </div>
   </header>
 
-  <!-- Clean Stepper -->
-  <div class="t2b-stepper-wrap" aria-label="Checkout Progress">
-    <div class="container">
-      <div class="t2b-stepper">
-        <div class="t2b-stepper-line"></div>
-        <div class="t2b-stepper-progress" style="width: calc(38% - 20px);"></div>
-
-        <div class="t2b-step-item completed">
-          <div class="t2b-step-bubble"><i class="ph-bold ph-check"></i></div>
-          <span class="t2b-step-label">Verified</span>
-        </div>
-
-        <div class="t2b-step-item active">
-          <div class="t2b-step-bubble">2</div>
-          <span class="t2b-step-label">Select Plan</span>
-        </div>
-
-        <div class="t2b-step-item">
-          <div class="t2b-step-bubble">3</div>
-          <span class="t2b-step-label">Checkout</span>
-        </div>
-
-        <div class="t2b-step-item">
-          <div class="t2b-step-bubble">4</div>
-          <span class="t2b-step-label">CA Assigned</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- Exact 5-Step Progress Stepper (Matched to Screenshots) -->
+  <nav class="pn-stp is-5step" aria-label="Checkout Progress">
+    <div data-n="1" class="dn">Company Details</div>
+    <div data-n="2" class="dn">Personal KYC</div>
+    <div data-n="3" class="cu">Select Plan</div>
+    <div data-n="4">Secure Checkout</div>
+    <div data-n="5">CA Assigned</div>
+  </nav>
 
   <!-- Plan Selection Section -->
   <main class="t2b-plans-selection-section">
@@ -78,7 +59,7 @@
         <!-- Applicant Tag -->
         <div class="t2b-applicant-pill">
           <i class="ph-bold ph-user-check"></i>
-          <span>Filing for: <strong id="lead-name-display">Rahul Sharma</strong> (<span id="lead-phone-display">+91 98765 43210</span>) &bull; <span id="lead-state-display">Maharashtra</span></span>
+          <span>Filing for: <strong id="lead-name-display">Rahul Sharma</strong> (<span id="lead-phone-display">+91 98765 43210</span>) &bull; <span id="lead-state-display">Maharashtra</span> &nbsp;<a href="registration-details.html" id="edit-details-link" style="color:#0f7d59;font-weight:700;text-decoration:underline;">Edit</a></span>
         </div>
       </div>
 
@@ -317,6 +298,6 @@
   </aside>
 
   <!-- Scripts -->
-  <script src="funnel.js?v=20261127b"></script>
+  <script src="funnel.js?v=20261223i"></script>
 </body>
 </html>

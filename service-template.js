@@ -237,7 +237,7 @@
         // Fallback: direct redirect
         localStorage.setItem('tax2biz_lead_session', JSON.stringify(payload));
         const svcParam = '?service=' + encodeURIComponent(state.serviceType || 'pvt_ltd');
-        window.location.href = (state.serviceType === 'msme' ? 'msme-application.html' : 'registration-plan-select.html') + svcParam;
+        window.location.href = (state.serviceType === 'msme' ? 'msme-application.html' : 'registration-details.html') + svcParam;
       }
 
     } catch (err) {

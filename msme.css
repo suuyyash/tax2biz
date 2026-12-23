@@ -2355,64 +2355,227 @@ body.msme-clean-page #srv-bottom-bar.visible {
     font-size: 0.65rem;
   }
   .msme-hero-metrics-grid {
-    gap: 10px;
+    gap: 8px;
+    margin-bottom: 0;
   }
   .msme-hm-card {
-    padding: 13px 14px;
+    padding: 10px 12px;
+    border-radius: 11px;
   }
   .msme-hm-card strong {
-    font-size: 1.08rem;
+    font-size: 1rem;
   }
+  .msme-hm-card span {
+    font-size: 0.72rem;
+  }
+  /* Hide duplicate guarantees under form on mobile (already inside .msme-form-perks) */
   .msme-hero-reassure-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 13px 14px;
-    gap: 8px 10px;
+    display: none;
   }
-  .msme-hero-reassure-item {
-    font-size: 0.77rem;
-  }
+  /* Tight, Scannable Mobile Section Rhythm */
   .msme-section {
-    padding: 60px 0;
+    padding: 36px 0;
   }
   .msme-sec-head {
-    margin-bottom: 30px;
+    margin-bottom: 18px;
+  }
+  .msme-sec-kicker {
+    font-size: 0.68rem;
+    margin-bottom: 5px;
+  }
+  .msme-sec-title {
+    font-size: 1.36rem;
+    margin-bottom: 0;
+  }
+  .msme-sec-sub {
+    display: none;
+  }
+  /* Mobile floating CTA bar is always visible; hide redundant mid-page CTA strips */
+  .msme-mid-cta {
+    display: none;
+  }
+  /* Benefits Spotlight -> 2x2 Compact Tappable Pills + Single Answer Card */
+  .msme-spotlight-grid {
+    gap: 12px;
+  }
+  .msme-benefit-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
   .msme-benefit-tab {
-    padding: 14px 16px;
+    border-left: none;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 10px 10px;
+    text-align: center;
+    background: #FFFFFF;
+  }
+  .msme-benefit-tab.is-active {
+    background: #ECFDF5;
+    border-color: #059669;
+  }
+  .msme-benefit-tab strong {
+    font-size: 0.78rem;
+    line-height: 1.28;
+    margin-bottom: 0;
+  }
+  .msme-benefit-tab span {
+    display: none;
   }
   .msme-spotlight-stage {
-    padding: 24px 20px;
+    padding: 18px 16px;
     min-height: auto;
+    border-radius: 16px;
+    gap: 0;
+  }
+  .msme-stage-figure {
+    font-size: 1.36rem;
+    margin: 8px 0 6px;
+  }
+  .msme-stage-copy {
+    font-size: 0.84rem;
+    line-height: 1.5;
   }
   .msme-stage-card {
-    flex-direction: column;
-    align-items: flex-start;
+    display: none;
   }
-  .msme-stage-cta {
-    width: 100%;
-    justify-content: center;
+  /* Compact Animated Timeline */
+  .msme-timeline {
+    gap: 14px;
+    padding-left: 46px;
   }
-  .msme-mid-cta {
-    padding: 20px 18px;
-    margin-top: 28px;
+  .msme-timeline::before,
+  .msme-timeline::after {
+    left: 16px;
+    top: 16px;
+    height: calc(100% - 58px);
   }
-  .msme-mid-cta-actions {
-    width: 100%;
+  .msme-tl-num {
+    width: 34px;
+    height: 34px;
+    left: -46px;
+    font-size: 0.78rem;
+  }
+  .msme-timeline-step h3 {
+    font-size: 0.94rem;
+    margin-bottom: 2px;
+  }
+  .msme-timeline-step p {
+    font-size: 0.81rem;
+    line-height: 1.45;
+  }
+  /* Compact Horizontal-Stat Eligibility Cards */
+  .msme-matrix-cols {
+    gap: 0;
   }
   .msme-matrix-col {
-    padding: 24px 20px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    align-items: end;
+  }
+  .msme-matrix-tag {
+    display: none;
+  }
+  .msme-matrix-col h3 {
+    grid-column: 1 / -1;
+    font-size: 0.98rem;
+    margin: 0 0 2px;
+  }
+  .msme-matrix-stat {
+    margin-bottom: 0;
+  }
+  .msme-matrix-stat span {
+    font-size: 0.69rem;
+  }
+  .msme-matrix-stat strong {
+    font-size: 0.92rem;
   }
   .msme-matrix-footer {
-    padding: 18px 20px;
+    padding: 12px 16px;
+    font-size: 0.77rem;
+    gap: 6px;
   }
+  /* Keep only essential Navy Offer box on mobile; hide duplicate right column */
   .msme-offer-navy {
-    padding: 26px 20px;
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  .msme-offer-top {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .msme-offer-list {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .msme-offer-list li {
+    font-size: 0.85rem;
+  }
+  .msme-assurance-col {
+    display: none;
+  }
+  /* Reviews -> Clean Horizontal Swipe Carousel on Mobile */
+  .msme-reviews-rating-pill {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+  }
+  .msme-reviews-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .msme-reviews-grid::-webkit-scrollbar {
+    display: none;
   }
   .msme-rev-card {
-    padding: 22px 20px;
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    padding: 18px 16px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+  .msme-rev-stars {
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+  }
+  .msme-rev-text {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  /* Compact FAQ & Closing Band */
+  .msme-faq-wrap {
+    margin-bottom: 26px;
+  }
+  .msme-faq-wrap .accordion-trigger {
+    padding: 14px 4px;
+    font-size: 0.9rem;
+  }
+  .msme-faq-wrap .accordion-body-inner {
+    padding: 0 4px 14px;
+    font-size: 0.84rem;
   }
   .msme-closing-band {
-    padding: 34px 20px;
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+  .msme-closing-band h2 {
+    font-size: 1.24rem;
+    margin-bottom: 6px;
+  }
+  .msme-closing-band p {
+    font-size: 0.84rem;
+    margin-bottom: 16px;
+  }
+  .msme-closing-band .msme-btn-outline {
+    display: none;
   }
   .msme-btn-solid,
   .msme-btn-outline {

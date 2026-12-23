@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" class="t2b-funnel-html">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Details &amp; Promoter KYC | Tax2Biz India</title>
+  <meta name="description" content="Complete Company Details and Promoter KYC so your dedicated Tax2Biz CA can start name reservation and incorporation filing right away." />
+
+  <!-- Fonts & Phosphor Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css?v=20261126d" />
+  <link rel="stylesheet" href="services.css?v=20261126d" />
+  <link rel="stylesheet" href="funnel.css?v=20261212e" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261223i" />
+</head>
+<body class="t2b-funnel-page pn-theme pn-funnel">
+
+  <!-- Menu-Free Funnel Header (Invariant) -->
+  <header class="t2b-funnel-header" role="banner">
+    <div class="container">
+      <div class="t2b-funnel-header-inner">
+        <a href="index.html" class="t2b-funnel-logo" aria-label="Tax2Biz – Return to Homepage">
+          <img src="tax2biz.png" alt="Tax2Biz" width="128" height="44" />
+        </a>
+
+        <div class="t2b-funnel-support">
+          <i class="ph-bold ph-lock-key"></i>
+          <span>Bank-Grade 256-Bit SSL</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Exact 5-Step Progress Stepper (Matched to Screenshots) -->
+  <nav class="pn-stp is-5step" id="top-5step" aria-label="Registration progress">
+    <div data-n="1" class="cu" id="stp-1">Company Details</div>
+    <div data-n="2" id="stp-2">Personal KYC</div>
+    <div data-n="3" id="stp-3">Select Plan</div>
+    <div data-n="4" id="stp-4">Secure Checkout</div>
+    <div data-n="5" id="stp-5">CA Assigned</div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="pn-fw">
+    <h1 id="rd-main-title">Let&rsquo;s Build Your Company Profile</h1>
+    <p class="pn-sb" id="rd-main-sub">A few quick details so your CA can start name approval right away.</p>
+
+    <div class="pn-if">
+      <!-- Left: Taped White Notepad Sheet with Red Left Margin -->
+      <div class="pn-pp">
+
+        <!-- Inner Mini-Stepper Bar + Lead Pill -->
+        <div class="pn-mini-bar">
+          <div class="pn-mini-steps">
+            <span class="pn-mini-item is-active" id="mini-1">
+              <span class="pn-mi-num" id="mini-1-num">1</span>
+              <span>Company Details</span>
+            </span>
+            <span class="pn-mini-item" id="mini-2">
+              <span class="pn-mi-num" id="mini-2-num">2</span>
+              <span>Personal KYC</span>
+            </span>
+          </div>
+          <span class="pn-mini-lead-pill">
+            <span id="rd-lead-summary">Applicant &bull; +91 98765 43210</span>
+            <button type="button" id="rd-edit-lead-btn">Edit</button>
+          </span>
+        </div>
+
+        <!-- ══════════════════════════════════════════════
+             STAGE 1: COMPANY DETAILS (Screenshot 1)
+             ══════════════════════════════════════════════ -->
+        <form id="form-stage-company" class="pn-stage-pane" novalidate>
+          <h2 class="pn-pp-title">Company Details</h2>
+          <p class="pn-pp-sub" id="stage1-sub">Share your proposed company name, nature of business, and state of commencement.</p>
+
+          <div class="pn-field-wrap">
+            <label class="pn-field-lbl" for="rd-entity-type">Company / Entity Type</label>
+            <select class="pn-fld" id="rd-entity-type">
+              <option value="pvt_ltd">Private Limited Company</option>
+              <option value="llp">Limited Liability Partnership (LLP)</option>
+              <option value="opc">One Person Company (OPC)</option>
+              <option value="partnership">Partnership Firm</option>
+              <option value="proprietorship">Sole Proprietorship</option>
+            </select>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap" id="fw-comp1">
+              <label class="pn-field-lbl" for="rd-comp1" id="lbl-comp1">Proposed Company Name (Option 1)</label>
+              <input class="pn-fld" id="rd-comp1" type="text" placeholder="e.g. Nexora Labs" required />
+              <span class="pn-field-err">Please enter Option 1 name (min 3 chars).</span>
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="rd-comp2">Alternate Name (Option 2)</label>
+              <input class="pn-fld" id="rd-comp2" type="text" placeholder="Backup name for MCA RUN" />
+            </div>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="rd-nature">Nature of Business</label>
+              <select class="pn-fld" id="rd-nature">
+                <option value="Software, IT & SaaS">Software, IT &amp; SaaS</option>
+                <option value="E-Commerce & D2C">E-Commerce &amp; D2C</option>
+                <option value="Manufacturing">Manufacturing</option>
+                <option value="Trading & Retail">Trading &amp; Retail</option>
+                <option value="Consulting & Services">Consulting &amp; Services</option>
+                <option value="Food & Hospitality">Food &amp; Hospitality</option>
+                <option value="Healthcare & Wellness">Healthcare &amp; Wellness</option>
+                <option value="Finance & Fintech">Finance &amp; Fintech</option>
+                <option value="Education & Training">Education &amp; Training</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="pn-field-wrap" id="fw-state">
+              <label class="pn-field-lbl" for="rd-state">State of Business Commencement</label>
+              <select class="pn-fld" id="rd-state" required>
+                <option value="">Select State</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Delhi">Delhi (NCT)</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Ladakh">Ladakh</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Puducherry">Puducherry</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+              </select>
+              <span class="pn-field-err">Please select your state.</span>
+            </div>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="rd-capital">Initial Share / Partner Capital</label>
+              <select class="pn-fld" id="rd-capital">
+                <option value="Up to ₹1 Lakh (Standard)">Up to ₹1 Lakh (Standard)</option>
+                <option value="₹1 Lakh – ₹5 Lakh">₹1 Lakh – ₹5 Lakh</option>
+                <option value="₹5 Lakh – ₹10 Lakh">₹5 Lakh – ₹10 Lakh</option>
+                <option value="₹10 Lakh – ₹15 Lakh">₹10 Lakh – ₹15 Lakh</option>
+                <option value="Above ₹15 Lakh">Above ₹15 Lakh</option>
+              </select>
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="rd-directors">Number of Directors / Partners</label>
+              <select class="pn-fld" id="rd-directors">
+                <option value="1 Director / Proprietor (Solo)">1 Director / Proprietor (Solo)</option>
+                <option value="2 Directors / Partners (Standard)" selected>2 Directors / Partners (Standard)</option>
+                <option value="3 Directors / Partners">3 Directors / Partners</option>
+                <option value="4 Directors / Partners">4 Directors / Partners</option>
+                <option value="5+ Directors / Partners">5+ Directors / Partners</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="pn-submit-btn" type="submit" id="btn-to-kyc" style="margin-top:6px;">
+            Next: Personal &amp; Promoter KYC <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <!-- ══════════════════════════════════════════════
+             STAGE 2: PERSONAL & PROMOTER KYC (Screenshot 2)
+             ══════════════════════════════════════════════ -->
+        <form id="form-stage-kyc" class="pn-stage-pane" hidden novalidate>
+          <h2 class="pn-pp-title">Personal &amp; Promoter KYC</h2>
+          <p class="pn-pp-sub" id="stage2-sub">Used by CA Ananya to prepare DIN/DSC, PAN verification &amp; incorporation forms.</p>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap" id="fw-pan">
+              <label class="pn-field-lbl" for="rd-pan">PAN Card Number</label>
+              <input class="pn-fld" id="rd-pan" type="text" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase;letter-spacing:.06em;" required />
+              <span class="pn-field-err">Enter a valid 10-character PAN (e.g. ABCDE1234F).</span>
+            </div>
+            <div class="pn-field-wrap" id="fw-aadhaar">
+              <label class="pn-field-lbl" for="rd-aadhaar">Aadhaar Card Number</label>
+              <input class="pn-fld" id="rd-aadhaar" type="text" inputmode="numeric" maxlength="14" placeholder="12-digit Aadhaar Number" required />
+              <span class="pn-field-err">Enter a valid 12-digit Aadhaar number.</span>
+            </div>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap" id="fw-city">
+              <label class="pn-field-lbl" for="rd-city">City / District</label>
+              <input class="pn-fld" id="rd-city" type="text" placeholder="e.g. Bengaluru" required />
+              <span class="pn-field-err">Please enter your city or district.</span>
+            </div>
+            <div class="pn-field-wrap" id="fw-pin">
+              <label class="pn-field-lbl" for="rd-pin">PIN Code</label>
+              <input class="pn-fld" id="rd-pin" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" required />
+              <span class="pn-field-err">Enter a valid 6-digit PIN code.</span>
+            </div>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="rd-dsc">DIN / Class-3 DSC Status</label>
+              <select class="pn-fld" id="rd-dsc">
+                <option value="No — Need New DSC & DIN">No &mdash; Need New DSC &amp; DIN</option>
+                <option value="Have DSC Only — Need DIN">Have DSC Only &mdash; Need DIN</option>
+                <option value="Have DIN Only — Need DSC">Have DIN Only &mdash; Need DSC</option>
+                <option value="Yes — Already Have Both">Yes &mdash; Already Have Both</option>
+              </select>
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="rd-office">Registered Office Proof Type</label>
+              <select class="pn-fld" id="rd-office">
+                <option value="Rented (Rent Agreement + NOC)">Rented (Rent Agreement + NOC)</option>
+                <option value="Owned (Property Tax / Electricity Bill)">Owned (Property Tax / Electricity Bill)</option>
+                <option value="Family-Owned (Consent Letter + Bill)">Family-Owned (Consent Letter + Bill)</option>
+                <option value="Virtual Office">Virtual Office</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pn-privacy-strip">
+            <span aria-hidden="true">&#128274;</span>
+            <span id="rd-privacy-text">Confidential KYC details shared strictly with Tax2Biz CA Ananya &amp; MCA filing desk</span>
+          </div>
+
+          <div class="pn-btn-row">
+            <button type="button" class="pn-back-btn" id="btn-back-company">
+              <i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Back
+            </button>
+            <button class="pn-submit-btn" type="submit" id="btn-to-plan">
+              Next: Choose Plan <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- Right: Two Sticky Notes (Yellow Plan + Pink/Mint Contextual Note) -->
+      <aside class="pn-s2" aria-label="Application notes">
+        <div class="pn-note pn-y" style="--r:-1.2deg;">
+          <span class="pn-pin" aria-hidden="true"></span>
+          <span class="pn-note-tag">Your plan</span>
+          <h3 id="rd-plan-name">Registration Only</h3>
+          <p id="rd-plan-price">₹2,499 + Govt MCA fees at actuals</p>
+        </div>
+
+        <!-- Pink Note (Shown on Step 1: Company Details) -->
+        <div class="pn-note pn-p" id="note-why" style="--r:1deg;">
+          <span class="pn-pin" aria-hidden="true"></span>
+          <h3 class="hw" style="font-size:28px;margin-top:2px;">Why we ask this</h3>
+          <p id="rd-why-copy">Your CA uses these details to check name availability, prepare SPICe+ forms and start the MCA RUN name reservation.</p>
+        </div>
+
+        <!-- Mint Note (Shown on Step 2: Personal KYC) -->
+        <div class="pn-note pn-m" id="note-safe" hidden style="--r:1deg;">
+          <span class="pn-pin" aria-hidden="true"></span>
+          <h3 class="hw" style="font-size:28px;margin-top:2px;">Your data is safe</h3>
+          <p id="rd-safe-copy">KYC details are encrypted and used only for DIN, DSC and PAN verification. Nothing is shared beyond your CA and the MCA filing desk.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Minimal Funnel Footer -->
+  <footer style="padding: 18px 0 28px; text-align: center; font-size: 0.78rem; color: #5d6b82; background: #ffffff; border-top: 1px solid #e4e9ee;">
+    <div class="container">
+      &copy; 2026 Tax2Biz &bull; Bank-Grade 256-Bit SSL Encrypted Filing Desk
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'tax2biz_lead_session';
+    const META = {
+      pvt_ltd: {
+        backUrl: 'private-limited-company-registration.html',
+        plan: 'Registration Only',
+        price: '₹2,499 + Govt MCA fees at actuals',
+        defaultDir: '2 Directors / Partners (Standard)',
+        nameLbl: 'Proposed Company Name (Option 1)',
+        namePh: 'e.g. Nexora Labs',
+        altPh: 'Backup name for MCA RUN',
+        s1Sub: 'Share your proposed company name, nature of business, and state of commencement.',
+        s2Sub: 'Used by CA Ananya to prepare DIN/DSC, PAN verification & incorporation forms.',
+        why: 'Your CA uses these details to check name availability, prepare SPICe+ forms and start the MCA RUN name reservation.',
+        safe: 'KYC details are encrypted and used only for DIN, DSC and PAN verification. Nothing is shared beyond your CA and the MCA filing desk.',
+        priv: 'Confidential KYC details shared strictly with Tax2Biz CA Ananya & MCA filing desk'
+      },
+      llp: {
+        backUrl: 'llp-registration.html',
+        plan: 'LLP Registration Only',
+        price: '₹1,999 + Govt MCA fees at actuals',
+        defaultDir: '2 Directors / Partners (Standard)',
+        nameLbl: 'Proposed LLP Name (Option 1)',
+        namePh: 'e.g. Nexora Advisory',
+        altPh: 'Backup name for RUN-LLP',
+        s1Sub: 'Share your proposed LLP name, business activity, and state of commencement.',
+        s2Sub: 'Used by CA Ananya to prepare DPIN/DSC, partner KYC & FiLLiP forms.',
+        why: 'Your CA uses these details to run RUN-LLP name availability, prepare FiLLiP forms and draft your LLP Agreement.',
+        safe: 'KYC details are encrypted and used only for DPIN, DSC and PAN verification. Nothing is shared beyond your CA and the MCA filing desk.',
+        priv: 'Confidential KYC details shared strictly with Tax2Biz CA Ananya & MCA filing desk'
+      },
+      opc: {
+        backUrl: 'opc-registration.html',
+        plan: 'OPC Registration Only',
+        price: '₹2,499 + Govt MCA fees at actuals',
+        defaultDir: '1 Director / Proprietor (Solo)',
+        nameLbl: 'Proposed OPC Name (Option 1)',
+        namePh: 'e.g. Nexora Studio',
+        altPh: 'Backup name for OPC RUN',
+        s1Sub: 'Share your proposed (OPC) Private Limited name, nature of business, and state.',
+        s2Sub: 'Used by CA Ananya to prepare sole director DSC/DIN, Form INC-3 nominee & SPICe+ forms.',
+        why: 'Your CA uses these details to check OPC name availability, prepare SPICe+ & Form INC-3 nominee consent and start RUN filing.',
+        safe: 'KYC details are encrypted and used only for DIN, DSC and PAN verification. Nothing is shared beyond your CA and the MCA filing desk.',
+        priv: 'Confidential KYC details shared strictly with Tax2Biz CA Ananya & MCA filing desk'
+      },
+      partnership: {
+        backUrl: 'partnership-firm-registration.html',
+        plan: 'Partnership Setup Only',
+        price: '₹1,999 + State ROF / stamp duty at actuals',
+        defaultDir: '2 Directors / Partners (Standard)',
+        nameLbl: 'Proposed Firm Name (Option 1)',
+        namePh: 'e.g. Sharma & Co',
+        altPh: 'Alternate trade name',
+        s1Sub: 'Share your proposed firm name, business activity, capital contribution, and state.',
+        s2Sub: 'Used by CA Ananya to prepare your Partnership Deed, Firm PAN (Form 49A) & ROF checklist.',
+        why: 'Your CA uses these details to draft your legal Partnership Deed, apply for Firm PAN and advise exact state stamp duty.',
+        safe: 'KYC details are encrypted and used only for Firm PAN and Deed drafting. Nothing is shared beyond your CA and filing desk.',
+        priv: 'Confidential KYC details shared strictly with Tax2Biz CA Ananya & filing desk'
+      },
+      proprietorship: {
+        backUrl: 'proprietorship-registration.html',
+        plan: 'Proprietorship Starter',
+        price: '₹999 • Zero Govt. Fees',
+        defaultDir: '1 Director / Proprietor (Solo)',
+        nameLbl: 'Proposed Trade Name (Option 1)',
+        namePh: 'e.g. Kova Digital',
+        altPh: 'Alternate trade name',
+        s1Sub: 'Share your trade name, nature of business, and state of operation.',
+        s2Sub: 'Used by CA Ananya to file Udyam MSME & prepare your RBI dual-proof bank KYC kit.',
+        why: 'Your CA uses these details to verify NIC codes, file Udyam MSME and prepare your bank current account kit.',
+        safe: 'KYC details are encrypted and used only for Udyam MSME & GST filing. Nothing is shared beyond your CA and filing desk.',
+        priv: 'Confidential KYC details shared strictly with Tax2Biz CA Ananya & filing desk'
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    let lead = {};
+    try {
+      lead = JSON.parse(localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (e) {}
+
+    let svcKey = (params.get('service') || lead.serviceType || 'pvt_ltd').toLowerCase();
+    if (!META[svcKey]) svcKey = 'pvt_ltd';
+
+    const entitySel = document.getElementById('rd-entity-type');
+    const comp1 = document.getElementById('rd-comp1');
+    const comp2 = document.getElementById('rd-comp2');
+    const natureSel = document.getElementById('rd-nature');
+    const stateSel = document.getElementById('rd-state');
+    const capSel = document.getElementById('rd-capital');
+    const dirSel = document.getElementById('rd-directors');
+    const panEl = document.getElementById('rd-pan');
+    const aadEl = document.getElementById('rd-aadhaar');
+    const cityEl = document.getElementById('rd-city');
+    const pinEl = document.getElementById('rd-pin');
+    const dscSel = document.getElementById('rd-dsc');
+    const officeSel = document.getElementById('rd-office');
+
+    function applyServiceCopy(key) {
+      const cfg = META[key] || META.pvt_ltd;
+      document.getElementById('stage1-sub').textContent = cfg.s1Sub;
+      document.getElementById('stage2-sub').textContent = cfg.s2Sub;
+      document.getElementById('lbl-comp1').textContent = cfg.nameLbl;
+      comp1.placeholder = cfg.namePh;
+      comp2.placeholder = cfg.altPh;
+      document.getElementById('rd-plan-name').textContent = lead.planName && lead.serviceType === key ? lead.planName : cfg.plan;
+      document.getElementById('rd-plan-price').textContent = lead.planPrice && lead.serviceType === key
+        ? '₹' + Number(lead.planPrice).toLocaleString('en-IN') + (key === 'proprietorship' ? ' • Zero Govt. Fees' : ' + Govt fees at actuals')
+        : cfg.price;
+      document.getElementById('rd-why-copy').textContent = cfg.why;
+      document.getElementById('rd-safe-copy').textContent = cfg.safe;
+      document.getElementById('rd-privacy-text').textContent = cfg.priv;
+      if (!lead.numDirectors) dirSel.value = cfg.defaultDir;
+    }
+
+    // Hydrate lead badge & saved inputs
+    const leadName = lead.name || 'Founder';
+    const leadPhone = lead.phone || '98765 43210';
+    document.getElementById('rd-lead-summary').textContent = leadName + ' • ' + leadPhone;
+    entitySel.value = svcKey;
+    applyServiceCopy(svcKey);
+
+    if (lead.companyName) comp1.value = lead.companyName;
+    if (lead.altCompanyName) comp2.value = lead.altCompanyName;
+    if (lead.natureOfBusiness) {
+      const opt = [...natureSel.options].find(o => o.value === lead.natureOfBusiness);
+      if (opt) natureSel.value = lead.natureOfBusiness;
+    }
+    if (lead.commenceState || lead.state) {
+      const sVal = lead.commenceState || lead.state;
+      const opt = [...stateSel.options].find(o => o.value.toLowerCase() === sVal.toLowerCase());
+      if (opt) stateSel.value = opt.value;
+    }
+    if (lead.initialCapital) capSel.value = lead.initialCapital;
+    if (lead.numDirectors) dirSel.value = lead.numDirectors;
+    if (lead.directorPan) panEl.value = lead.directorPan;
+    if (lead.directorAadhaar) {
+      aadEl.value = lead.directorAadhaar.replace(/\D/g, '').slice(0, 12).replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+    if (lead.city) cityEl.value = lead.city;
+    if (lead.pincode) pinEl.value = lead.pincode;
+    if (lead.dscDinStatus) dscSel.value = lead.dscDinStatus;
+    if (lead.officeProofType) officeSel.value = lead.officeProofType;
+
+    entitySel.addEventListener('change', function () {
+      svcKey = this.value;
+      applyServiceCopy(svcKey);
+    });
+
+    document.getElementById('rd-edit-lead-btn').addEventListener('click', function () {
+      const target = (META[svcKey] || META.pvt_ltd).backUrl;
+      window.location.href = target + '#hero-inquiry';
+    });
+
+    // Stage switching (1: Company Details | 2: Personal KYC)
+    const stage1 = document.getElementById('form-stage-company');
+    const stage2 = document.getElementById('form-stage-kyc');
+    const stp1 = document.getElementById('stp-1');
+    const stp2 = document.getElementById('stp-2');
+    const mini1 = document.getElementById('mini-1');
+    const mini2 = document.getElementById('mini-2');
+    const mini1Num = document.getElementById('mini-1-num');
+    const noteWhy = document.getElementById('note-why');
+    const noteSafe = document.getElementById('note-safe');
+    const mainTitle = document.getElementById('rd-main-title');
+    const mainSub = document.getElementById('rd-main-sub');
+
+    function showStage(stepNum, pushUrl) {
+      const isKyc = stepNum === 2;
+      stage1.hidden = isKyc;
+      stage2.hidden = !isKyc;
+      noteWhy.hidden = isKyc;
+      noteSafe.hidden = !isKyc;
+
+      if (isKyc) {
+        mainTitle.textContent = 'Promoter KYC, Made Simple';
+        mainSub.textContent = 'Almost there. Just a few identity details for the MCA forms.';
+        stp1.className = 'dn';
+        stp2.className = 'cu';
+        mini1.className = 'pn-mini-item is-done';
+        mini1Num.textContent = '✓';
+        mini2.className = 'pn-mini-item is-active';
+        document.title = 'Personal & Promoter KYC | Tax2Biz India';
+      } else {
+        mainTitle.textContent = "Let’s Build Your Company Profile";
+        mainSub.textContent = 'A few quick details so your CA can start name approval right away.';
+        stp1.className = 'cu';
+        stp2.className = '';
+        mini1.className = 'pn-mini-item is-active';
+        mini1Num.textContent = '1';
+        mini2.className = 'pn-mini-item';
+        document.title = 'Company Details | Tax2Biz India';
+      }
+
+      if (pushUrl) {
+        const u = new URL(window.location.href);
+        u.searchParams.set('service', svcKey);
+        u.searchParams.set('step', isKyc ? 'kyc' : 'company');
+        window.history.replaceState({}, '', u.toString());
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function persist(patch) {
+      lead = Object.assign({}, lead, patch);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lead));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(lead));
+      } catch (err) {}
+    }
+
+    // Clear inline validation errors on input
+    ['rd-comp1', 'rd-state', 'rd-pan', 'rd-aadhaar', 'rd-city', 'rd-pin'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          const fw = this.closest('.pn-field-wrap');
+          if (fw) fw.classList.remove('bad');
+        });
+        el.addEventListener('change', function () {
+          const fw = this.closest('.pn-field-wrap');
+          if (fw) fw.classList.remove('bad');
+        });
+      }
+    });
+
+    panEl.addEventListener('input', function () {
+      this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+    });
+    aadEl.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 12).replace(/(\d{4})(?=\d)/g, '$1 ');
+    });
+    pinEl.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 6);
+    });
+
+    // Stage 1 Submit -> Go to Stage 2 (Personal KYC)
+    stage1.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let ok = true;
+      if (comp1.value.trim().length < 3) {
+        document.getElementById('fw-comp1').classList.add('bad');
+        ok = false;
+      }
+      if (!stateSel.value) {
+        document.getElementById('fw-state').classList.add('bad');
+        ok = false;
+      }
+      if (!ok) return;
+
+      persist({
+        serviceType: svcKey,
+        companyName: comp1.value.trim(),
+        altCompanyName: comp2.value.trim(),
+        natureOfBusiness: natureSel.value,
+        commenceState: stateSel.value,
+        state: stateSel.value,
+        initialCapital: capSel.value,
+        numDirectors: dirSel.value
+      });
+      showStage(2, true);
+    });
+
+    // Stage 2 Back Button -> Stage 1
+    document.getElementById('btn-back-company').addEventListener('click', function () {
+      showStage(1, true);
+    });
+
+    // Stage 2 Submit -> Go to Step 3 (Select Plan)
+    stage2.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let ok = true;
+      const panVal = panEl.value.trim().toUpperCase();
+      const aadVal = aadEl.value.replace(/\D/g, '');
+      const pinVal = pinEl.value.trim();
+
+      if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(panVal)) {
+        document.getElementById('fw-pan').classList.add('bad');
+        ok = false;
+      }
+      if (aadVal.length !== 12) {
+        document.getElementById('fw-aadhaar').classList.add('bad');
+        ok = false;
+      }
+      if (cityEl.value.trim().length < 2) {
+        document.getElementById('fw-city').classList.add('bad');
+        ok = false;
+      }
+      if (!/^[0-9]{6}$/.test(pinVal)) {
+        document.getElementById('fw-pin').classList.add('bad');
+        ok = false;
+      }
+      if (!ok) return;
+
+      persist({
+        directorPan: panVal,
+        directorAadhaar: aadVal,
+        city: cityEl.value.trim(),
+        pincode: pinVal,
+        dscDinStatus: dscSel.value,
+        officeProofType: officeSel.value
+      });
+      window.location.href = 'registration-plan-select.html?service=' + encodeURIComponent(svcKey);
+    });
+
+    // Honour ?step=kyc on initial load
+    showStage(params.get('step') === 'kyc' ? 2 : 1, false);
+  })();
+  </script>
+</body>
+</html>

@@ -16,8 +16,10 @@
   <link rel="stylesheet" href="styles.css?v=20261126d" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
   <link rel="stylesheet" href="funnel.css?v=20261126d" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261223i" />
 </head>
-<body class="t2b-funnel-page">
+<body class="t2b-funnel-page pn-theme pn-funnel">
 
   <!-- Header -->
     <!-- Header -->
@@ -41,39 +43,14 @@
     </div>
   </header>
 
-  <!-- Stepper -->
-  <div class="t2b-stepper-wrap" aria-label="Checkout Progress">
-    <div class="container">
-      <div class="t2b-stepper">
-        <div class="t2b-stepper-line"></div>
-        <div class="t2b-stepper-progress" style="width: 70%;"></div>
-
-        <!-- Step 1 -->
-        <div class="t2b-step-item completed">
-          <div class="t2b-step-bubble"><i class="ph-bold ph-check"></i></div>
-          <span class="t2b-step-label">Mobile Verified</span>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="t2b-step-item completed">
-          <div class="t2b-step-bubble"><i class="ph-bold ph-check"></i></div>
-          <span class="t2b-step-label">Plan Selected</span>
-        </div>
-
-        <!-- Step 3 (Active) -->
-        <div class="t2b-step-item active">
-          <div class="t2b-step-bubble">3</div>
-          <span class="t2b-step-label">Secure Checkout</span>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="t2b-step-item">
-          <div class="t2b-step-bubble">4</div>
-          <span class="t2b-step-label">CA Assigned</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- Exact 5-Step Progress Stepper (Matched to Screenshots) -->
+  <nav class="pn-stp is-5step" aria-label="Checkout Progress">
+    <div data-n="1" class="dn">Company Details</div>
+    <div data-n="2" class="dn">Personal KYC</div>
+    <div data-n="3" class="dn">Plan Selected</div>
+    <div data-n="4" class="cu">Secure Checkout</div>
+    <div data-n="5">CA Assigned</div>
+  </nav>
 
   <!-- Main Checkout Area -->
   <main class="t2b-checkout-wrap">
@@ -354,6 +331,6 @@
 </footer>
 
   <!-- Scripts -->
-  <script src="funnel.js?v=20261210e"></script>
+  <script src="funnel.js?v=20261223i"></script>
 </body>
 </html>

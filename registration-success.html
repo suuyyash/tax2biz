@@ -16,8 +16,10 @@
   <link rel="stylesheet" href="styles.css?v=20261126d" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
   <link rel="stylesheet" href="funnel.css?v=20261212e" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261223i" />
 </head>
-<body class="t2b-funnel-page">
+<body class="t2b-funnel-page pn-theme pn-funnel">
 
   <!-- Confetti Canvas for Exciting First-Step Celebration -->
   <canvas id="t2b-confetti-canvas" class="t2b-confetti-canvas"></canvas>
@@ -39,19 +41,26 @@
     </div>
   </header>
 
+  <!-- Exact 5-Step Progress Stepper (Matched to Screenshot 3) -->
+  <nav class="pn-stp is-5step" aria-label="Registration complete">
+    <div data-n="1" class="dn">Company Details</div>
+    <div data-n="2" class="dn">Personal KYC</div>
+    <div data-n="3" class="dn">Plan Selected</div>
+    <div data-n="4" class="dn">Payment Done</div>
+    <div data-n="5" class="cu">CA Assigned</div>
+  </nav>
+
   <!-- Main Clean Success Container -->
   <main class="t2b-thankyou-wrap t2b-success-wrap">
     <div class="container">
 
       <div class="t2b-thankyou-card is-minimal">
 
-        <!-- Calm Minimal Confirmation Header -->
+        <!-- Calm Minimal Confirmation Header (Process Steps Aesthetic) -->
         <div class="t2b-thankyou-header">
-          <div class="t2b-check-halo" aria-hidden="true">
-            <i class="ph-bold ph-check"></i>
-          </div>
+          <span class="pn-cel">&#127881; Payment received</span>
 
-          <h1 class="t2b-thankyou-title">Application Confirmed</h1>
+          <h1 class="t2b-thankyou-title">You&rsquo;re all set!</h1>
 
           <p class="t2b-thankyou-subtitle">
             Your Private Limited Company registration is officially initiated on MCA V3.<br />
@@ -59,12 +68,32 @@
           </p>
         </div>
 
-        <!-- Concise CA Callout + Contact -->
-        <div class="t2b-ca-callout-bubble">
-          <i class="ph-bold ph-phone-call"></i>
-          <p>
-            <strong>Keep your phone close!</strong> CA Ananya will call on <strong id="success-urgent-phone">+91 98765 43210</strong> in the next <strong>15 minutes</strong> to initiate your filing.
-          </p>
+        <!-- Taped Mint CA Card ("process steps.html" style) -->
+        <div class="pn-ca2">
+          <div class="pn-ca2-row">
+            <div class="pn-av2" aria-hidden="true">A</div>
+            <div>
+              <span class="pn-ca2-badge">Dedicated senior CA</span>
+              <h3>CA Ananya Iyer, FCA</h3>
+            </div>
+          </div>
+          <div class="pn-ca2-bubble t2b-ca-callout-bubble" style="background:rgba(255,255,255,.82);border:none;margin:14px 0;">
+            <p style="margin:0;">
+              <strong>Keep your phone close!</strong> CA Ananya will call on <strong id="success-urgent-phone">+91 98765 43210</strong> in the next <strong>15 minutes</strong> to initiate your filing.
+            </p>
+          </div>
+          <div class="pn-ca2-ac">
+            <a href="tel:+919820184521" class="pn-ca2-call">&#128222; Call CA</a>
+            <a href="https://wa.me/919820184521?text=Hello%20Tax2Biz,%20I%20completed%20my%20registration" target="_blank" rel="noopener noreferrer" class="pn-ca2-wa t2b-contact-btn whatsapp">WhatsApp CA</a>
+          </div>
+        </div>
+
+        <!-- Compact 3-Step What Happens Next -->
+        <div class="pn-nx">
+          <h4>What happens next</h4>
+          <div class="pn-nx-st is-active"><i>1</i><div><b>Discovery call</b><span>Within 15 minutes</span></div></div>
+          <div class="pn-nx-st"><i>2</i><div><b>Name approval &amp; e-KYC</b><span>Share documents easily on WhatsApp</span></div></div>
+          <div class="pn-nx-st"><i>3</i><div><b>Certificate delivered</b><span>Official registration issued online</span></div></div>
         </div>
 
         <!-- Concise Free Consultation Gift Pill -->
@@ -93,7 +122,7 @@
           </div>
         </div>
 
-        <!-- Clean Two-Action Row + Subtle Direct Support Link -->
+        <!-- Clean Two-Action Row -->
         <div class="t2b-thankyou-actions">
           <button type="button" class="btn btn-secondary t2b-btn-receipt" id="t2b-open-invoice-btn">
             <i class="ph-bold ph-printer"></i>
@@ -103,12 +132,6 @@
             <span>Back to Home</span>
             <i class="ph-bold ph-arrow-right"></i>
           </a>
-        </div>
-
-        <div class="t2b-minimal-contact-row">
-          <a href="tel:+919820184521" class="t2b-minimal-link"><i class="ph-bold ph-phone"></i> Call CA (+91 98201 84521)</a>
-          <span class="t2b-dot-sep">&bull;</span>
-          <a href="https://wa.me/919820184521?text=Hello%20Tax2Biz,%20I%20completed%20my%20registration" target="_blank" rel="noopener noreferrer" class="t2b-minimal-link t2b-contact-btn whatsapp"><i class="ph-bold ph-whatsapp-logo"></i> WhatsApp Support</a>
         </div>
 
       </div>
@@ -389,6 +412,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="funnel.js?v=20261210e"></script>
+  <script src="funnel.js?v=20261223i"></script>
 </body>
 </html>

@@ -10,9 +10,15 @@
   <!-- Phosphor Icons (Web) -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 
+  <!-- Fonts (Caveat handwritten accents + Inter UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="product.css" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261223i" />
 
   <!-- Scroll-reveal base (hidden until revealed by JS) -->
   <style>
@@ -27,8 +33,9 @@
     [data-reveal="left"].revealed,
     [data-reveal="right"].revealed { transform: none; }
   </style>
+  <link rel="stylesheet" href="service-menu.css?v=20261223l" />
 </head>
-<body>
+<body class="pn-theme pn-home" data-service-slug="free-consultation" data-service-name="Free 15 Min CA/CS Consultation" data-base-price="₹0">
 
 <!-- ============================================================
      HEADER
@@ -56,20 +63,20 @@
                   <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> Tax Filing</div>
                   <ul class="mega-links" role="none">
                     <li><a class="mega-link" href="self-itr-filing.html" role="menuitem"><i class="ph ph-file-text" aria-hidden="true"></i>ITR-1 Filing</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-chart-line" aria-hidden="true"></i>ITR-2 Filing</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-briefcase" aria-hidden="true"></i>ITR-3 Filing</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-calculator" aria-hidden="true"></i>ITR-4 Filing</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>ITR-5/6 Filing</a></li>
+                    <li><a class="mega-link" href="itr-2-filing.html" role="menuitem"><i class="ph ph-chart-line" aria-hidden="true"></i>ITR-2 Filing</a></li>
+                    <li><a class="mega-link" href="itr-3-filing.html" role="menuitem"><i class="ph ph-briefcase" aria-hidden="true"></i>ITR-3 Filing</a></li>
+                    <li><a class="mega-link" href="itr-4-filing.html" role="menuitem"><i class="ph ph-calculator" aria-hidden="true"></i>ITR-4 Filing</a></li>
+                    <li><a class="mega-link" href="itr-5-6-filing.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>ITR-5/6 Filing</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-seal-check" aria-hidden="true"></i> Accounting &amp; Audit</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-checks" aria-hidden="true"></i>Tax Audit</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-shield-check" aria-hidden="true"></i>Pvt Ltd statutory audit</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>LLP statutory audit</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>Tax Audit + PVT LTd Statutory Audit. + ITR6</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-folder-notch" aria-hidden="true"></i>Tax Audit + LLP Statutory Audit. + ITR5</a></li>
+                    <li><a class="mega-link" href="tax-audit.html" role="menuitem"><i class="ph ph-checks" aria-hidden="true"></i>Tax Audit</a></li>
+                    <li><a class="mega-link" href="pvt-ltd-statutory-audit.html" role="menuitem"><i class="ph ph-shield-check" aria-hidden="true"></i>Pvt Ltd statutory audit</a></li>
+                    <li><a class="mega-link" href="llp-statutory-audit.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>LLP statutory audit</a></li>
+                    <li><a class="mega-link" href="tax-audit-pvt-ltd-bundle.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>Tax Audit + PVT LTd Statutory Audit. + ITR6</a></li>
+                    <li><a class="mega-link" href="tax-audit-llp-bundle.html" role="menuitem"><i class="ph ph-folder-notch" aria-hidden="true"></i>Tax Audit + LLP Statutory Audit. + ITR5</a></li>
                   </ul>
                 </div>
               </div>
@@ -95,27 +102,27 @@
               <div class="mega-col">
                 <div class="mega-col-title"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Company &amp; LLP Changes</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-user-switch" aria-hidden="true"></i>Director Change – Appointment / Resignation / Replacement</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-pencil-line" aria-hidden="true"></i>Company Name Change</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-map-pin" aria-hidden="true"></i>Registered Office Change</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-users" aria-hidden="true"></i>Appointment / Resignation of LLP Designated Partner</a></li>
+                  <li><a class="mega-link" href="director-change.html" role="menuitem"><i class="ph ph-user-switch" aria-hidden="true"></i>Director Change – Appointment / Resignation / Replacement</a></li>
+                  <li><a class="mega-link" href="company-name-change.html" role="menuitem"><i class="ph ph-pencil-line" aria-hidden="true"></i>Company Name Change</a></li>
+                  <li><a class="mega-link" href="registered-office-change.html" role="menuitem"><i class="ph ph-map-pin" aria-hidden="true"></i>Registered Office Change</a></li>
+                  <li><a class="mega-link" href="llp-partner-change.html" role="menuitem"><i class="ph ph-users" aria-hidden="true"></i>Appointment / Resignation of LLP Designated Partner</a></li>
                 </ul>
               </div>
               <div class="mega-col">
                 <div class="mega-col-title"><i class="ph ph-fingerprint" aria-hidden="true"></i> Digital Signature &amp; ID</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-pen-nib" aria-hidden="true"></i>New DSC – Individual / Director</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-arrows-counter-clockwise" aria-hidden="true"></i>DSC Renewal / Reissue</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-identification-badge" aria-hidden="true"></i>DIN Application / Allotment</a></li>
+                  <li><a class="mega-link" href="new-dsc.html" role="menuitem"><i class="ph ph-pen-nib" aria-hidden="true"></i>New DSC – Individual / Director</a></li>
+                  <li><a class="mega-link" href="dsc-renewal.html" role="menuitem"><i class="ph ph-arrows-counter-clockwise" aria-hidden="true"></i>DSC Renewal / Reissue</a></li>
+                  <li><a class="mega-link" href="din-application.html" role="menuitem"><i class="ph ph-identification-badge" aria-hidden="true"></i>DIN Application / Allotment</a></li>
                 </ul>
               </div>
               <div class="mega-col">
                 <div class="mega-col-title"><i class="ph ph-shield-check" aria-hidden="true"></i> Compliance &amp; Add-ons</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Private Limited Company – ROC Annual Compliance</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>LLP Annual Compliance</a></li>
+                  <li><a class="mega-link" href="pvt-ltd-annual-compliance.html" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Private Limited Company – ROC Annual Compliance</a></li>
+                  <li><a class="mega-link" href="llp-annual-compliance.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>LLP Annual Compliance</a></li>
                   <li><a class="mega-link" href="msme-registration.html" role="menuitem"><i class="ph ph-medal" aria-hidden="true"></i>Udyam / MSME Registration</a></li>
-                  <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India Registration</a></li>
+                  <li><a class="mega-link" href="startup-india-registration.html" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India Registration</a></li>
                 </ul>
               </div>
             </div>
@@ -131,25 +138,25 @@
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> GST Services</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-plus-circle" aria-hidden="true"></i>GST Registration</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-calendar" aria-hidden="true"></i>Monthly GST Return Filing</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Quarterly GST Return Filing</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-archive" aria-hidden="true"></i>Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a></li>
+                    <li><a class="mega-link" href="gst-registration.html" role="menuitem"><i class="ph ph-plus-circle" aria-hidden="true"></i>GST Registration</a></li>
+                    <li><a class="mega-link" href="monthly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar" aria-hidden="true"></i>Monthly GST Return Filing</a></li>
+                    <li><a class="mega-link" href="quarterly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Quarterly GST Return Filing</a></li>
+                    <li><a class="mega-link" href="annual-gst-return-filing.html" role="menuitem"><i class="ph ph-archive" aria-hidden="true"></i>Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-calculator" aria-hidden="true"></i> Accounting</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-book-open" aria-hidden="true"></i>Bookkeeping / Accounting – Monthly</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-notebook" aria-hidden="true"></i>Bookkeeping / Accounting – Quarterly</a></li>
+                    <li><a class="mega-link" href="monthly-bookkeeping.html" role="menuitem"><i class="ph ph-book-open" aria-hidden="true"></i>Bookkeeping / Accounting – Monthly</a></li>
+                    <li><a class="mega-link" href="quarterly-bookkeeping.html" role="menuitem"><i class="ph ph-notebook" aria-hidden="true"></i>Bookkeeping / Accounting – Quarterly</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-package" aria-hidden="true"></i> Combined Packages</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Monthly Package</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Quarterly Package</a></li>
-                    <li><a class="mega-link" href="#" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Annual Package</a></li>
+                    <li><a class="mega-link" href="combined-monthly-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Monthly Package</a></li>
+                    <li><a class="mega-link" href="combined-quarterly-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Quarterly Package</a></li>
+                    <li><a class="mega-link" href="combined-annual-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Annual Package</a></li>
                   </ul>
                 </div>
               </div>
@@ -178,8 +185,7 @@
 
         <!-- Desktop CTA -->
         <div class="header-actions">
-          <a href="#" class="btn btn-secondary btn-sm">Sign In</a>
-          <a href="index.html#get-started" class="btn btn-primary btn-sm">Get Started <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a href="free-consultation.html" class="btn btn-primary btn-sm" style="white-space:nowrap;">Free 15 Min CA/CS Consultation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false">
             <i class="ph ph-list" aria-hidden="true"></i>
           </button>
@@ -220,17 +226,17 @@
       <div class="drawer-submenu">
         <div class="drawer-sub-title"><i class="ph ph-receipt"></i> Tax Filing</div>
         <a class="drawer-link" href="self-itr-filing.html"><i class="ph ph-file-text"></i> ITR-1 Filing</a>
-        <a class="drawer-link" href="#"><i class="ph ph-chart-line"></i> ITR-2 Filing</a>
-        <a class="drawer-link" href="#"><i class="ph ph-briefcase"></i> ITR-3 Filing</a>
-        <a class="drawer-link" href="#"><i class="ph ph-calculator"></i> ITR-4 Filing</a>
-        <a class="drawer-link" href="#"><i class="ph ph-buildings"></i> ITR-5/6 Filing</a>
+        <a class="drawer-link" href="itr-2-filing.html"><i class="ph ph-chart-line"></i> ITR-2 Filing</a>
+        <a class="drawer-link" href="itr-3-filing.html"><i class="ph ph-briefcase"></i> ITR-3 Filing</a>
+        <a class="drawer-link" href="itr-4-filing.html"><i class="ph ph-calculator"></i> ITR-4 Filing</a>
+        <a class="drawer-link" href="itr-5-6-filing.html"><i class="ph ph-buildings"></i> ITR-5/6 Filing</a>
 
         <div class="drawer-sub-title"><i class="ph ph-seal-check"></i> Accounting &amp; Audit</div>
-        <a class="drawer-link" href="#"><i class="ph ph-checks"></i> Tax Audit</a>
-        <a class="drawer-link" href="#"><i class="ph ph-shield-check"></i> Pvt Ltd statutory audit</a>
-        <a class="drawer-link" href="#"><i class="ph ph-handshake"></i> LLP statutory audit</a>
-        <a class="drawer-link" href="#"><i class="ph ph-files"></i> Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
-        <a class="drawer-link" href="#"><i class="ph ph-folder-notch"></i> Tax Audit + LLP Statutory Audit. + ITR5</a>
+        <a class="drawer-link" href="tax-audit.html"><i class="ph ph-checks"></i> Tax Audit</a>
+        <a class="drawer-link" href="pvt-ltd-statutory-audit.html"><i class="ph ph-shield-check"></i> Pvt Ltd statutory audit</a>
+        <a class="drawer-link" href="llp-statutory-audit.html"><i class="ph ph-handshake"></i> LLP statutory audit</a>
+        <a class="drawer-link" href="tax-audit-pvt-ltd-bundle.html"><i class="ph ph-files"></i> Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
+        <a class="drawer-link" href="tax-audit-llp-bundle.html"><i class="ph ph-folder-notch"></i> Tax Audit + LLP Statutory Audit. + ITR5</a>
       </div>
     </div>
 
@@ -249,21 +255,21 @@
         <a class="drawer-link" href="proprietorship-registration.html"><i class="ph ph-user"></i> Proprietorship Setup</a>
 
         <div class="drawer-sub-title"><i class="ph ph-arrows-clockwise"></i> Company &amp; LLP Changes</div>
-        <a class="drawer-link" href="#"><i class="ph ph-user-switch"></i> Director Change – Appointment / Resignation / Replacement</a>
-        <a class="drawer-link" href="#"><i class="ph ph-pencil-line"></i> Company Name Change</a>
-        <a class="drawer-link" href="#"><i class="ph ph-map-pin"></i> Registered Office Change</a>
-        <a class="drawer-link" href="#"><i class="ph ph-users"></i> Appointment / Resignation of LLP Designated Partner</a>
+        <a class="drawer-link" href="director-change.html"><i class="ph ph-user-switch"></i> Director Change – Appointment / Resignation / Replacement</a>
+        <a class="drawer-link" href="company-name-change.html"><i class="ph ph-pencil-line"></i> Company Name Change</a>
+        <a class="drawer-link" href="registered-office-change.html"><i class="ph ph-map-pin"></i> Registered Office Change</a>
+        <a class="drawer-link" href="llp-partner-change.html"><i class="ph ph-users"></i> Appointment / Resignation of LLP Designated Partner</a>
 
         <div class="drawer-sub-title"><i class="ph ph-fingerprint"></i> Digital Signature &amp; ID</div>
-        <a class="drawer-link" href="#"><i class="ph ph-pen-nib"></i> New DSC – Individual / Director</a>
-        <a class="drawer-link" href="#"><i class="ph ph-arrows-counter-clockwise"></i> DSC Renewal / Reissue</a>
-        <a class="drawer-link" href="#"><i class="ph ph-identification-badge"></i> DIN Application / Allotment</a>
+        <a class="drawer-link" href="new-dsc.html"><i class="ph ph-pen-nib"></i> New DSC – Individual / Director</a>
+        <a class="drawer-link" href="dsc-renewal.html"><i class="ph ph-arrows-counter-clockwise"></i> DSC Renewal / Reissue</a>
+        <a class="drawer-link" href="din-application.html"><i class="ph ph-identification-badge"></i> DIN Application / Allotment</a>
 
         <div class="drawer-sub-title"><i class="ph ph-shield-check"></i> Compliance &amp; Add-ons</div>
-        <a class="drawer-link" href="#"><i class="ph ph-folder-open"></i> Private Limited Company – ROC Annual Compliance</a>
-        <a class="drawer-link" href="#"><i class="ph ph-files"></i> LLP Annual Compliance</a>
+        <a class="drawer-link" href="pvt-ltd-annual-compliance.html"><i class="ph ph-folder-open"></i> Private Limited Company – ROC Annual Compliance</a>
+        <a class="drawer-link" href="llp-annual-compliance.html"><i class="ph ph-files"></i> LLP Annual Compliance</a>
         <a class="drawer-link" href="msme-registration.html"><i class="ph ph-medal"></i> Udyam / MSME Registration</a>
-        <a class="drawer-link" href="#"><i class="ph ph-rocket-launch"></i> Startup India Registration</a>
+        <a class="drawer-link" href="startup-india-registration.html"><i class="ph ph-rocket-launch"></i> Startup India Registration</a>
       </div>
     </div>
 
@@ -275,19 +281,19 @@
       </button>
       <div class="drawer-submenu">
         <div class="drawer-sub-title"><i class="ph ph-receipt"></i> GST Services</div>
-        <a class="drawer-link" href="#"><i class="ph ph-plus-circle"></i> GST Registration</a>
-        <a class="drawer-link" href="#"><i class="ph ph-calendar"></i> Monthly GST Return Filing</a>
-        <a class="drawer-link" href="#"><i class="ph ph-calendar-blank"></i> Quarterly GST Return Filing</a>
-        <a class="drawer-link" href="#"><i class="ph ph-archive"></i> Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
+        <a class="drawer-link" href="gst-registration.html"><i class="ph ph-plus-circle"></i> GST Registration</a>
+        <a class="drawer-link" href="monthly-gst-return-filing.html"><i class="ph ph-calendar"></i> Monthly GST Return Filing</a>
+        <a class="drawer-link" href="quarterly-gst-return-filing.html"><i class="ph ph-calendar-blank"></i> Quarterly GST Return Filing</a>
+        <a class="drawer-link" href="annual-gst-return-filing.html"><i class="ph ph-archive"></i> Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
 
         <div class="drawer-sub-title"><i class="ph ph-calculator"></i> Accounting</div>
-        <a class="drawer-link" href="#"><i class="ph ph-book-open"></i> Bookkeeping / Accounting – Monthly</a>
-        <a class="drawer-link" href="#"><i class="ph ph-notebook"></i> Bookkeeping / Accounting – Quarterly</a>
+        <a class="drawer-link" href="monthly-bookkeeping.html"><i class="ph ph-book-open"></i> Bookkeeping / Accounting – Monthly</a>
+        <a class="drawer-link" href="quarterly-bookkeeping.html"><i class="ph ph-notebook"></i> Bookkeeping / Accounting – Quarterly</a>
 
         <div class="drawer-sub-title"><i class="ph ph-package"></i> Combined Packages</div>
-        <a class="drawer-link" href="#"><i class="ph ph-package"></i> Combined Monthly Package</a>
-        <a class="drawer-link" href="#"><i class="ph ph-package"></i> Combined Quarterly Package</a>
-        <a class="drawer-link" href="#"><i class="ph ph-package"></i> Combined Annual Package</a>
+        <a class="drawer-link" href="combined-monthly-package.html"><i class="ph ph-package"></i> Combined Monthly Package</a>
+        <a class="drawer-link" href="combined-quarterly-package.html"><i class="ph ph-package"></i> Combined Quarterly Package</a>
+        <a class="drawer-link" href="combined-annual-package.html"><i class="ph ph-package"></i> Combined Annual Package</a>
       </div>
     </div>
 
@@ -305,13 +311,19 @@
     </div>
 
     <div class="drawer-actions">
-      <a href="#" class="btn btn-secondary">Sign In</a>
-      <a href="index.html#get-started" class="btn btn-primary">Get Started <i class="ph ph-arrow-right"></i></a>
+      <a href="free-consultation.html" class="btn btn-primary" style="grid-column:1 / -1;width:100%;justify-content:center;">Free 15 Min CA/CS Consultation <i class="ph ph-arrow-right"></i></a>
     </div>
   </div>
 </div>
 
 <main id="main" role="main">
+  <!-- Shared Stationery SVG Symbols (Pencil & Pen) -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <defs>
+      <symbol id="pn-pencil" viewBox="0 0 260 28"><rect x="40" y="2" width="190" height="24" fill="#f5c542"/><rect x="40" y="2" width="190" height="6" fill="#ffe27a"/><rect x="40" y="20" width="190" height="6" fill="#d9a21b"/><rect x="230" y="2" width="14" height="24" fill="#b8bcc0"/><rect x="244" y="2" width="16" height="24" rx="5" fill="#ef6f8a"/><path d="M40 2 L2 14 L40 26Z" fill="#f1d3a8"/><path d="M14 10 L2 14 L14 18Z" fill="#2b2b2b"/></symbol>
+      <symbol id="pn-pen" viewBox="0 0 260 24"><rect x="30" y="3" width="170" height="18" rx="8" fill="#13294b"/><rect x="30" y="3" width="170" height="5" rx="3" fill="#3a557f"/><rect x="200" y="5" width="50" height="14" rx="4" fill="#17a074"/><rect x="196" y="3" width="6" height="18" fill="#cfd5d2"/><path d="M30 3 L4 12 L30 21Z" fill="#a8b0ad"/></symbol>
+    </defs>
+  </svg>
 
 
   <!-- ============================================================
@@ -320,13 +332,16 @@
   <section class="hero" id="hero" aria-labelledby="hero-heading">
     <div class="hero-bg-grid" aria-hidden="true"></div>
     <div class="hero-bg-glow" aria-hidden="true"></div>
+    <svg class="pn-deco pn-hero-deco" aria-hidden="true" style="left:4%;bottom:44px;width:230px;transform:rotate(-12deg)"><use href="#pn-pencil"/></svg>
+    <div class="pn-note pn-y pn-hn" aria-hidden="true" style="left:4%;top:64px;--r:-6deg"><span class="pn-pin"></span><h3>Don&rsquo;t miss the due date!</h3><p>31 July &middot; ITR deadline</p></div>
+    <div class="pn-note pn-m pn-hn" aria-hidden="true" style="right:4%;top:110px;--r:5deg"><span class="pn-tape"></span><h3>Refund &#10003; credited</h3><p>&#8377;180 Cr+ unlocked</p></div>
     <div class="container">
 
       <!-- ── HEADLINE ─────────────────────────────────────── -->
       <div class="hero-headline-wrap" data-reveal>
         <div class="hero-eyebrow-pill">
           <i class="ph-fill ph-seal-check" aria-hidden="true"></i>
-          <span>AY 2024-25 Filing Open · Govt. Authorized E-Return Intermediary</span>
+          <span>AY 2026-27 Filing Open · Govt. Authorized E-Return Intermediary</span>
         </div>
 
         <h1 id="hero-heading" class="hero-h1">
@@ -665,6 +680,7 @@
 
         <!-- Option 1: Self Filing -->
         <div class="filing-option-card" data-reveal="left">
+          <span class="pn-tape" aria-hidden="true"></span>
           <div class="f-opt-badge-row">
             <span class="badge badge-navy"><i class="ph-bold ph-lightning"></i> Self-Service</span>
             <span class="f-opt-speed">⚡ ~4 Mins</span>
@@ -699,6 +715,7 @@
 
         <!-- Option 2: CA-Assisted Filing -->
         <div class="filing-option-card featured" data-reveal="right">
+          <span class="pn-clip" aria-hidden="true"></span>
           <div class="f-opt-badge-row">
             <span class="badge badge-featured"><i class="ph-fill ph-star"></i> Dedicated CA</span>
             <span class="f-opt-speed">⭐ Full Service</span>
@@ -749,10 +766,11 @@
       </div>
 
       <!-- 4 Primary Spacious Cards -->
-      <div class="popular-tax-grid">
+      <div class="popular-tax-grid pn-board">
         
         <!-- Card 1: Salary -->
         <div class="pop-tax-card" data-reveal>
+          <span class="pn-pin" aria-hidden="true"></span>
           <div class="pop-tax-header">
             <div class="pop-tax-icon"><i class="ph ph-briefcase"></i></div>
             <span class="pop-tax-badge">Salaried</span>
@@ -770,6 +788,7 @@
 
         <!-- Card 2: Stocks & Trading (Featured) -->
         <div class="pop-tax-card featured" data-reveal>
+          <span class="pn-pin" aria-hidden="true"></span>
           <div class="pop-tax-header">
             <div class="pop-tax-icon"><i class="ph ph-chart-line-up"></i></div>
             <span class="pop-tax-badge badge-featured-tag">Traders</span>
@@ -787,6 +806,7 @@
 
         <!-- Card 3: Freelancers -->
         <div class="pop-tax-card" data-reveal>
+          <span class="pn-pin" aria-hidden="true"></span>
           <div class="pop-tax-header">
             <div class="pop-tax-icon"><i class="ph ph-laptop"></i></div>
             <span class="pop-tax-badge">Freelancers</span>
@@ -804,6 +824,7 @@
 
         <!-- Card 4: NRI -->
         <div class="pop-tax-card" data-reveal>
+          <span class="pn-pin" aria-hidden="true"></span>
           <div class="pop-tax-header">
             <div class="pop-tax-icon"><i class="ph ph-globe-hemisphere-east"></i></div>
             <span class="pop-tax-badge">Living Abroad</span>
@@ -887,6 +908,8 @@
 
           <!-- 1. Pvt Ltd (Flagship) -->
           <div class="biz-entity-card featured">
+            <span class="pn-stamp" aria-hidden="true">Most popular</span>
+            <span class="pn-pin" aria-hidden="true"></span>
             <div class="biz-entity-top">
               <div class="biz-entity-title-row">
                 <div class="biz-entity-icon"><i class="ph-bold ph-buildings"></i></div>
@@ -913,6 +936,7 @@
 
           <!-- 2. LLP -->
           <div class="biz-entity-card">
+            <span class="pn-tape" aria-hidden="true"></span>
             <div class="biz-entity-top">
               <div class="biz-entity-title-row">
                 <div class="biz-entity-icon"><i class="ph-bold ph-handshake"></i></div>
@@ -939,6 +963,7 @@
 
           <!-- 3. OPC -->
           <div class="biz-entity-card">
+            <span class="pn-tape is-tilt-r" aria-hidden="true"></span>
             <div class="biz-entity-top">
               <div class="biz-entity-title-row">
                 <div class="biz-entity-icon"><i class="ph-bold ph-user-circle"></i></div>
@@ -965,6 +990,7 @@
 
           <!-- 4. Proprietorship -->
           <div class="biz-entity-card">
+            <span class="pn-pin" aria-hidden="true"></span>
             <div class="biz-entity-top">
               <div class="biz-entity-title-row">
                 <div class="biz-entity-icon"><i class="ph-bold ph-storefront"></i></div>
@@ -1009,7 +1035,7 @@
       </div>
 
       <!-- 3 Tiered Cards (2 Light + 1 High-Contrast Midnight Flagship) -->
-      <div class="gst-acc-grid">
+      <div class="gst-acc-grid pn-nb">
 
         <!-- 1. GST Only -->
         <div class="gst-acc-card" data-reveal>
@@ -1791,11 +1817,48 @@
        SECTION 7 — HIGH-CONVERSION BOTTOM CTA BANNER
        ============================================================ -->
     <!-- ============================================================
+       MOBILE APP COMING SOON (.apx) — "Your CA, Now in Your Pocket!"
+       ============================================================ -->
+  <section class="apx" id="mobile-app" aria-labelledby="apx-heading">
+    <div class="wrap">
+      <div class="apx-c" data-reveal>
+        <div class="apx-l">
+          <span class="apx-pill">&#128241; Mobile app &middot; Coming soon</span>
+          <h2 id="apx-heading">Tax2Biz &mdash; <em>Your CA, Now in Your Pocket!</em></h2>
+          <p>File your ITR, track company registration, never miss a GST due date and chat with your Chartered Accountant, all from one simple app.</p>
+          <div class="apx-bl"><i>&#128276;</i>Launching soon on Google Play &amp; App Store.</div>
+          <div class="apx-st">
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z" style="fill:#17a074"/></svg>
+              <span><small>COMING SOON</small><b>Google Play</b></span>
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.76c-.03-2.77 2.26-4.1 2.36-4.17-1.29-1.88-3.29-2.14-4-2.17-1.7-.17-3.32 1-4.18 1-.86 0-2.2-.98-3.62-.95-1.86.03-3.58 1.08-4.54 2.75-1.94 3.36-.5 8.33 1.39 11.06.92 1.33 2.02 2.83 3.46 2.78 1.39-.06 1.91-.9 3.59-.9 1.68 0 2.15.9 3.62.87 1.5-.03 2.44-1.36 3.36-2.7 1.06-1.55 1.5-3.05 1.52-3.13-.03-.01-2.92-1.12-2.96-4.44zM13.6 4.6c.76-.92 1.27-2.2 1.13-3.47-1.1.04-2.43.73-3.22 1.65-.7.81-1.32 2.1-1.15 3.34 1.22.1 2.47-.62 3.24-1.52z"/></svg>
+              <span><small>COMING SOON</small><b>App Store</b></span>
+            </div>
+          </div>
+          <p class="apx-fn">Download links will be added here as soon as the app is published.</p>
+        </div>
+        <div class="apx-r" aria-hidden="true">
+          <div class="apx-n a">ITR filed &#10003;<small>Refund on its way</small></div>
+          <div class="apx-n b">GST due: 20th<small>Reminder set</small></div>
+          <div class="apx-ph">
+            <img src="Tax2biz-white.png" alt="Tax2Biz" width="140" height="47" />
+            <p>Tax filing &amp; business compliance app</p>
+            <span>COMING SOON</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
        SECTION 10 — FINAL INTENT-BASED CTA BANNER
        ============================================================ -->
   <section class="cta-section" id="get-started" aria-labelledby="cta-heading">
     <div class="container">
       <div class="cta-inner">
+        <span class="pn-pin" aria-hidden="true"></span>
         <span class="eyebrow eyebrow-light" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);color:#86EFAC">
           <i class="ph-bold ph-rocket-launch" aria-hidden="true"></i> Quick &amp; Accurate
         </span>
@@ -1850,15 +1913,15 @@
         <div class="footer-col-title">Tax &amp; Audit</div>
         <nav class="footer-links-list" aria-label="Tax and audit services">
           <a href="self-itr-filing.html">ITR-1 Filing</a>
-          <a href="#">ITR-2 Filing</a>
-          <a href="#">ITR-3 Filing</a>
-          <a href="#">ITR-4 Filing</a>
-          <a href="#">ITR-5/6 Filing</a>
-          <a href="#">Tax Audit</a>
-          <a href="#">Pvt Ltd statutory audit</a>
-          <a href="#">LLP statutory audit</a>
-          <a href="#">Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
-          <a href="#">Tax Audit + LLP Statutory Audit. + ITR5</a>
+          <a href="itr-2-filing.html">ITR-2 Filing</a>
+          <a href="itr-3-filing.html">ITR-3 Filing</a>
+          <a href="itr-4-filing.html">ITR-4 Filing</a>
+          <a href="itr-5-6-filing.html">ITR-5/6 Filing</a>
+          <a href="tax-audit.html">Tax Audit</a>
+          <a href="pvt-ltd-statutory-audit.html">Pvt Ltd statutory audit</a>
+          <a href="llp-statutory-audit.html">LLP statutory audit</a>
+          <a href="tax-audit-pvt-ltd-bundle.html">Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
+          <a href="tax-audit-llp-bundle.html">Tax Audit + LLP Statutory Audit. + ITR5</a>
         </nav>
       </div>
 
@@ -1871,10 +1934,10 @@
           <a href="opc-registration.html">One Person Company (OPC) Registration</a>
           <a href="partnership-firm-registration.html">Partnership Firm Registration</a>
           <a href="proprietorship-registration.html">Proprietorship Setup</a>
-          <a href="#">Director Change – Appointment / Resignation / Replacement</a>
-          <a href="#">Company Name Change</a>
-          <a href="#">Registered Office Change</a>
-          <a href="#">Appointment / Resignation of LLP Designated Partner</a>
+          <a href="director-change.html">Director Change – Appointment / Resignation / Replacement</a>
+          <a href="company-name-change.html">Company Name Change</a>
+          <a href="registered-office-change.html">Registered Office Change</a>
+          <a href="llp-partner-change.html">Appointment / Resignation of LLP Designated Partner</a>
         </nav>
       </div>
 
@@ -1882,15 +1945,15 @@
       <div>
         <div class="footer-col-title">GST &amp; Accounting</div>
         <nav class="footer-links-list" aria-label="GST and accounting services">
-          <a href="#">GST Registration</a>
-          <a href="#">Monthly GST Return Filing</a>
-          <a href="#">Quarterly GST Return Filing</a>
-          <a href="#">Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
-          <a href="#">Bookkeeping / Accounting – Monthly</a>
-          <a href="#">Bookkeeping / Accounting – Quarterly</a>
-          <a href="#">Combined Monthly Package</a>
-          <a href="#">Combined Quarterly Package</a>
-          <a href="#">Combined Annual Package</a>
+          <a href="gst-registration.html">GST Registration</a>
+          <a href="monthly-gst-return-filing.html">Monthly GST Return Filing</a>
+          <a href="quarterly-gst-return-filing.html">Quarterly GST Return Filing</a>
+          <a href="annual-gst-return-filing.html">Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
+          <a href="monthly-bookkeeping.html">Bookkeeping / Accounting – Monthly</a>
+          <a href="quarterly-bookkeeping.html">Bookkeeping / Accounting – Quarterly</a>
+          <a href="combined-monthly-package.html">Combined Monthly Package</a>
+          <a href="combined-quarterly-package.html">Combined Quarterly Package</a>
+          <a href="combined-annual-package.html">Combined Annual Package</a>
         </nav>
       </div>
 
@@ -1898,15 +1961,15 @@
       <div>
         <div class="footer-col-title">Compliance &amp; Trademark</div>
         <nav class="footer-links-list" aria-label="Compliance, ID and trademark links">
-          <a href="#">Private Limited Company – ROC Annual Compliance</a>
-          <a href="#">LLP Annual Compliance</a>
-          <a href="#">New DSC – Individual / Director</a>
-          <a href="#">DSC Renewal / Reissue</a>
-          <a href="#">DIN Application / Allotment</a>
+          <a href="pvt-ltd-annual-compliance.html">Private Limited Company – ROC Annual Compliance</a>
+          <a href="llp-annual-compliance.html">LLP Annual Compliance</a>
+          <a href="new-dsc.html">New DSC – Individual / Director</a>
+          <a href="dsc-renewal.html">DSC Renewal / Reissue</a>
+          <a href="din-application.html">DIN Application / Allotment</a>
           <a href="trademark-search.html">Trademark Registration – Application Only</a>
           <a href="trademark-search.html">Trademark Registration – Including Objection Reply &amp; Hearing</a>
           <a href="msme-registration.html">Udyam / MSME Registration</a>
-          <a href="#">Startup India Registration</a>
+          <a href="startup-india-registration.html">Startup India Registration</a>
         </nav>
       </div>
 
@@ -1979,5 +2042,7 @@
 </div>
 
 <script src="script.js"></script>
+<script src="t2b-validator.js?v=20261223l"></script>
+<script src="service-menu.js?v=20261223l"></script>
 </body>
 </html>

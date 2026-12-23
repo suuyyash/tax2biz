@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="t2b-funnel-html">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application &amp; Checkout | Tax2Biz India</title>
+  <meta name="description" content="Complete your Tax2Biz online application in 5 simple steps with transparent pricing and a dedicated Chartered Accountant." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+
+  <link rel="stylesheet" href="styles.css?v=20261126d" />
+  <link rel="stylesheet" href="services.css?v=20261126d" />
+  <link rel="stylesheet" href="funnel.css?v=20261212e" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261223k" />
+</head>
+<body class="t2b-funnel-page pn-theme pn-funnel">
+
+  <!-- Confetti Canvas on Step 5 -->
+  <canvas id="sa-confetti" class="t2b-confetti-canvas"></canvas>
+
+  <!-- Menu-Free Funnel Header (Invariant) -->
+  <header class="t2b-funnel-header" role="banner">
+    <div class="container">
+      <div class="t2b-funnel-header-inner">
+        <a href="index.html" class="t2b-funnel-logo" aria-label="Tax2Biz – Return to Homepage">
+          <img src="tax2biz.png" alt="Tax2Biz" width="128" height="44" />
+        </a>
+        <div class="t2b-funnel-support">
+          <i class="ph-bold ph-lock-key"></i>
+          <span id="sa-desk-label">Bank-Grade 256-Bit SSL</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Exact 5-Step Progress Stepper -->
+  <nav class="pn-stp is-5step" aria-label="Application progress">
+    <div data-n="1" class="cu" id="sa-stp-1">Service Details</div>
+    <div data-n="2" id="sa-stp-2">Verification &amp; KYC</div>
+    <div data-n="3" id="sa-stp-3">Select Plan</div>
+    <div data-n="4" id="sa-stp-4">Secure Checkout</div>
+    <div data-n="5" id="sa-stp-5">CA Assigned</div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="pn-fw" id="sa-main">
+    <h1 id="sa-main-title">Tell Us About Your Requirement</h1>
+    <p class="pn-sb" id="sa-main-sub">A few quick details so your CA can verify scope and file cleanly.</p>
+
+    <!-- STAGES 1 & 2: Taped Notepad + Yellow/Pink/Mint Sticky Notes -->
+    <div class="pn-if" id="sa-form-layout">
+      <div class="pn-pp">
+        <div class="pn-mini-bar">
+          <div class="pn-mini-steps">
+            <span class="pn-mini-item is-active" id="sa-mini-1"><span class="pn-mi-num" id="sa-mini-1-num">1</span><span>Service Details</span></span>
+            <span class="pn-mini-item" id="sa-mini-2"><span class="pn-mi-num">2</span><span>KYC &amp; Setup</span></span>
+          </div>
+          <span class="pn-mini-lead-pill">
+            <span id="sa-lead-summary">Applicant &bull; +91 98765 43210</span>
+            <button type="button" id="sa-edit-lead">Edit</button>
+          </span>
+        </div>
+
+        <form id="sa-stage-1" class="pn-stage-pane" novalidate>
+          <h2 class="pn-pp-title" id="sa-s1-title">Service Scope</h2>
+          <p class="pn-pp-sub" id="sa-s1-sub"></p>
+          <div class="pn-grid-2 pn-grid-2-row" id="sa-s1-fields"></div>
+          <button class="pn-submit-btn" type="submit" style="margin-top:8px;">
+            Next: Verification &amp; KYC <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <form id="sa-stage-2" class="pn-stage-pane" hidden novalidate>
+          <h2 class="pn-pp-title" id="sa-s2-title">KYC &amp; Entity Details</h2>
+          <p class="pn-pp-sub" id="sa-s2-sub"></p>
+          <div class="pn-grid-2 pn-grid-2-row" id="sa-s2-fields"></div>
+          <div class="pn-privacy-strip">
+            <span aria-hidden="true">&#128274;</span>
+            <span>Confidential details shared strictly with your assigned Tax2Biz CA &amp; filing desk.</span>
+          </div>
+          <div class="pn-btn-row">
+            <button type="button" class="pn-back-btn" id="sa-back-1"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Back</button>
+            <button class="pn-submit-btn" type="submit">Next: Choose Plan <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="pn-s2" aria-label="Application notes">
+        <div class="pn-note pn-y" style="--r:-1.2deg;">
+          <span class="pn-pin" aria-hidden="true"></span>
+          <span class="pn-note-tag">Selected Service</span>
+          <h3 id="sa-note-name">Tax2Biz Service</h3>
+          <p id="sa-note-price">Transparent professional fee</p>
+        </div>
+
+        <div class="pn-note pn-p" id="sa-note-why" style="--r:1deg;">
+          <span class="pn-pin" aria-hidden="true"></span>
+          <h3 class="hw" style="font-size:28px;margin-top:2px;">Why we ask this</h3>
+          <p id="sa-why-copy">Your CA uses these answers to verify eligibility, assign accurate forms and avoid portal rejections.</p>
+        </div>
+
+        <div class="pn-note pn-m" id="sa-note-safe" hidden style="--r:1deg;">
+          <span class="pn-pin" aria-hidden="true"></span>
+          <h3 class="hw" style="font-size:28px;margin-top:2px;">Your data is safe</h3>
+          <p>All PAN, Aadhaar &amp; GSTIN details are 256-bit SSL encrypted and used strictly for your official filing.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- STAGE 3: SELECT PLAN (Yellow & Mint Taped Sticky Cards) -->
+    <div id="sa-stage-3" class="pn-stage-pane" hidden>
+      <div class="t2b-plans-grid-minimal" style="margin-top:12px;">
+        <div class="t2b-plan-card selected" id="sa-card-base" style="cursor:pointer;">
+          <div class="t2b-plan-card-top">
+            <span class="t2b-badge-std">Essential</span>
+            <span class="t2b-check-ring"><i class="ph-bold ph-check"></i></span>
+          </div>
+          <h2 class="t2b-plan-card-name" id="sa-base-name">Base Plan</h2>
+          <div class="t2b-price-row">
+            <span class="t2b-price-num" id="sa-base-price">₹999</span>
+            <span class="t2b-price-was" id="sa-base-orig">₹1,999</span>
+          </div>
+          <p class="t2b-price-sub" id="sa-base-note">Professional fee + GST extra where applicable</p>
+          <p style="font-size:.86rem;color:#3a3320;margin:8px 0 12px;" id="sa-base-desc"></p>
+          <div class="t2b-deliverables-chips" id="sa-base-items"></div>
+          <button type="button" class="btn srv-btn-vibrant t2b-card-select-btn" id="sa-pick-base" style="margin-top:16px;width:100%;">Select Plan</button>
+        </div>
+
+        <div class="t2b-plan-card" id="sa-card-pro" style="cursor:pointer;">
+          <div class="t2b-plan-card-top">
+            <span class="t2b-badge-offer">&#9733; Recommended</span>
+            <span class="t2b-check-ring"><i class="ph-bold ph-check"></i></span>
+          </div>
+          <h2 class="t2b-plan-card-name" id="sa-pro-name">Full Service Plan</h2>
+          <div class="t2b-price-row">
+            <span class="t2b-price-num" id="sa-pro-price">₹1,999</span>
+            <span class="t2b-price-was" id="sa-pro-orig">₹3,499</span>
+          </div>
+          <p class="t2b-price-sub" id="sa-pro-note">Professional fee + GST extra where applicable</p>
+          <p style="font-size:.86rem;color:#2b3b34;margin:8px 0 12px;" id="sa-pro-desc"></p>
+          <div class="t2b-deliverables-chips" id="sa-pro-items"></div>
+          <button type="button" class="btn btn-secondary t2b-card-select-btn" id="sa-pick-pro" style="margin-top:16px;width:100%;">Select Plan</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px;">
+        <button type="button" class="pn-back-btn" id="sa-back-2"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Edit Details</button>
+        <button type="button" class="pn-submit-btn" id="sa-to-pay" style="width:auto;padding:14px 32px;">Proceed to Secure Checkout <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <!-- STAGE 4: SECURE CHECKOUT (Payment Tabs + Ruled Cream Summary Sheet) -->
+    <div id="sa-stage-4" class="pn-stage-pane" hidden>
+      <div class="t2b-checkout-grid">
+        <div class="t2b-checkout-box">
+          <div class="t2b-box-title">
+            <span>Payment Options</span>
+            <span style="font-size:.8rem;font-weight:600;color:#17a074;"><i class="ph-bold ph-shield-check"></i> Demo Sandbox</span>
+          </div>
+          <div class="t2b-payment-tabs">
+            <button type="button" class="t2b-pay-tab active" data-paytab="upi"><i class="ph-bold ph-qr-code"></i> UPI / QR</button>
+            <button type="button" class="t2b-pay-tab" data-paytab="card"><i class="ph-bold ph-credit-card"></i> Card</button>
+            <button type="button" class="t2b-pay-tab" data-paytab="net"><i class="ph-bold ph-bank"></i> Net Banking</button>
+          </div>
+          <div id="sa-pay-upi" style="text-align:center;padding:18px;border:1.5px dashed #cfd8e0;border-radius:12px;background:#f8fafc;margin-bottom:16px;">
+            <div style="font-weight:700;color:#13294b;margin-bottom:4px;">Scan with GPay, PhonePe, Paytm or BHIM</div>
+            <div style="font-size:12px;color:#5d6b82;">Demo UPI ID: <strong>tax2biz@icici</strong></div>
+          </div>
+          <div id="sa-pay-card" hidden style="margin-bottom:16px;">
+            <input class="pn-fld" style="margin-bottom:10px;" placeholder="Card Number (Demo)" />
+            <div class="pn-grid-2">
+              <input class="pn-fld" placeholder="MM / YY" />
+              <input class="pn-fld" type="password" placeholder="CVV" />
+            </div>
+          </div>
+          <div id="sa-pay-net" hidden style="margin-bottom:16px;">
+            <select class="pn-fld"><option>HDFC Bank</option><option>ICICI Bank</option><option>State Bank of India</option><option>Axis Bank</option><option>Kotak Mahindra Bank</option></select>
+          </div>
+
+          <button type="button" class="pn-submit-btn" id="sa-pay-now">Pay <span id="sa-pay-btn-amt">₹999</span> (Demo Mode) &#128274;</button>
+          <div style="text-align:center;margin-top:10px;font-size:.76rem;color:#5d6b82;">Interactive demo: zero real funds will be deducted.</div>
+          <div style="text-align:center;margin-top:10px;"><button type="button" class="pn-back-btn" id="sa-back-3" style="padding:8px 16px;font-size:13px;">&larr; Change Plan</button></div>
+        </div>
+
+        <div class="t2b-checkout-box">
+          <h2 class="t2b-box-title" style="font-size:1.15rem;">Order Summary</h2>
+          <div style="background:#f8fafc;border-radius:10px;padding:14px;border:1px solid #e2e8f0;margin-bottom:14px;">
+            <div style="font-size:.76rem;color:#64748b;font-weight:600;">Selected Package</div>
+            <div style="font-size:1rem;font-weight:800;color:#13294b;" id="sa-sum-plan"></div>
+            <div style="font-size:.76rem;color:#0f7d59;font-weight:700;margin-top:4px;" id="sa-sum-turn"></div>
+          </div>
+          <div class="t2b-summary-row"><span>Standard Fee</span><span id="sa-sum-orig" style="text-decoration:line-through;color:#94a3b8;"></span></div>
+          <div class="t2b-summary-row discount"><span>Launch Discount</span><span id="sa-sum-disc"></span></div>
+          <div class="t2b-summary-row"><span>Senior CA Consultation</span><span style="color:#0f7d59;font-weight:700;">₹0 (Included)</span></div>
+          <div class="t2b-summary-row total"><span>Total Payable Now</span><span id="sa-sum-total" style="color:#0f7d59;"></span></div>
+          <div style="font-size:.75rem;color:#64748b;text-align:right;margin-top:4px;" id="sa-sum-gst"></div>
+          <div style="border-top:1px solid #e2e8f0;padding-top:14px;margin-top:14px;font-size:.82rem;">
+            <div style="font-weight:700;color:#13294b;" id="sa-sum-client"></div>
+            <div style="color:#5d6b82;" id="sa-sum-phone"></div>
+            <div style="color:#0f7d59;font-weight:600;margin-top:4px;" id="sa-sum-meta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 5: CA ASSIGNED (Pink Pin + Taped Mint CA Card + Next Steps) -->
+    <div id="sa-stage-5" class="pn-stage-pane" hidden>
+      <div class="t2b-thankyou-card is-minimal" style="max-width:560px;margin:0 auto;">
+        <div class="t2b-thankyou-header">
+          <span class="pn-cel">&#127881; Payment received</span>
+          <h2 class="t2b-thankyou-title" id="sa-done-title">You&rsquo;re all set!</h2>
+          <p class="t2b-thankyou-subtitle" id="sa-done-sub"></p>
+        </div>
+
+        <div class="pn-ca2">
+          <div class="pn-ca2-row">
+            <div class="pn-av2" aria-hidden="true">A</div>
+            <div>
+              <span class="pn-ca2-badge">Dedicated senior CA</span>
+              <h3>CA Ananya Iyer, FCA</h3>
+            </div>
+          </div>
+          <div class="pn-ca2-bubble">
+            <strong>Keep your phone close!</strong> CA Ananya will call on <strong id="sa-done-phone"></strong> in the next <strong>15 minutes</strong> to kick off your <span id="sa-done-svc"></span>.
+          </div>
+          <div class="pn-ca2-ac">
+            <a href="tel:+919820184521" class="pn-ca2-call">&#128222; Call CA</a>
+            <a href="https://wa.me/919820184521?text=Hello%20Tax2Biz,%20I%20completed%20my%20booking" target="_blank" rel="noopener noreferrer" class="pn-ca2-wa">WhatsApp CA</a>
+          </div>
+        </div>
+
+        <div class="pn-nx">
+          <h4>What happens next</h4>
+          <div class="pn-nx-st is-active"><i>1</i><div><b>Discovery call</b><span>Within 15 minutes</span></div></div>
+          <div class="pn-nx-st"><i>2</i><div><b>Document review &amp; draft sharing</b><span>Share records securely on WhatsApp / email</span></div></div>
+          <div class="pn-nx-st"><i>3</i><div><b>Official filing &amp; receipt delivered</b><span id="sa-done-turn">Delivered cleanly online</span></div></div>
+        </div>
+
+        <div class="t2b-thankyou-actions">
+          <button type="button" class="btn btn-secondary t2b-btn-receipt" id="sa-print-receipt"><i class="ph-bold ph-printer"></i> Print Receipt</button>
+          <a href="index.html" class="btn srv-btn-vibrant t2b-btn-home"><span>Back to Home</span> <i class="ph-bold ph-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="padding:18px 0 28px;text-align:center;font-size:.78rem;color:#5d6b82;background:#fff;border-top:1px solid #e4e9ee;">
+    <div class="container">&copy; 2026 Tax2Biz &bull; Bank-Grade 256-Bit SSL Encrypted Filing Desk</div>
+  </footer>
+
+  <script src="t2b-validator.js?v=20261223l"></script>
+  <script src="service-catalog.js?v=20261223l"></script>
+  <script>
+  (function () {
+    'use strict';
+    const STORAGE_KEY = 'tax2biz_lead_session';
+    const params = new URLSearchParams(window.location.search);
+    let lead = {};
+    try { lead = JSON.parse(localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+
+    const slug = params.get('service') || lead.serviceSlug || 'itr-2';
+    const cfg = (window.T2B_SERVICE_CATALOG && window.T2B_SERVICE_CATALOG[slug]) || window.T2B_SERVICE_CATALOG['itr-2'];
+    let selectedTier = params.get('tier') === 'pro' ? 'pro' : (lead.selectedTier || 'base');
+
+    function inr(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+    function saveLead(patch) {
+      lead = Object.assign({}, lead, patch);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lead));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(lead));
+      } catch (e) {}
+    }
+
+    // Header & meta hydration
+    document.title = cfg.name + ' | Application | Tax2Biz India';
+    document.getElementById('sa-desk-label').textContent = cfg.desk || 'Bank-Grade 256-Bit SSL';
+    document.getElementById('sa-note-name').textContent = cfg.shortName;
+    document.getElementById('sa-note-price').textContent = 'From ' + inr(cfg.basePlan.price) + ' • ' + cfg.turnaround;
+    document.getElementById('sa-lead-summary').textContent = (lead.name || 'Applicant') + ' • ' + (lead.phone || '98765 43210');
+    document.getElementById('sa-edit-lead').onclick = () => { window.location.href = cfg.file + '#hero-inquiry'; };
+
+    // Dynamic field builder
+    function renderFields(containerId, fields) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = fields.map(f => {
+        const reqAttr = f.required ? 'required' : '';
+        let control = '';
+        if (f.type === 'select') {
+          control = `<select class="pn-fld" id="saf-${f.id}" name="${f.id}" ${reqAttr}>` +
+            f.options.map(o => `<option value="${o.replace(/"/g, '&quot;')}">${o}</option>`).join('') +
+            `</select>`;
+        } else {
+          const extra = f.type === 'pan' ? 'maxlength="10" style="text-transform:uppercase;letter-spacing:.06em;"' :
+                        f.type === 'aadhaar' ? 'maxlength="14" inputmode="numeric"' :
+                        f.type === 'dob' ? 'maxlength="10" inputmode="numeric" placeholder="DD/MM/YYYY"' :
+                        f.type === 'pin' ? 'maxlength="6" inputmode="numeric"' :
+                        f.type === 'gstin' ? 'maxlength="15" style="text-transform:uppercase;letter-spacing:.04em;"' : '';
+          control = `<input class="pn-fld" id="saf-${f.id}" name="${f.id}" type="text" placeholder="${f.placeholder || ''}" ${extra} ${reqAttr} />`;
+        }
+        return `<div class="pn-field-wrap" id="safw-${f.id}"><label class="pn-field-lbl" for="saf-${f.id}">${f.label}</label>${control}<span class="pn-field-err">Please complete this field accurately.</span></div>`;
+      }).join('');
+
+      fields.forEach(f => {
+        const el = document.getElementById('saf-' + f.id);
+        if (!el) return;
+        if (lead['saf_' + f.id]) el.value = lead['saf_' + f.id];
+        if (f.type === 'dob' && window.T2BValidate) window.T2BValidate.autoFormatDob(el);
+        el.addEventListener('input', function () {
+          if (f.type === 'pan' || f.type === 'gstin') this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, f.type === 'pan' ? 10 : 15);
+          if (f.type === 'aadhaar') this.value = this.value.replace(/\D/g, '').slice(0, 12).replace(/(\d{4})(?=\d)/g, '$1 ');
+          if (f.type === 'pin') this.value = this.value.replace(/\D/g, '').slice(0, 6);
+          this.closest('.pn-field-wrap').classList.remove('bad');
+          if (window.T2BValidate) window.T2BValidate.setFieldError(this, '');
+        });
+      });
+    }
+
+    document.getElementById('sa-s1-title').textContent = cfg.s1Title;
+    document.getElementById('sa-s1-sub').textContent = cfg.s1Sub;
+    document.getElementById('sa-s2-title').textContent = cfg.s2Title;
+    document.getElementById('sa-s2-sub').textContent = cfg.s2Sub;
+    renderFields('sa-s1-fields', cfg.s1Fields);
+    renderFields('sa-s2-fields', cfg.s2Fields);
+
+    // Populate Step 3 Plans
+    function renderPlans() {
+      ['base', 'pro'].forEach(k => {
+        const p = cfg[k + 'Plan'];
+        document.getElementById(`sa-${k}-name`).textContent = p.name;
+        document.getElementById(`sa-${k}-price`).textContent = inr(p.price);
+        document.getElementById(`sa-${k}-orig`).textContent = inr(p.orig);
+        document.getElementById(`sa-${k}-desc`).textContent = p.desc;
+        document.getElementById(`sa-${k}-items`).innerHTML = p.items.map(x => `<span class="t2b-chip"><i class="ph-bold ph-check"></i> ${x}</span>`).join('');
+        document.getElementById(`sa-card-${k}`).classList.toggle('selected', selectedTier === k);
+        document.getElementById(`sa-pick-${k}`).textContent = selectedTier === k ? 'Selected ✓' : 'Select Plan';
+      });
+      const ap = cfg[selectedTier + 'Plan'];
+      document.getElementById('sa-note-name').textContent = ap.name;
+      document.getElementById('sa-note-price').textContent = inr(ap.price) + ' • ' + cfg.turnaround;
+    }
+    renderPlans();
+
+    ['base', 'pro'].forEach(k => {
+      document.getElementById(`sa-card-${k}`).onclick = () => {
+        selectedTier = k;
+        saveLead({ selectedTier: k });
+        renderPlans();
+      };
+    });
+
+    function hydrateCheckoutAndDone() {
+      const p = cfg[selectedTier + 'Plan'];
+      const disc = Math.max(0, p.orig - p.price);
+      const taxable = p.price / 1.18;
+      const gst = p.price - taxable;
+      document.getElementById('sa-pay-btn-amt').textContent = inr(p.price);
+      document.getElementById('sa-sum-plan').textContent = cfg.name + ' — ' + p.name;
+      document.getElementById('sa-sum-turn').textContent = '⚡ Turnaround: ' + cfg.turnaround;
+      document.getElementById('sa-sum-orig').textContent = inr(p.orig);
+      document.getElementById('sa-sum-disc').textContent = '-' + inr(disc);
+      document.getElementById('sa-sum-total').textContent = inr(p.price);
+      document.getElementById('sa-sum-gst').textContent = `Incl. 18% GST (Taxable: ₹${taxable.toFixed(2)} • IGST: ₹${gst.toFixed(2)})`;
+      document.getElementById('sa-sum-client').textContent = lead.name || 'Applicant';
+      document.getElementById('sa-sum-phone').textContent = '+91 ' + (lead.phone || '98765 43210');
+      const metaParts = [lead.saf_entityName || lead.saf_tradeName || lead.saf_bizName || lead.saf_currentName || '', lead.saf_pan || '', lead.saf_gstin || ''].filter(Boolean);
+      document.getElementById('sa-sum-meta').textContent = metaParts.join(' • ');
+    }
+
+    function setStage(n) {
+      const titles = {
+        1: ['Tell Us About Your Requirement', cfg.s1Sub],
+        2: ['Verification & Entity KYC', cfg.s2Sub],
+        3: ['Select Your ' + cfg.shortName + ' Plan', 'Transparent professional pricing with dedicated CA support.'],
+        4: ['Secure Checkout', 'Interactive demo payment sandbox — zero real funds deducted.'],
+        5: ['', '']
+      };
+      document.getElementById('sa-main-title').hidden = (n === 5);
+      document.getElementById('sa-main-sub').hidden = (n === 5);
+      if (n < 5) {
+        document.getElementById('sa-main-title').textContent = titles[n][0];
+        document.getElementById('sa-main-sub').textContent = titles[n][1];
+      }
+      document.getElementById('sa-form-layout').hidden = (n > 2);
+      document.getElementById('sa-stage-1').hidden = (n !== 1);
+      document.getElementById('sa-stage-2').hidden = (n !== 2);
+      document.getElementById('sa-note-why').hidden = (n !== 1);
+      document.getElementById('sa-note-safe').hidden = (n !== 2);
+      document.getElementById('sa-stage-3').hidden = (n !== 3);
+      document.getElementById('sa-stage-4').hidden = (n !== 4);
+      document.getElementById('sa-stage-5').hidden = (n !== 5);
+
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById('sa-stp-' + i);
+        el.className = i < n ? 'dn' : (i === n ? 'cu' : '');
+      }
+      document.getElementById('sa-mini-1').className = 'pn-mini-item ' + (n === 1 ? 'is-active' : 'is-done');
+      document.getElementById('sa-mini-1-num').textContent = n === 1 ? '1' : '✓';
+      document.getElementById('sa-mini-2').className = 'pn-mini-item ' + (n === 2 ? 'is-active' : '');
+      if (n === 4) hydrateCheckoutAndDone();
+      window.scrollTo(0, 0);
+    }
+
+    function collectAndValidate(fields) {
+      let ok = true;
+      let firstBad = null;
+      const V = window.T2BValidate;
+      const patch = { serviceSlug: slug, service: cfg.name };
+      fields.forEach(f => {
+        const el = document.getElementById('saf-' + f.id);
+        const val = el ? el.value.trim() : '';
+        let msg = '';
+        if (V && (f.type === 'pan' || f.type === 'aadhaar' || f.type === 'gstin' || f.type === 'pin' || f.type === 'dob' || f.id === 'dob')) {
+          const vType = (f.id === 'dob') ? 'dob' : f.type;
+          msg = V.check(vType, val, !!f.required);
+        } else if (f.required && val.length < 2) {
+          msg = 'Please complete this field accurately.';
+        }
+        if (msg) {
+          ok = false;
+          if (V && el) V.setFieldError(el, msg);
+          document.getElementById('safw-' + f.id).classList.add('bad');
+          if (!firstBad && el) firstBad = el;
+          return;
+        }
+        if (V && el) V.setFieldError(el, '');
+        patch['saf_' + f.id] = val;
+      });
+      if (firstBad) firstBad.focus();
+      if (ok) saveLead(patch);
+      return ok;
+    }
+
+    document.getElementById('sa-stage-1').onsubmit = e => { e.preventDefault(); if (collectAndValidate(cfg.s1Fields)) setStage(2); };
+    document.getElementById('sa-stage-2').onsubmit = e => { e.preventDefault(); if (collectAndValidate(cfg.s2Fields)) setStage(3); };
+    document.getElementById('sa-back-1').onclick = () => setStage(1);
+    document.getElementById('sa-back-2').onclick = () => setStage(2);
+    document.getElementById('sa-to-pay').onclick = () => setStage(4);
+    document.getElementById('sa-back-3').onclick = () => setStage(3);
+
+    // Payment tab switcher
+    document.querySelectorAll('[data-paytab]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-paytab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const k = btn.getAttribute('data-paytab');
+        ['upi', 'card', 'net'].forEach(t => { document.getElementById('sa-pay-' + t).hidden = (t !== k); });
+      };
+    });
+
+    // Demo payment -> Step 5
+    document.getElementById('sa-pay-now').onclick = function () {
+      this.disabled = true;
+      this.textContent = 'Processing payment…';
+      setTimeout(() => {
+        const p = cfg[selectedTier + 'Plan'];
+        const oid = 'TXB-' + cfg.shortName.replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 6) + '-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const first = (lead.name || 'Applicant').trim().split(/\s+/)[0];
+        document.getElementById('sa-done-title').textContent = `You’re all set, ${first}!`;
+        document.getElementById('sa-done-sub').innerHTML = `${cfg.name} is officially underway.<br />Order <strong>${oid}</strong> &bull; Paid <strong>${inr(p.price)}</strong>`;
+        document.getElementById('sa-done-phone').textContent = '+91 ' + (lead.phone || '98765 43210');
+        document.getElementById('sa-done-svc').textContent = cfg.name;
+        document.getElementById('sa-done-turn').textContent = cfg.turnaround;
+        setStage(5);
+      }, 650);
+    };
+
+    document.getElementById('sa-print-receipt').onclick = () => window.print();
+    setStage(1);
+  })();
+  </script>
+</body>
+</html>

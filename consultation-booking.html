@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="t2b-funnel-html">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm &amp; Schedule Free 15 Min CA/CS Consultation | Tax2Biz</title>
+  <meta name="description" content="Complete your ₹499 → ₹0 free 15-minute CA or CS consultation checkout, pick your preferred date and time slot, and get instant booking confirmation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+
+  <link rel="stylesheet" href="styles.css?v=20261126d" />
+  <link rel="stylesheet" href="services.css?v=20261126d" />
+  <link rel="stylesheet" href="funnel.css?v=20261212e" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261223k" />
+  <link rel="stylesheet" href="service-menu.css?v=20261223l" />
+  <style>
+    .cb-wrap { max-width: 920px; margin: 0 auto; padding: 14px 18px 64px; }
+    .cb-stage[hidden] { display: none !important; }
+    .cb-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 28px; align-items: start; }
+    .cb-card { position: relative; background: #fff; border: 1px solid #d5e0ec; border-left: 4px solid #f29b9b; border-radius: 10px; padding: 26px 24px 22px; box-shadow: 0 20px 42px -22px rgba(19,41,75,0.28); }
+    .cb-card h2 { font-size: 1.3rem; font-weight: 800; color: #13294b; margin: 0 0 6px; }
+    .cb-sub { font-size: 13.5px; color: #5b6d86; margin: 0 0 18px; }
+    .cb-price-box { background: #fef4b8; border: 1px solid rgba(19,41,75,0.1); border-radius: 6px; padding: 18px; position: relative; transform: rotate(-0.8deg); box-shadow: 0 16px 30px -18px rgba(19,41,75,0.28); }
+    .cb-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 8px 0; border-bottom: 1px dashed rgba(19,41,75,0.15); color: #2b3545; }
+    .cb-row:last-child { border-bottom: none; }
+    .cb-row.is-total { font-size: 17px; font-weight: 900; color: #13294b; padding-top: 12px; }
+    .cb-strike { text-decoration: line-through; color: #7c8798; font-weight: 600; }
+    .cb-free-pill { display: inline-block; background: #14936a; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-left: 6px; }
+    .cb-dates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .cb-date-btn { border: 1.5px solid #d5e0ec; border-radius: 10px; background: #f8fbff; padding: 10px 8px; text-align: center; cursor: pointer; font-family: inherit; transition: all 0.16s ease; }
+    .cb-date-btn strong { display: block; font-size: 15px; color: #13294b; }
+    .cb-date-btn span { display: block; font-size: 11.5px; color: #5b6d86; font-weight: 600; }
+    .cb-date-btn.is-active { background: #14936a; border-color: #14936a; color: #fff; }
+    .cb-date-btn.is-active strong, .cb-date-btn.is-active span { color: #fff; }
+    .cb-slot-grp { font-size: 11.5px; font-weight: 800; color: #5b6d86; text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 8px; }
+    .cb-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 16px; }
+    .cb-slot-btn { height: 40px; border: 1.5px solid #d5e0ec; border-radius: 8px; background: #fff; color: #13294b; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .cb-slot-btn.is-active { background: #13294b; border-color: #13294b; color: #fff; }
+    .cb-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 20px; }
+    .cb-mode-btn { padding: 10px 8px; border: 1.5px solid #d5e0ec; border-radius: 8px; background: #f8fbff; color: #13294b; font-family: inherit; font-size: 12.6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .cb-mode-btn.is-active { background: #d5f3e5; border-color: #14936a; color: #0b5d42; }
+    .cb-done-meta { background: #f6f9fd; border: 1px solid #d9e3ef; border-radius: 10px; padding: 14px 16px; margin: 16px 0; text-align: left; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 13px; }
+    .cb-done-meta small { display: block; color: #64748b; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+    .cb-done-meta strong { color: #13294b; }
+    .cb-pocket-mini { margin-top: 18px; background: #0d213f; color: #fff; border-radius: 10px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; flex-wrap: wrap; }
+    .cb-pocket-mini p { margin: 2px 0 0; font-size: 12.5px; color: #c7d6ec; }
+    @media (max-width: 760px) {
+      .cb-grid { grid-template-columns: 1fr; }
+      .cb-price-box { transform: none; }
+      .cb-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cb-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cb-modes { grid-template-columns: 1fr; }
+      .cb-done-meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="t2b-funnel-page pn-theme pn-funnel">
+
+  <!-- Menu-Free Funnel Header -->
+  <header class="t2b-funnel-header" role="banner">
+    <div class="container">
+      <div class="t2b-funnel-header-inner">
+        <a href="index.html" class="t2b-funnel-logo" aria-label="Tax2Biz – Return to Homepage">
+          <img src="tax2biz.png" alt="Tax2Biz" width="128" height="44" />
+        </a>
+        <div class="t2b-funnel-support">
+          <i class="ph-bold ph-shield-check"></i>
+          <span>Free 15 Min CA/CS Advisory Desk</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-Step Stepper -->
+  <nav class="pn-stp" aria-label="Consultation booking steps">
+    <div data-n="1" class="cu" id="cb-stp-1">₹499 &rarr; ₹0 Checkout</div>
+    <div data-n="2" id="cb-stp-2">Schedule Slot</div>
+    <div data-n="3" id="cb-stp-3">Confirmed</div>
+  </nav>
+
+  <main class="cb-wrap">
+    <div style="text-align:center;margin-bottom:24px;" id="cb-heading">
+      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:#13294b;margin:0 0 6px;" id="cb-title">Confirm Your Free 15-Min Consultation</h1>
+      <p style="font-size:0.95rem;color:#5b6d86;margin:0;" id="cb-sub">Launch offer applied automatically — pay ₹0 now and pick your exact call slot next.</p>
+    </div>
+
+    <!-- STAGE 1: PAYMENT SUMMARY (₹499 CROSSED TO ₹0) -->
+    <section class="cb-stage" id="cb-stage-1">
+      <div class="cb-grid">
+        <div class="cb-card">
+          <span class="sm-tape" aria-hidden="true"></span>
+          <h2>Session Summary &amp; Zero-Rupee Checkout</h2>
+          <p class="cb-sub">No card, UPI or payment details required — ₹499 consultation fee is 100% waived.</p>
+
+          <div style="background:#f6f9fd;border:1px solid #d9e3ef;border-radius:10px;padding:16px;margin-bottom:18px;">
+            <div style="font-size:11.5px;font-weight:800;color:#14936a;text-transform:uppercase;margin-bottom:4px;" id="cb-expert-badge">Assigned Expert: Chartered Accountant (CA)</div>
+            <div style="font-size:1.05rem;font-weight:800;color:#13294b;margin-bottom:4px;" id="cb-seg-title">GST Registration &amp; Returns</div>
+            <div style="font-size:13px;color:#4f627c;" id="cb-client-line">Applicant &bull; +91</div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:9px;background:#eef9f3;border:1px solid #bce4cf;margin-bottom:18px;font-size:13px;color:#11573f;">
+            <i class="ph-fill ph-check-circle" style="font-size:20px;color:#14936a;"></i>
+            <span>Coupon <strong>TAX2BIZFREE</strong> auto-applied: <strong>₹499 &rarr; ₹0 (100% Free)</strong></span>
+          </div>
+
+          <div class="pn-btn-row">
+            <a href="free-consultation.html" class="pn-back-btn">&larr; Edit Selection</a>
+            <button type="button" class="pn-submit-btn" id="cb-to-slot">Confirm ₹0 &amp; Pick Time Slot <i class="ph-bold ph-arrow-right"></i></button>
+          </div>
+          <p style="font-size:11.6px;color:#64748b;text-align:center;margin:12px 0 0;"><i class="ph-fill ph-lock-key"></i> Zero payment deducted &bull; Strictly confidential 1-on-1 advisory</p>
+        </div>
+
+        <aside>
+          <div class="cb-price-box">
+            <span class="sm-pin" aria-hidden="true"></span>
+            <h3 style="font-size:1rem;font-weight:800;color:#13294b;margin:0 0 10px;">Fee Breakdown</h3>
+            <div class="cb-row"><span>15-Min 1-on-1 Advisory</span><span class="cb-strike">₹499</span></div>
+            <div class="cb-row"><span>First-Call Promo Discount</span><span style="color:#0e7c58;font-weight:700;">&minus;₹499</span></div>
+            <div class="cb-row"><span>Applicable GST</span><span>₹0</span></div>
+            <div class="cb-row is-total"><span>Total Payable</span><span style="color:#0e7c58;">₹0 <span class="cb-free-pill">FREE</span></span></div>
+          </div>
+
+          <div class="sm-note c-m" style="margin-top:20px;">
+            <span class="sm-pin" aria-hidden="true"></span>
+            <h3 class="sm-hw" style="font-size:26px;margin-bottom:4px;">CA in Your Pocket</h3>
+            <p>After your free call, get your personalized filing checklist, deadline tracker &amp; direct CA chat inside the Tax2Biz app (coming soon).</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STAGE 2: APPOINTMENT SCHEDULER -->
+    <section class="cb-stage" id="cb-stage-2" hidden>
+      <div class="cb-card" style="max-width:680px;margin:0 auto;">
+        <span class="sm-tape" aria-hidden="true"></span>
+        <h2>Pick Your Date, Time &amp; Call Mode</h2>
+        <p class="cb-sub">All slots are IST (India Standard Time) &bull; Duration: 15 Minutes.</p>
+
+        <div class="cb-slot-grp">1. Select Date</div>
+        <div class="cb-dates" id="cb-dates"></div>
+
+        <div class="cb-slot-grp">2. Select 15-Minute Time Slot (IST)</div>
+        <div class="cb-slots" id="cb-slots"></div>
+
+        <div class="cb-slot-grp">3. Preferred Mode</div>
+        <div class="cb-modes" id="cb-modes">
+          <button type="button" class="cb-mode-btn is-active" data-mode="Phone Call"><i class="ph-bold ph-phone-call"></i> Phone Call</button>
+          <button type="button" class="cb-mode-btn" data-mode="Google Meet"><i class="ph-bold ph-video-camera"></i> Google Meet</button>
+          <button type="button" class="cb-mode-btn" data-mode="WhatsApp Call"><i class="ph-bold ph-whatsapp-logo"></i> WhatsApp Call</button>
+        </div>
+
+        <p class="sm-err" id="cb-slot-err" hidden></p>
+        <div class="pn-btn-row">
+          <button type="button" class="pn-back-btn" id="cb-back-1">&larr; Back</button>
+          <button type="button" class="pn-submit-btn" id="cb-confirm-booking">Confirm Appointment &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: THANK YOU & CONFIRMATION -->
+    <section class="cb-stage" id="cb-stage-3" hidden>
+      <div class="t2b-thankyou-card is-minimal" style="max-width:590px;margin:0 auto;">
+        <div class="t2b-thankyou-header">
+          <span class="pn-cel">&#127881; Free Consultation Confirmed</span>
+          <h2 class="t2b-thankyou-title" id="cb-done-title">You&rsquo;re Booked!</h2>
+          <p class="t2b-thankyou-subtitle" id="cb-done-sub">Confirmation sent to your email &amp; WhatsApp.</p>
+        </div>
+
+        <div class="pn-ca2">
+          <div class="pn-ca2-row">
+            <div class="pn-av2" aria-hidden="true" id="cb-av">A</div>
+            <div>
+              <span class="pn-ca2-badge" id="cb-assigned-role">Dedicated Senior CA</span>
+              <h3 id="cb-assigned-name">CA Ananya Iyer, FCA</h3>
+            </div>
+          </div>
+          <div class="pn-ca2-bubble">
+            <strong>Slot Reserved!</strong> We will connect via <strong id="cb-done-mode">Phone Call</strong> on <strong id="cb-done-phone">+91</strong> regarding <strong id="cb-done-seg"></strong>.
+          </div>
+          <div class="pn-ca2-ac">
+            <button type="button" class="pn-ca2-call" id="cb-ics-btn">&#128197; Add to Calendar</button>
+            <a href="https://wa.me/919820184521?text=Hi%20Tax2Biz,%20I%20just%20booked%20my%20Free%2015%20Min%20CA/CS%20Consultation" target="_blank" rel="noopener noreferrer" class="pn-ca2-wa">WhatsApp Desk</a>
+          </div>
+        </div>
+
+        <div class="cb-done-meta">
+          <div><small>Booking ID</small><strong id="cb-done-id">TXB-CON-2026-0000</strong></div>
+          <div><small>Fee Paid</small><strong><span class="cb-strike" style="margin-right:4px;">₹499</span>₹0 (FREE)</strong></div>
+          <div><small>Scheduled Date</small><strong id="cb-done-date"></strong></div>
+          <div><small>Time Slot (IST)</small><strong id="cb-done-time"></strong></div>
+        </div>
+
+        <div class="cb-pocket-mini">
+          <div>
+            <strong style="font-size:14px;">&#128241; CA in Your Pocket — Coming Soon</strong>
+            <p>Track ITR, GST due dates, ROC filings &amp; chat with your expert in one app.</p>
+          </div>
+          <span class="sm-phone-pill">Google Play &amp; App Store</span>
+        </div>
+
+        <div class="t2b-thankyou-actions" style="margin-top:20px;">
+          <button type="button" class="btn btn-secondary t2b-btn-receipt" id="cb-print"><i class="ph-bold ph-printer"></i> Print Summary</button>
+          <a href="index.html" class="btn srv-btn-vibrant t2b-btn-home"><span>Back to Home</span> <i class="ph-bold ph-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="padding:18px 0 28px;text-align:center;font-size:.78rem;color:#5d6b82;background:#fff;border-top:1px solid #e4e9ee;">
+    <div class="container">&copy; 2026 Tax2Biz &bull; Free 15-Min CA/CS Consultation Desk &bull; 256-Bit SSL Encrypted</div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    const KEY = 'tax2biz_consult_session';
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    const role = (data.role === 'CS') ? 'CS' : 'CA';
+    const segment = data.segment || (role === 'CA' ? 'GST Registration & Returns' : 'Company / LLP Registration');
+    const name = data.name || 'Applicant';
+    const email = data.email || '';
+    const phone = data.phone || '9876543210';
+
+    document.getElementById('cb-expert-badge').textContent = role === 'CA'
+      ? 'Assigned Expert: Chartered Accountant (CA)'
+      : 'Assigned Expert: Company Secretary (CS)';
+    document.getElementById('cb-seg-title').textContent = segment;
+    document.getElementById('cb-client-line').textContent = `${name} • +91 ${phone}${email ? ' • ' + email : ''}`;
+
+    // Build next 7 business days (skip Sunday)
+    const datesEl = document.getElementById('cb-dates');
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const monNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dateOpts = [];
+    let d = new Date();
+    while (dateOpts.length < 7) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() === 0) continue;
+      const copy = new Date(d.getTime());
+      dateOpts.push(copy);
+    }
+    let selectedDate = dateOpts[0];
+    let selectedSlot = '11:00 AM';
+    let selectedMode = 'Phone Call';
+
+    function fmtDate(dt) {
+      return `${dayNames[dt.getDay()]}, ${dt.getDate()} ${monNames[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    datesEl.innerHTML = dateOpts.map((dt, i) => `
+      <button type="button" class="cb-date-btn${i === 0 ? ' is-active' : ''}" data-idx="${i}">
+        <span>${dayNames[dt.getDay()]}</span>
+        <strong>${dt.getDate()} ${monNames[dt.getMonth()]}</strong>
+      </button>`).join('');
+    datesEl.querySelectorAll('.cb-date-btn').forEach(btn => {
+      btn.onclick = () => {
+        datesEl.querySelectorAll('.cb-date-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        selectedDate = dateOpts[Number(btn.getAttribute('data-idx'))];
+      };
+    });
+
+    const slots = ['10:00 AM', '10:30 AM', '11:00 AM', '12:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM', '06:00 PM'];
+    const slotsEl = document.getElementById('cb-slots');
+    slotsEl.innerHTML = slots.map(s => `<button type="button" class="cb-slot-btn${s === selectedSlot ? ' is-active' : ''}" data-slot="${s}">${s}</button>`).join('');
+    slotsEl.querySelectorAll('.cb-slot-btn').forEach(btn => {
+      btn.onclick = () => {
+        slotsEl.querySelectorAll('.cb-slot-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        selectedSlot = btn.getAttribute('data-slot');
+      };
+    });
+
+    document.querySelectorAll('.cb-mode-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.cb-mode-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        selectedMode = btn.getAttribute('data-mode');
+      };
+    });
+
+    function setStage(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('cb-stage-' + i).hidden = (i !== n);
+        document.getElementById('cb-stp-' + i).className = i < n ? 'dn' : (i === n ? 'cu' : '');
+      });
+      document.getElementById('cb-heading').hidden = (n === 3);
+      if (n === 2) {
+        document.getElementById('cb-title').textContent = 'Schedule Your 15-Minute Slot';
+        document.getElementById('cb-sub').textContent = `Choose when your dedicated ${role} should connect with you.`;
+      }
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById('cb-to-slot').onclick = () => setStage(2);
+    document.getElementById('cb-back-1').onclick = () => setStage(1);
+    document.getElementById('cb-confirm-booking').onclick = () => {
+      const bid = 'TXB-CON-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const first = name.split(/\s+/)[0];
+      const expName = role === 'CA' ? 'CA Ananya Iyer, FCA' : 'CS Rohan Deshmukh, ACS';
+      document.getElementById('cb-av').textContent = role === 'CA' ? 'A' : 'R';
+      document.getElementById('cb-assigned-role').textContent = role === 'CA' ? 'Dedicated Senior CA' : 'Dedicated Senior CS';
+      document.getElementById('cb-assigned-name').textContent = expName;
+      document.getElementById('cb-done-title').textContent = `You’re All Set, ${first}!`;
+      document.getElementById('cb-done-sub').innerHTML = `Your free 15-min <strong>${role}</strong> consultation is confirmed.`;
+      document.getElementById('cb-done-mode').textContent = selectedMode;
+      document.getElementById('cb-done-phone').textContent = '+91 ' + phone;
+      document.getElementById('cb-done-seg').textContent = segment;
+      document.getElementById('cb-done-id').textContent = bid;
+      document.getElementById('cb-done-date').textContent = fmtDate(selectedDate);
+      document.getElementById('cb-done-time').textContent = selectedSlot + ' (15 min)';
+      try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, data, { bookingId: bid, date: fmtDate(selectedDate), slot: selectedSlot, mode: selectedMode }))); } catch (e) {}
+      setStage(3);
+    };
+
+    document.getElementById('cb-ics-btn').onclick = () => {
+      const yr = selectedDate.getFullYear();
+      const mo = String(selectedDate.getMonth() + 1).padStart(2, '0');
+      const dy = String(selectedDate.getDate()).padStart(2, '0');
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        `SUMMARY:Tax2Biz Free 15-Min ${role} Consultation (${segment})`,
+        `DESCRIPTION:Mode: ${selectedMode} | Mobile: +91 ${phone} | Fee: ₹0 (₹499 waived)`,
+        `DTSTART:${yr}${mo}${dy}T053000Z`, `DTEND:${yr}${mo}${dy}T054500Z`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'tax2biz-consultation.ics'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    document.getElementById('cb-print').onclick = () => window.print();
+  })();
+  </script>
+</body>
+</html>

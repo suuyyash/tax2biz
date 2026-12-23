@@ -327,7 +327,7 @@
           if (svcKey === 'msme') {
             window.location.href = 'msme-application.html?service=msme';
           } else {
-            window.location.href = 'registration-plan-select.html?service=' + encodeURIComponent(svcKey);
+            window.location.href = 'registration-details.html?service=' + encodeURIComponent(svcKey);
           }
         }, 500);
       }, 700);
@@ -755,10 +755,12 @@
     const emailEl = document.getElementById('lead-email-display');
     const stateEl = document.getElementById('lead-state-display');
 
-    if (nameEl) nameEl.textContent = lead.name || 'Rahul Sharma';
+    const editDetailsLink = document.getElementById('edit-details-link');
+    if (nameEl) nameEl.textContent = lead.companyName ? `${lead.companyName} · ${lead.name || 'Rahul Sharma'}` : (lead.name || 'Rahul Sharma');
     if (phoneEl) phoneEl.textContent = `+91 ${lead.phone || '98765 43210'}`;
     if (emailEl) emailEl.textContent = lead.email || 'rahul.sharma@example.com';
     if (stateEl) stateEl.textContent = lead.state || 'Maharashtra';
+    if (editDetailsLink) editDetailsLink.href = 'registration-details.html?service=' + encodeURIComponent(svcKey) + '&step=company';
 
     const planCards = document.querySelectorAll('.t2b-plan-card');
     const pageTitleEl = document.querySelector('.t2b-page-title');
@@ -975,6 +977,15 @@
         const gstTxt = lead.gstStatus ? ` • ${lead.gstStatus}` : '';
         bizLine.textContent = `${modeTxt}${lead.businessName}${lead.activity ? ' • ' + lead.activity : ''}${tierTxt}${gstTxt}`;
         clientPhoneDisplay.insertAdjacentElement('afterend', bizLine);
+      } else if (lead.companyName && !document.getElementById('checkout-client-business')) {
+        const compLine = document.createElement('div');
+        compLine.id = 'checkout-client-business';
+        compLine.style.cssText = 'font-size: 0.82rem; color: #0f7d59; font-weight: 600; margin-top: 4px;';
+        const parts = [lead.companyName];
+        if (lead.natureOfBusiness) parts.push(lead.natureOfBusiness);
+        if (lead.initialCapital) parts.push(lead.initialCapital);
+        compLine.textContent = parts.join(' • ');
+        clientPhoneDisplay.insertAdjacentElement('afterend', compLine);
       }
     }
 
@@ -1202,8 +1213,18 @@
     if (subEl) {
       const baseThankYou = (cfg.thankyouSub || '').replace(/\.$/, '');
       const tierSuffix = (svcKey === 'msme' && lead.msmeTier) ? ` (${lead.msmeTier})` : '';
-      const bizSummary = (svcKey === 'msme' && lead.businessName) ? ` for <strong>${lead.businessName}${tierSuffix}</strong>` : '';
-      subEl.innerHTML = `${baseThankYou}${bizSummary}.<br />Order <strong id="success-order-id">${orderId}</strong> &bull; Amount Paid <strong id="success-amount-paid">₹${price.toLocaleString('en-IN')}</strong>`;
+      const bizNameRaw = (svcKey === 'msme' ? lead.businessName : lead.companyName) || '';
+      if (svcKey !== 'msme' && bizNameRaw) {
+        subEl.innerHTML = `Incorporation of <strong>${bizNameRaw}</strong> is underway.<br />Order <strong id="success-order-id">${orderId}</strong> &bull; Paid <strong id="success-amount-paid">₹${price.toLocaleString('en-IN')}</strong>`;
+      } else {
+        const bizSummary = bizNameRaw ? ` for <strong>${bizNameRaw}${tierSuffix}</strong>` : '';
+        subEl.innerHTML = `${baseThankYou}${bizSummary}.<br />Order <strong id="success-order-id">${orderId}</strong> &bull; Amount Paid <strong id="success-amount-paid">₹${price.toLocaleString('en-IN')}</strong>`;
+      }
+    }
+    const titleEl = document.querySelector('.t2b-thankyou-title');
+    if (titleEl && clientName) {
+      const firstName = String(clientName).trim().split(/\s+/)[0];
+      titleEl.textContent = `You’re all set, ${firstName}!`;
     }
 
     // Dynamic Track Header Label
