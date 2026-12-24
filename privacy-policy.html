@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
-  <link rel="stylesheet" href="styles.css?v=20261224c" />
+  <link rel="stylesheet" href="styles.css?v=20261224d" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
   <link rel="stylesheet" href="paper-notes.css?v=20261224a" />
   <link rel="stylesheet" href="service-menu.css?v=20261223l" />
@@ -187,11 +187,6 @@
 
       </div>
     </div>
-    <a href="free-consultation.html" class="m-header-cta-bar" aria-label="Book Free 15-Minute CA or CS Call">
-      <span>Free 15-Min Call</span>
-      <span class="m-cta-badge"><del>₹499</del> ₹0</span>
-      <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-    </a>
 </header>
 <div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
   <div class="drawer-nav">
@@ -352,12 +347,12 @@
       <div class="lg-tbl-wrap"><table class="lg-tbl">
         <thead><tr><th>Data Category</th><th>Examples</th><th>When Collected</th></tr></thead>
         <tbody>
-          <tr><td><strong>Identity &amp; Contact</strong></td><td>Full name, mobile number (+91), email address, city/state, PIN code</td><td>Consultations, quotes, OTP verification, order onboarding</td></tr>
-          <tr><td><strong>Statutory Identifiers</strong></td><td>PAN, Aadhaar (or masked copy/last 4 digits where sufficient), DIN/DPIN, GSTIN, CIN/LLPIN, Udyam/UAM number</td><td>Only when legally required for ITR, GST, MCA, Udyam, FSSAI or TM filing</td></tr>
-          <tr><td><strong>Date of Birth</strong></td><td>DD/MM/YYYY as printed on PAN</td><td><em>Strictly</em> where statutory portals require DOB matching (e.g. ITR-1 / ITR-2 e-Filing &amp; Form DIR-3)</td></tr>
-          <tr><td><strong>Business &amp; Financial Records</strong></td><td>Form 16, AIS/26AS summaries, bank statements, sales/purchase registers, balance sheets, rent agreements, NOCs, electricity bills</td><td>Tax filing, bookkeeping, audit, GST, FSSAI or incorporation engagements</td></tr>
-          <tr><td><strong>Payment Metadata</strong></td><td>Order ID, payment status, masked UPI/card reference, GST invoice details (we do <em>not</em> store full card numbers or CVVs)</td><td>Paid service orders via PCI-DSS compliant payment gateways</td></tr>
-          <tr><td><strong>Technical &amp; Usage Logs</strong></td><td>IP address, browser type, device viewport, session cookies, localStorage form drafts</td><td>Platform security, fraud prevention &amp; resuming multi-step forms</td></tr>
+          <tr><td><strong>Identity &amp; Contact</strong></td><td data-label="Examples">Full name, mobile number (+91), email address, city/state, PIN code</td><td data-label="When Collected">Consultations, quotes, OTP verification, order onboarding</td></tr>
+          <tr><td><strong>Statutory Identifiers</strong></td><td data-label="Examples">PAN, Aadhaar (or masked copy/last 4 digits where sufficient), DIN/DPIN, GSTIN, CIN/LLPIN, Udyam/UAM number</td><td data-label="When Collected">Only when legally required for ITR, GST, MCA, Udyam, FSSAI or TM filing</td></tr>
+          <tr><td><strong>Date of Birth</strong></td><td data-label="Examples">DD/MM/YYYY as printed on PAN</td><td data-label="When Collected"><em>Strictly</em> where statutory portals require DOB matching (e.g. ITR-1 / ITR-2 e-Filing &amp; Form DIR-3)</td></tr>
+          <tr><td><strong>Business &amp; Financial Records</strong></td><td data-label="Examples">Form 16, AIS/26AS summaries, bank statements, sales/purchase registers, balance sheets, rent agreements, NOCs, electricity bills</td><td data-label="When Collected">Tax filing, bookkeeping, audit, GST, FSSAI or incorporation engagements</td></tr>
+          <tr><td><strong>Payment Metadata</strong></td><td data-label="Examples">Order ID, payment status, masked UPI/card reference, GST invoice details (we do <em>not</em> store full card numbers or CVVs)</td><td data-label="When Collected">Paid service orders via PCI-DSS compliant payment gateways</td></tr>
+          <tr><td><strong>Technical &amp; Usage Logs</strong></td><td data-label="Examples">IP address, browser type, device viewport, session cookies, localStorage form drafts</td><td data-label="When Collected">Platform security, fraud prevention &amp; resuming multi-step forms</td></tr>
         </tbody>
       </table></div>
 
@@ -388,11 +383,11 @@
       <div class="lg-tbl-wrap"><table class="lg-tbl">
         <thead><tr><th>Record Type</th><th>Retention Period</th><th>Reason</th></tr></thead>
         <tbody>
-          <tr><td>Completed ITR, Audit, GST &amp; ROC Engagement Files</td><td>Up to 8 years from the end of relevant FY</td><td>Income Tax Act, GST Act &amp; Companies Act statutory audit/reassessment windows</td></tr>
-          <tr><td>Billing Invoices &amp; Payment Receipts</td><td>8 financial years</td><td>GST &amp; accounting record-keeping mandate</td></tr>
-          <tr><td>Unconverted Consultation Leads / Abandoned Drafts</td><td>Up to 12 months (or earlier on request)</td><td>Callback continuity &amp; support follow-up</td></tr>
-          <tr><td>Browser <code>localStorage</code> Form Drafts</td><td>Until you clear browser data or complete order</td><td>Client-side convenience (stays on your device)</td></tr>
-          <tr><td>Raw Aadhaar OTP / Biometric Data</td><td><strong>Never stored</strong> on Tax2Biz servers</td><td>Authenticated directly on official UIDAI / govt / CCA portals</td></tr>
+          <tr><td>Completed ITR, Audit, GST &amp; ROC Engagement Files</td><td data-label="Retention Period">Up to 8 years from the end of relevant FY</td><td data-label="Reason">Income Tax Act, GST Act &amp; Companies Act statutory audit/reassessment windows</td></tr>
+          <tr><td>Billing Invoices &amp; Payment Receipts</td><td data-label="Retention Period">8 financial years</td><td data-label="Reason">GST &amp; accounting record-keeping mandate</td></tr>
+          <tr><td>Unconverted Consultation Leads / Abandoned Drafts</td><td data-label="Retention Period">Up to 12 months (or earlier on request)</td><td data-label="Reason">Callback continuity &amp; support follow-up</td></tr>
+          <tr><td>Browser <code>localStorage</code> Form Drafts</td><td data-label="Retention Period">Until you clear browser data or complete order</td><td data-label="Reason">Client-side convenience (stays on your device)</td></tr>
+          <tr><td>Raw Aadhaar OTP / Biometric Data</td><td data-label="Retention Period"><strong>Never stored</strong> on Tax2Biz servers</td><td data-label="Reason">Authenticated directly on official UIDAI / govt / CCA portals</td></tr>
         </tbody>
       </table></div>
 
@@ -553,7 +548,7 @@
 
   </div>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=20261224d"></script>
 <script src="t2b-validator.js?v=20261224a"></script>
 
 </body>

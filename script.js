@@ -11,71 +11,120 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-  /* ── Sticky header shadow ─────────────────────────── */
+  /* ── Global Scroll-Lock Manager (Menu + All Modals/Popups) ── */
   const header = $('.header');
+  const drawer = $('.mobile-drawer');
+  let lockedScrollY = 0;
+  let isScrollLocked = false;
+
+  const OVERLAY_SELECTOR = [
+    '.mobile-drawer.open',
+    '.modal-overlay.active',
+    '.modal-overlay.is-open',
+    '.sm-otp-overlay.is-open',
+    '.sm-quick-overlay.is-open',
+    '.srv-modal-overlay.active',
+    '.srv-modal-overlay.is-open',
+    '.dz-ov.open'
+  ].join(', ');
+
+  function syncHeaderOffset() {
+    if (!header) return;
+    const h = Math.round(header.getBoundingClientRect().height) || 76;
+    document.documentElement.style.setProperty('--t2b-hdr-h', h + 'px');
+  }
+
+  function syncScrollLock() {
+    const anyOpen = !!document.querySelector(OVERLAY_SELECTOR);
+    const menuOpen = !!(drawer && drawer.classList.contains('open'));
+    document.body.classList.toggle('t2b-menu-open', menuOpen);
+
+    if (menuOpen) {
+      syncHeaderOffset();
+    }
+
+    if (anyOpen && !isScrollLocked) {
+      lockedScrollY = window.scrollY || window.pageYOffset || 0;
+      isScrollLocked = true;
+      document.documentElement.classList.add('t2b-scroll-lock');
+      document.body.classList.add('t2b-scroll-lock');
+      document.body.style.position = 'fixed';
+      document.body.style.top = '-' + lockedScrollY + 'px';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    } else if (!anyOpen && isScrollLocked) {
+      isScrollLocked = false;
+      document.documentElement.classList.remove('t2b-scroll-lock');
+      document.body.classList.remove('t2b-scroll-lock');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+    }
+  }
+  window.T2BSyncScrollLock = syncScrollLock;
+
+  // Watch ANY popup/modal/drawer class toggle across the whole document
+  if ('MutationObserver' in window && document.body) {
+    const lockObs = new MutationObserver(() => syncScrollLock());
+    lockObs.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  }
+
+  /* ── Sticky header shadow ─────────────────────────── */
   const onScroll = () => {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 12);
+    if (header && !isScrollLocked) {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   /* ── Mobile Drawer ────────────────────────────────── */
   const toggle = $('.mobile-toggle');
-  const drawer = $('.mobile-drawer');
   const toggleIcon = toggle && toggle.querySelector('i');
 
+  function setDrawerOpen(open) {
+    if (!drawer) return;
+    drawer.classList.toggle('open', open);
+    if (toggleIcon) toggleIcon.className = open ? 'ph ph-x' : 'ph ph-list';
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) drawer.scrollTop = 0;
+    syncScrollLock();
+  }
+
   if (toggle && drawer) {
-    toggle.addEventListener('click', () => {
-      const isOpen = drawer.classList.toggle('open');
-      if (toggleIcon) {
-        toggleIcon.className = isOpen ? 'ph ph-x' : 'ph ph-list';
-      }
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      toggle.setAttribute('aria-expanded', isOpen);
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDrawerOpen(!drawer.classList.contains('open'));
     });
 
-    // Close button inside drawer
     const drawerClose = $('.drawer-close');
     if (drawerClose) {
-      drawerClose.addEventListener('click', () => {
-        drawer.classList.remove('open');
-        if (toggleIcon) toggleIcon.className = 'ph ph-list';
-        document.body.style.overflow = '';
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      drawerClose.addEventListener('click', () => setDrawerOpen(false));
     }
 
-    // Close on outside tap (overlay area)
     document.addEventListener('click', (e) => {
-      if (
-        drawer.classList.contains('open') &&
-        !drawer.contains(e.target) &&
-        !toggle.contains(e.target)
-      ) {
-        drawer.classList.remove('open');
-        if (toggleIcon) toggleIcon.className = 'ph ph-list';
-        document.body.style.overflow = '';
-        toggle.setAttribute('aria-expanded', 'false');
+      if (drawer.classList.contains('open') && !drawer.contains(e.target) && !toggle.contains(e.target)) {
+        setDrawerOpen(false);
       }
     });
 
-    // Close drawer when any nav link is tapped
     drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        drawer.classList.remove('open');
-        if (toggleIcon) toggleIcon.className = 'ph ph-list';
-        document.body.style.overflow = '';
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', () => setDrawerOpen(false));
     });
 
-    // Auto-close on viewport resize to desktop width
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1140 && drawer.classList.contains('open')) {
-        drawer.classList.remove('open');
-        if (toggleIcon) toggleIcon.className = 'ph ph-list';
-        document.body.style.overflow = '';
-        toggle.setAttribute('aria-expanded', 'false');
+      if (drawer.classList.contains('open')) {
+        if (window.innerWidth > 1140) setDrawerOpen(false);
+        else syncHeaderOffset();
       }
     }, { passive: true });
   }
@@ -205,9 +254,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (drawer && drawer.classList.contains('open')) {
-        drawer.classList.remove('open');
-        if (toggleIcon) toggleIcon.className = 'ph ph-list';
-        document.body.style.overflow = '';
+        setDrawerOpen(false);
       }
     }
   });
@@ -220,12 +267,12 @@
   if (expertModal) {
     const openModal = () => {
       expertModal.classList.add('active');
-      document.body.style.overflow = 'hidden';
+      syncScrollLock();
     };
 
     const closeModal = () => {
       expertModal.classList.remove('active');
-      document.body.style.overflow = '';
+      syncScrollLock();
     };
 
     expertBtns.forEach((btn) => {

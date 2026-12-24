@@ -140,6 +140,7 @@
       if (otpErr) otpErr.hidden = true;
       digits.forEach(d => { d.value = ''; });
       overlay.classList.add('is-open');
+      if (window.T2BSyncScrollLock) window.T2BSyncScrollLock();
       if (digits[0]) digits[0].focus();
     });
 
@@ -162,8 +163,9 @@
     }
 
     const closeBtn = document.getElementById('sm-otp-close');
-    if (closeBtn) closeBtn.addEventListener('click', () => overlay.classList.remove('is-open'));
-    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('is-open'); });
+    const closeOtp = () => { overlay.classList.remove('is-open'); if (window.T2BSyncScrollLock) window.T2BSyncScrollLock(); };
+    if (closeBtn) closeBtn.addEventListener('click', closeOtp);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeOtp(); });
 
     const verifyBtn = document.getElementById('sm-otp-verify');
     if (verifyBtn) {
@@ -182,7 +184,11 @@
   }
 
   // ── High-Intent Floating Bottom CTA + Quick Form Modal ───────────
-  if (!document.getElementById('sm-floating-cta')) {
+  // Skip on Free Consultation / Homepage (no sticky "Free 15 Min Call" bar)
+  // and skip on product pages that already ship their own sticky bottom bar.
+  const hasExistingBar = !!document.getElementById('srv-bottom-bar') ||
+    !!document.querySelector('.srv-bottom-bar, .msme-review-sticky-bar, .t2b-plans-bottom-bar');
+  if (!hasExistingBar && slug !== 'free-consultation' && !document.getElementById('sm-floating-cta')) {
     const heroPriceEl = document.querySelector('.sm-kit-price');
     const displayPrice = basePriceAttr || (heroPriceEl ? heroPriceEl.textContent.trim() : '');
     const isQuote = body.getAttribute('data-quote-only') === 'true' || /quote/i.test(displayPrice);
@@ -247,10 +253,12 @@
     openBtn.addEventListener('click', () => {
       if (isConsult) { window.location.href = 'free-consultation.html'; return; }
       qOverlay.classList.add('is-open');
+      if (window.T2BSyncScrollLock) window.T2BSyncScrollLock();
       if (sqName) sqName.focus();
     });
-    qClose.addEventListener('click', () => qOverlay.classList.remove('is-open'));
-    qOverlay.addEventListener('click', e => { if (e.target === qOverlay) qOverlay.classList.remove('is-open'); });
+    const closeQuick = () => { qOverlay.classList.remove('is-open'); if (window.T2BSyncScrollLock) window.T2BSyncScrollLock(); };
+    qClose.addEventListener('click', closeQuick);
+    qOverlay.addEventListener('click', e => { if (e.target === qOverlay) closeQuick(); });
 
     qForm.addEventListener('submit', function (e) {
       e.preventDefault();

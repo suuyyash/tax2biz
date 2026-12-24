@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
-  <link rel="stylesheet" href="styles.css?v=20261224c" />
+  <link rel="stylesheet" href="styles.css?v=20261224d" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
   <link rel="stylesheet" href="paper-notes.css?v=20261224a" />
   <link rel="stylesheet" href="service-menu.css?v=20261223l" />
@@ -187,11 +187,6 @@
 
       </div>
     </div>
-    <a href="free-consultation.html" class="m-header-cta-bar" aria-label="Book Free 15-Minute CA or CS Call">
-      <span>Free 15-Min Call</span>
-      <span class="m-cta-badge"><del>₹499</del> ₹0</span>
-      <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-    </a>
 </header>
 <div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
   <div class="drawer-nav">
@@ -340,11 +335,11 @@
       <div class="lg-tbl-wrap"><table class="lg-tbl">
         <thead><tr><th>Category</th><th>Priority</th><th>First Response</th><th>Target Resolution</th></tr></thead>
         <tbody>
-          <tr><td>Income Tax / GST / MCA Urgent Notice</td><td><strong>P1 &mdash; Urgent</strong></td><td>2&ndash;4 business hrs</td><td>Action plan within 24 hrs</td></tr>
-          <tr><td>Active Filing / Resubmission Query</td><td><strong>P2 &mdash; High</strong></td><td>Under 4 business hrs</td><td>1&ndash;2 business days</td></tr>
-          <tr><td>Refund / Duplicate Payment Escalation</td><td><strong>P2 &mdash; High</strong></td><td>1 business day</td><td>Approval in 2 days; bank credit 5&ndash;7 working days</td></tr>
-          <tr><td>Privacy / DPDP Data Request</td><td><strong>Statutory</strong></td><td>24&ndash;48 business hrs</td><td>Within 15 days (max 30 days)</td></tr>
-          <tr><td>General Questions &amp; Feedback</td><td><strong>P3 &mdash; Normal</strong></td><td>1 business day</td><td>2&ndash;3 business days</td></tr>
+          <tr><td>Income Tax / GST / MCA Urgent Notice</td><td data-label="Priority"><strong>P1 &mdash; Urgent</strong></td><td data-label="First Response">2&ndash;4 business hrs</td><td data-label="Target Resolution">Action plan within 24 hrs</td></tr>
+          <tr><td>Active Filing / Resubmission Query</td><td data-label="Priority"><strong>P2 &mdash; High</strong></td><td data-label="First Response">Under 4 business hrs</td><td data-label="Target Resolution">1&ndash;2 business days</td></tr>
+          <tr><td>Refund / Duplicate Payment Escalation</td><td data-label="Priority"><strong>P2 &mdash; High</strong></td><td data-label="First Response">1 business day</td><td data-label="Target Resolution">Approval in 2 days; bank credit 5&ndash;7 working days</td></tr>
+          <tr><td>Privacy / DPDP Data Request</td><td data-label="Priority"><strong>Statutory</strong></td><td data-label="First Response">24&ndash;48 business hrs</td><td data-label="Target Resolution">Within 15 days (max 30 days)</td></tr>
+          <tr><td>General Questions &amp; Feedback</td><td data-label="Priority"><strong>P3 &mdash; Normal</strong></td><td data-label="First Response">1 business day</td><td data-label="Target Resolution">2&ndash;3 business days</td></tr>
         </tbody>
       </table></div>
       <p style="font-size:.86rem;color:#64748b;">Need to review cancellation rules first? Check our <a href="refund-policy.html">Refund Policy</a> or <a href="privacy-policy.html">Privacy Policy</a>.</p>
@@ -468,7 +463,7 @@
 
   </div>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=20261224d"></script>
 <script src="t2b-validator.js?v=20261224a"></script>
 <script>
 (function(){const V=window.T2BValidate,f=document.getElementById('rq-form'),fn=document.getElementById('rq-name'),fe=document.getElementById('rq-email'),fp=document.getElementById('rq-phone');

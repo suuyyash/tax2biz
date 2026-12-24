@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
-  <link rel="stylesheet" href="styles.css?v=20261224c" />
+  <link rel="stylesheet" href="styles.css?v=20261224d" />
   <link rel="stylesheet" href="service-menu.css?v=20261223l" />
   <style>
 :root {
@@ -175,6 +175,8 @@ html, body {
 .dz-sticky.show { transform: translate(-50%, 0); }
 .dz-st-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.4px; font-weight: 700; margin-bottom: 7px; }
 .dz-st-top b { background: #fef4b8; color: var(--t2b-navy); padding: 2px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+
+html.dz-scroll-lock, body.dz-scroll-lock { overflow: hidden !important; overscroll-behavior: none !important; }
 </style>
 </head>
 <body>
@@ -338,13 +340,13 @@ html, body {
     err.hidden=true; phone=V.extractPhone10(cand);
     document.getElementById('dz-otp-ph').textContent='+91 '+phone;
     digs.forEach(d=>d.value=''); document.getElementById('dz-otp-err').hidden=true;
-    ov.classList.add('is-open'); digs[0].focus();
+    ov.classList.add('is-open');document.documentElement.classList.add('dz-scroll-lock');document.body.classList.add('dz-scroll-lock'); digs[0].focus();
   }
   document.querySelectorAll('.js-go').forEach(b=>b.onclick=()=>start(b));
   digs.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/\D/g,'').slice(0,1);if(d.value&&digs[i+1])digs[i+1].focus();});d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&digs[i-1])digs[i-1].focus();});});
   document.getElementById('dz-otp-fill').onclick=()=>{'123456'.split('').forEach((c,i)=>digs[i].value=c);document.getElementById('dz-otp-err').hidden=true;};
-  document.getElementById('dz-otp-close').onclick=()=>ov.classList.remove('is-open');
-  ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('is-open');});
+  document.getElementById('dz-otp-close').onclick=()=>{ov.classList.remove('is-open');document.documentElement.classList.remove('dz-scroll-lock');document.body.classList.remove('dz-scroll-lock');};
+  ov.addEventListener('click',e=>{if(e.target===ov){ov.classList.remove('is-open');document.documentElement.classList.remove('dz-scroll-lock');document.body.classList.remove('dz-scroll-lock');}});
   document.getElementById('dz-otp-verify').onclick=function(){
     if(digs.map(d=>d.value).join('').length!==6){const e=document.getElementById('dz-otp-err');e.textContent='Enter 6-digit demo OTP (123456).';e.hidden=false;return;}
     this.disabled=true; this.textContent='Verified! Opening next step…';
