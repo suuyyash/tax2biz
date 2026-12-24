@@ -1275,7 +1275,7 @@
     }
     const waBtn = document.querySelector('.t2b-contact-btn.whatsapp');
     if (waBtn) {
-      waBtn.href = `https://wa.me/919820184521?text=${cfg.waText}`;
+      waBtn.href = `https://wa.me/919213243867?text=${cfg.waText}`;
     }
     const stepDescs = document.querySelectorAll('.t2b-track-step .t2b-track-desc');
     for (let idx = 1; idx <= 4; idx++) {
@@ -1391,7 +1391,7 @@
 
     const invFooterAuth = document.querySelector('.t2b-inv-footer div:last-child');
     if (invFooterAuth && svcKey === 'msme') {
-      invFooterAuth.innerHTML = 'Authorized e-Filing Intermediary &bull; support@tax2biz.in';
+      invFooterAuth.innerHTML = 'Authorized e-Filing Intermediary &bull; info@tax2biz.com';
     }
 
     // Modal Interaction Handlers

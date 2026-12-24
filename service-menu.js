@@ -185,12 +185,15 @@
   if (!document.getElementById('sm-floating-cta')) {
     const heroPriceEl = document.querySelector('.sm-kit-price');
     const displayPrice = basePriceAttr || (heroPriceEl ? heroPriceEl.textContent.trim() : '');
+    const isQuote = body.getAttribute('data-quote-only') === 'true' || /quote/i.test(displayPrice);
     const isConsult = (slug === 'free-consultation');
     const isReg = ['pvt_ltd', 'llp', 'opc', 'partnership', 'proprietorship', 'company-registration', 'msme', 'trademark'].includes(slug);
-    const ctaLabel = isConsult ? 'Book Free Call &rarr;' : (isReg ? 'Register Now &rarr;' : 'Start Filing &rarr;');
-    const priceTag = isConsult
-      ? `<span class="sm-fcta-price"><del style="opacity:.65;margin-right:3px;">₹499</del> ₹0 FREE</span>`
-      : (displayPrice ? `<span class="sm-fcta-price">From ${displayPrice}</span>` : '');
+    const ctaLabel = isQuote ? 'Get Quote &rarr;' : (isConsult ? 'Book Free Call &rarr;' : (isReg ? 'Register Now &rarr;' : 'Start Filing &rarr;'));
+    const priceTag = isQuote
+      ? `<span class="sm-fcta-price">Custom Quote</span>`
+      : (isConsult
+        ? `<span class="sm-fcta-price"><del style="opacity:.65;margin-right:3px;">₹499</del> ₹0 FREE</span>`
+        : (displayPrice ? `<span class="sm-fcta-price">From ${displayPrice}</span>` : ''));
 
     body.classList.add('sm-has-fcta');
     const bar = document.createElement('div');
@@ -200,16 +203,15 @@
     bar.setAttribute('aria-label', 'Quick start action');
     bar.innerHTML = `
       <div class="sm-fcta-left">
-        <div class="sm-fcta-title">${isConsult ? 'Free 15 Min CA/CS Call — Talk to an Expert' : svcName + ' — Start in 60 Secs'}</div>
-        <div class="sm-fcta-sub">${priceTag}<span>Dedicated CA/CS &bull; 100% Online</span></div>
+        <div class="sm-fcta-title">${isQuote ? svcName + ' — Request Custom Quote' : (isConsult ? 'Free 15 Min CA/CS Call — Talk to an Expert' : svcName + ' — Start in 60 Secs')}</div>
+        <div class="sm-fcta-sub">${priceTag}<span>${isQuote ? 'CA/CS Reviewed • Reply in 4 Hrs' : 'Dedicated CA/CS • 100% Online'}</span></div>
       </div>
       <div class="sm-fcta-actions">
-        ${isConsult ? '<a href="itr-filing.html" class="sm-fcta-sec">File ITR</a>' : '<a href="free-consultation.html" class="sm-fcta-sec">Free 15 Min Consult</a>'}
         <button type="button" class="sm-fcta-btn" id="sm-fcta-open">${ctaLabel}</button>
       </div>`;
     body.appendChild(bar);
 
-    // Quick Floating Lead Modal
+    // Quick Floating Lead Modal (focused strictly on this page's service)
     const qOverlay = document.createElement('div');
     qOverlay.id = 'sm-quick-overlay';
     qOverlay.className = 'sm-quick-overlay';
@@ -219,16 +221,16 @@
       <div class="sm-form-card" style="width:100%;max-width:420px;">
         <span class="sm-tape" aria-hidden="true"></span>
         <button type="button" class="sm-otp-close" id="sm-quick-close" aria-label="Close">&times;</button>
-        <span class="sm-form-badge">Quick Start &bull; ${displayPrice || 'Transparent Fee'}</span>
+        <span class="sm-form-badge">${isQuote ? 'Free Consultation &bull; Custom Quote' : 'Quick Start &bull; ' + (displayPrice || 'Transparent Fee')}</span>
         <h2>${svcName}</h2>
-        <p class="sm-form-sub">Enter details to unlock your 5-step application immediately.</p>
+        <p class="sm-form-sub">${isQuote ? 'Share your details and our team will reach out with a tailored quotation.' : 'Enter details to unlock your application immediately.'}</p>
         <form id="sm-quick-form" novalidate>
           <div class="sm-field"><label for="sq-name">Full Name</label><input class="sm-input" id="sq-name" type="text" placeholder="Your full name" /></div>
           <div class="sm-field"><label for="sq-email">Email Address</label><input class="sm-input" id="sq-email" type="email" placeholder="you@company.com" /></div>
           <div class="sm-field"><label for="sq-phone">Mobile Number (+91)</label><div class="sm-phone-wrap"><span class="sm-phone-prefix">+91</span><input class="sm-input" id="sq-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" /></div></div>
-          <button type="submit" class="sm-submit" style="margin-top:8px;">Continue to Application &rarr;</button>
+          <button type="submit" class="sm-submit" style="margin-top:8px;">${isQuote ? 'Continue to Quote Request &rarr;' : 'Continue to Application &rarr;'}</button>
         </form>
-        <p class="sm-form-note">Or <a href="free-consultation.html" style="color:#14936a;font-weight:700;">book a Free 15 Min CA/CS Call (₹499 ₹0)</a></p>
+        <p class="sm-form-note"><i class="ph-fill ph-lock-key"></i> ${isQuote ? 'No upfront payment &bull; Tailored CA/CS quotation' : '256-bit SSL encrypted &bull; Official challans at actuals'}</p>
       </div>`;
     body.appendChild(qOverlay);
 

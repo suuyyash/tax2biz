@@ -13,10 +13,10 @@
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="styles.css?v=20261126d" />
+  <link rel="stylesheet" href="styles.css?v=20261224c" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
   <link rel="stylesheet" href="funnel.css?v=20261212e" />
-  <link rel="stylesheet" href="paper-notes.css?v=20261223i" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261224a" />
 </head>
 <body class="t2b-funnel-page pn-theme pn-funnel">
 
@@ -198,8 +198,8 @@
           <div class="pn-grid-2 pn-grid-2-row">
             <div class="pn-field-wrap" id="fw-pan">
               <label class="pn-field-lbl" for="rd-pan">PAN Card Number</label>
-              <input class="pn-fld" id="rd-pan" type="text" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase;letter-spacing:.06em;" required />
-              <span class="pn-field-err">Enter a valid 10-character PAN (e.g. ABCDE1234F).</span>
+              <input class="pn-fld" id="rd-pan" type="text" maxlength="10" placeholder="ABCPK1234F" style="text-transform:uppercase;letter-spacing:.06em;" required />
+              <span class="pn-field-err">Enter a valid 10-character PAN (e.g. ABCPK1234F).</span>
             </div>
             <div class="pn-field-wrap" id="fw-aadhaar">
               <label class="pn-field-lbl" for="rd-aadhaar">Aadhaar Card Number</label>
@@ -286,11 +286,17 @@
   </main>
 
   <!-- Minimal Funnel Footer -->
-  <footer style="padding: 18px 0 28px; text-align: center; font-size: 0.78rem; color: #5d6b82; background: #ffffff; border-top: 1px solid #e4e9ee;">
-    <div class="container">
-      &copy; 2026 Tax2Biz &bull; Bank-Grade 256-Bit SSL Encrypted Filing Desk
-    </div>
-  </footer>
+  <footer style="padding: 20px 0 28px; text-align: center; font-size: 0.79rem; color: #5d6b82; background: #ffffff; border-top: 1px solid #e4e9ee;">
+  <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+    <span>&copy; 2026 Tax2Biz &bull; Bank-Grade 256-Bit SSL Encrypted Filing Desk</span>
+    <span style="display:inline-flex;flex-wrap:wrap;gap:14px;">
+      <a href="privacy-policy.html" style="color:#5d6b82;text-decoration:none;">Privacy</a>
+      <a href="terms-and-conditions.html" style="color:#5d6b82;text-decoration:none;">Terms</a>
+      <a href="refund-policy.html" style="color:#5d6b82;text-decoration:none;">Refund Policy</a>
+      <a href="disclaimer.html" style="color:#5d6b82;text-decoration:none;">Disclaimer</a>
+    </span>
+  </div>
+</footer>
 
   <script>
   (function () {

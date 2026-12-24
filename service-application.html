@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
 
-  <link rel="stylesheet" href="styles.css?v=20261126d" />
+  <link rel="stylesheet" href="styles.css?v=20261224c" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
   <link rel="stylesheet" href="funnel.css?v=20261212e" />
-  <link rel="stylesheet" href="paper-notes.css?v=20261223k" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261224a" />
 </head>
 <body class="t2b-funnel-page pn-theme pn-funnel">
 
@@ -37,7 +37,7 @@
   </header>
 
   <!-- Exact 5-Step Progress Stepper -->
-  <nav class="pn-stp is-5step" aria-label="Application progress">
+  <nav class="pn-stp is-5step" id="sa-top-stepper" aria-label="Application progress">
     <div data-n="1" class="cu" id="sa-stp-1">Service Details</div>
     <div data-n="2" id="sa-stp-2">Verification &amp; KYC</div>
     <div data-n="3" id="sa-stp-3">Select Plan</div>
@@ -83,7 +83,7 @@
           </div>
           <div class="pn-btn-row">
             <button type="button" class="pn-back-btn" id="sa-back-1"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Back</button>
-            <button class="pn-submit-btn" type="submit">Next: Choose Plan <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
+            <button class="pn-submit-btn" id="sa-s2-submit" type="submit">Next: Choose Plan <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
           </div>
         </form>
       </div>
@@ -112,7 +112,7 @@
 
     <!-- STAGE 3: SELECT PLAN (Yellow & Mint Taped Sticky Cards) -->
     <div id="sa-stage-3" class="pn-stage-pane" hidden>
-      <div class="t2b-plans-grid-minimal" style="margin-top:12px;">
+      <div class="t2b-plans-grid-minimal" id="sa-plans-grid" style="margin-top:12px;">
         <div class="t2b-plan-card selected" id="sa-card-base" style="cursor:pointer;">
           <div class="t2b-plan-card-top">
             <span class="t2b-badge-std">Essential</span>
@@ -210,7 +210,7 @@
     <div id="sa-stage-5" class="pn-stage-pane" hidden>
       <div class="t2b-thankyou-card is-minimal" style="max-width:560px;margin:0 auto;">
         <div class="t2b-thankyou-header">
-          <span class="pn-cel">&#127881; Payment received</span>
+          <span class="pn-cel" id="sa-done-cel">&#127881; Payment received</span>
           <h2 class="t2b-thankyou-title" id="sa-done-title">You&rsquo;re all set!</h2>
           <p class="t2b-thankyou-subtitle" id="sa-done-sub"></p>
         </div>
@@ -223,12 +223,12 @@
               <h3>CA Ananya Iyer, FCA</h3>
             </div>
           </div>
-          <div class="pn-ca2-bubble">
+          <div class="pn-ca2-bubble" id="sa-done-bubble">
             <strong>Keep your phone close!</strong> CA Ananya will call on <strong id="sa-done-phone"></strong> in the next <strong>15 minutes</strong> to kick off your <span id="sa-done-svc"></span>.
           </div>
           <div class="pn-ca2-ac">
-            <a href="tel:+919820184521" class="pn-ca2-call">&#128222; Call CA</a>
-            <a href="https://wa.me/919820184521?text=Hello%20Tax2Biz,%20I%20completed%20my%20booking" target="_blank" rel="noopener noreferrer" class="pn-ca2-wa">WhatsApp CA</a>
+            <a href="tel:+919213243867" class="pn-ca2-call">&#128222; Call CA</a>
+            <a href="https://wa.me/919213243867?text=Hello%20Tax2Biz,%20I%20completed%20my%20booking" target="_blank" rel="noopener noreferrer" class="pn-ca2-wa">WhatsApp CA</a>
           </div>
         </div>
 
@@ -247,12 +247,20 @@
     </div>
   </main>
 
-  <footer style="padding:18px 0 28px;text-align:center;font-size:.78rem;color:#5d6b82;background:#fff;border-top:1px solid #e4e9ee;">
-    <div class="container">&copy; 2026 Tax2Biz &bull; Bank-Grade 256-Bit SSL Encrypted Filing Desk</div>
-  </footer>
+  <footer style="padding: 20px 0 28px; text-align: center; font-size: 0.79rem; color: #5d6b82; background: #ffffff; border-top: 1px solid #e4e9ee;">
+  <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+    <span>&copy; 2026 Tax2Biz &bull; Bank-Grade 256-Bit SSL Encrypted Filing Desk</span>
+    <span style="display:inline-flex;flex-wrap:wrap;gap:14px;">
+      <a href="privacy-policy.html" style="color:#5d6b82;text-decoration:none;">Privacy</a>
+      <a href="terms-and-conditions.html" style="color:#5d6b82;text-decoration:none;">Terms</a>
+      <a href="refund-policy.html" style="color:#5d6b82;text-decoration:none;">Refund Policy</a>
+      <a href="disclaimer.html" style="color:#5d6b82;text-decoration:none;">Disclaimer</a>
+    </span>
+  </div>
+</footer>
 
-  <script src="t2b-validator.js?v=20261223l"></script>
-  <script src="service-catalog.js?v=20261223l"></script>
+  <script src="t2b-validator.js?v=20261224b"></script>
+  <script src="service-catalog.js?v=20261224b"></script>
   <script>
   (function () {
     'use strict';
@@ -277,8 +285,20 @@
     // Header & meta hydration
     document.title = cfg.name + ' | Application | Tax2Biz India';
     document.getElementById('sa-desk-label').textContent = cfg.desk || 'Bank-Grade 256-Bit SSL';
-    document.getElementById('sa-note-name').textContent = cfg.shortName;
-    document.getElementById('sa-note-price').textContent = 'From ' + inr(cfg.basePlan.price) + ' • ' + cfg.turnaround;
+    const isQuote = cfg.mode === 'quote';
+    const isSinglePlan = !isQuote && !cfg.proPlan;
+    if (isQuote) {
+      document.getElementById('sa-stp-3').textContent = 'Quote Requested';
+      document.getElementById('sa-stp-4').style.display = 'none';
+      document.getElementById('sa-stp-5').style.display = 'none';
+      document.getElementById('sa-top-stepper').className = 'pn-stp';
+      document.getElementById('sa-s2-submit').innerHTML = 'Request Custom Quote <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>';
+      document.getElementById('sa-note-name').textContent = cfg.shortName;
+      document.getElementById('sa-note-price').textContent = 'Custom Quotation • Reply within 4 hrs';
+    } else {
+      document.getElementById('sa-note-name').textContent = cfg.shortName;
+      document.getElementById('sa-note-price').textContent = (cfg.proPlan ? 'From ' : '') + inr(cfg.basePlan.price) + ' • ' + cfg.turnaround;
+    }
     document.getElementById('sa-lead-summary').textContent = (lead.name || 'Applicant') + ' • ' + (lead.phone || '98765 43210');
     document.getElementById('sa-edit-lead').onclick = () => { window.location.href = cfg.file + '#hero-inquiry'; };
 
@@ -327,8 +347,16 @@
 
     // Populate Step 3 Plans
     function renderPlans() {
+      if (isQuote) return;
+      if (isSinglePlan) {
+        selectedTier = 'base';
+        document.getElementById('sa-card-pro').style.display = 'none';
+        document.getElementById('sa-plans-grid').style.gridTemplateColumns = 'minmax(0, 480px)';
+        document.getElementById('sa-plans-grid').style.justifyContent = 'center';
+      }
       ['base', 'pro'].forEach(k => {
         const p = cfg[k + 'Plan'];
+        if (!p) return;
         document.getElementById(`sa-${k}-name`).textContent = p.name;
         document.getElementById(`sa-${k}-price`).textContent = inr(p.price);
         document.getElementById(`sa-${k}-orig`).textContent = inr(p.orig);
@@ -336,15 +364,18 @@
         document.getElementById(`sa-${k}-items`).innerHTML = p.items.map(x => `<span class="t2b-chip"><i class="ph-bold ph-check"></i> ${x}</span>`).join('');
         document.getElementById(`sa-card-${k}`).classList.toggle('selected', selectedTier === k);
         document.getElementById(`sa-pick-${k}`).textContent = selectedTier === k ? 'Selected ✓' : 'Select Plan';
+        if (cfg.govtFeeNote) document.getElementById(`sa-${k}-note`).textContent = cfg.govtFeeNote;
       });
-      const ap = cfg[selectedTier + 'Plan'];
+      const ap = cfg[selectedTier + 'Plan'] || cfg.basePlan;
       document.getElementById('sa-note-name').textContent = ap.name;
       document.getElementById('sa-note-price').textContent = inr(ap.price) + ' • ' + cfg.turnaround;
     }
     renderPlans();
 
     ['base', 'pro'].forEach(k => {
-      document.getElementById(`sa-card-${k}`).onclick = () => {
+      const el = document.getElementById(`sa-card-${k}`);
+      if (!el || !cfg[k + 'Plan']) return;
+      el.onclick = () => {
         selectedTier = k;
         saveLead({ selectedTier: k });
         renderPlans();
@@ -434,7 +465,26 @@
     }
 
     document.getElementById('sa-stage-1').onsubmit = e => { e.preventDefault(); if (collectAndValidate(cfg.s1Fields)) setStage(2); };
-    document.getElementById('sa-stage-2').onsubmit = e => { e.preventDefault(); if (collectAndValidate(cfg.s2Fields)) setStage(3); };
+    document.getElementById('sa-stage-2').onsubmit = e => {
+      e.preventDefault();
+      if (!collectAndValidate(cfg.s2Fields)) return;
+      if (isQuote) {
+        const qid = 'TXB-QT-' + cfg.shortName.replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 6) + '-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const first = (lead.name || 'Applicant').trim().split(/\s+/)[0];
+        document.getElementById('sa-done-cel').innerHTML = '&#128203; Quote Request Received';
+        document.getElementById('sa-done-title').textContent = `Thank you, ${first}!`;
+        document.getElementById('sa-done-sub').innerHTML = `Our team will reach out to you with a customised quotation for <strong>${cfg.name}</strong>.<br />Reference ID <strong>${qid}</strong> &bull; No payment collected`;
+        document.getElementById('sa-done-bubble').innerHTML = `<strong>What next?</strong> Our senior CA/CS desk is reviewing your details and will send a detailed written quotation to <strong>${lead.email || 'your email'}</strong> and call <strong>+91 ${(lead.phone || '98765 43210').replace(/^\+91\s*/, '')}</strong> within <strong>4 business hours</strong>.`;
+        document.getElementById('sa-done-turn').textContent = 'Custom quotation shared within 4 business hours';
+        document.getElementById('sa-print-receipt').innerHTML = '<i class="ph-bold ph-printer"></i> Print Summary';
+        setStage(5);
+        document.getElementById('sa-stp-1').className = 'dn';
+        document.getElementById('sa-stp-2').className = 'dn';
+        document.getElementById('sa-stp-3').className = 'cu';
+        return;
+      }
+      setStage(3);
+    };
     document.getElementById('sa-back-1').onclick = () => setStage(1);
     document.getElementById('sa-back-2').onclick = () => setStage(2);
     document.getElementById('sa-to-pay').onclick = () => setStage(4);

@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Company Registration Online India — Pvt Ltd, LLP, OPC &amp; More | Tax2Biz</title>
-  <meta name="description" content="Compare & incorporate the right Indian business structure: Private Limited, LLP, One Person Company (OPC), Partnership Firm or Sole Proprietorship. Starting ₹999 + govt fees." />
-
+  <title>Company Registration Online India — Pvt Ltd, LLP, OPC, Partnership &amp; More | Tax2Biz</title>
+  <meta name="description" content="Complete Indian business incorporation guide — compare Private Limited, LLP, OPC, Partnership & Proprietorship across liability, funding, audit, ROC compliance, stamp duty & timelines." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
-
-  <link rel="stylesheet" href="styles.css?v=20261223m" />
+  <link rel="stylesheet" href="styles.css?v=20261224c" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
-  <link rel="stylesheet" href="paper-notes.css?v=20261223m" />
+  <link rel="stylesheet" href="pvt-ltd-sticky.css?v=20261210" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261224a" />
   <link rel="stylesheet" href="service-menu.css?v=20261223l" />
   <style>
-    .cr-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .cr-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
     .cr-pill { border: 1.5px solid #d5e0ec; border-radius: 999px; background: #fff; color: #13294b; padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .cr-pill.is-active { background: #14936a; border-color: #14936a; color: #fff; }
     .cr-entity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -25,14 +24,24 @@
     .cr-ecard h3 { font-size: 1.15rem; font-weight: 800; color: #13294b; margin: 4px 0 6px; }
     .cr-ecard p { font-size: 13.4px; color: #364760; line-height: 1.48; flex: 1; margin: 0 0 12px; }
     .cr-ecard .cr-p { font-size: 1.35rem; font-weight: 900; color: #13294b; }
-    .cr-ecard .cr-sub { font-size: 11.8px; color: #5b6d86; margin-bottom: 10px; display: block; }
+    .cr-ecard .cr-sub { font-size: 11.6px; color: #5b6d86; margin-bottom: 10px; display: block; }
     .cr-ecard .cr-go { font-size: 13px; font-weight: 800; color: #14936a; }
-    @media (max-width: 900px) { .cr-entity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { .cr-entity-grid { grid-template-columns: 1fr; } }
+    .cr-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .cr-stat { background: #fff; border: 1px solid #d9e3ef; border-radius: 10px; padding: 12px; text-align: center; }
+    .cr-stat strong { display: block; font-size: 1.12rem; font-weight: 900; color: #13294b; }
+    .cr-stat span { font-size: 11.2px; color: #5b6d86; font-weight: 600; }
+    .cr-5steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1024px) { .cr-5steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .cr-entity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .cr-entity-grid, .cr-5steps { grid-template-columns: 1fr; } }
+      .srv-hero-section { overflow-x: clip; }
+    .srv-hero-card-right .cr-pill { font-size: 11.4px; padding: 5px 10px; }
+    .srv-hero-card-right .srv-form-input { width: 100%; }
+    .srv-hero-card-right .srv-field-error { display: none; }
+    body.pn-service .sm-sec { position: relative; z-index: 2; }
   </style>
 </head>
-<body class="sm-page pn-theme" data-service-slug="company-registration" data-service-name="Company Registration" data-base-price="₹999">
-
+<body class="srv-page srv-sticky-ui pn-theme pn-service sm-page" data-service-slug="company-registration" data-service-name="Company Registration" data-base-price="₹999">
 <header class="header" role="banner">
     <div class="container">
       <div class="header-inner">
@@ -50,72 +59,73 @@
             <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
               Tax &amp; Audit <i class="ph ph-caret-down caret" aria-hidden="true"></i>
             </button>
-            <div class="mega-menu align-left" role="menu" style="min-width: 600px;">
+            <div class="mega-menu align-left" role="menu" style="min-width: 560px;">
               <div class="mega-columns-wrap">
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> Tax Filing</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="self-itr-filing.html" role="menuitem"><i class="ph ph-file-text" aria-hidden="true"></i>ITR-1 Filing</a></li>
+                    <li><a class="mega-link" href="itr-filing.html" role="menuitem"><i class="ph ph-sparkle" aria-hidden="true"></i>All ITR Filing Plans</a></li>
+                    <li><a class="mega-link" href="self-itr-filing.html" role="menuitem"><i class="ph ph-file-text" aria-hidden="true"></i>ITR-1 Filing (Sahaj)</a></li>
                     <li><a class="mega-link" href="itr-2-filing.html" role="menuitem"><i class="ph ph-chart-line" aria-hidden="true"></i>ITR-2 Filing</a></li>
                     <li><a class="mega-link" href="itr-3-filing.html" role="menuitem"><i class="ph ph-briefcase" aria-hidden="true"></i>ITR-3 Filing</a></li>
-                    <li><a class="mega-link" href="itr-4-filing.html" role="menuitem"><i class="ph ph-calculator" aria-hidden="true"></i>ITR-4 Filing</a></li>
-                    <li><a class="mega-link" href="itr-5-6-filing.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>ITR-5/6 Filing</a></li>
+                    <li><a class="mega-link" href="itr-4-filing.html" role="menuitem"><i class="ph ph-calculator" aria-hidden="true"></i>ITR-4 Filing (Sugam)</a></li>
+                    <li><a class="mega-link" href="itr-5-6-filing.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>ITR-5 / ITR-6 Filing</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-seal-check" aria-hidden="true"></i> Accounting &amp; Audit</div>
+                  <div class="mega-col-title"><i class="ph ph-seal-check" aria-hidden="true"></i> Audit (Get Quote)</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="tax-audit.html" role="menuitem"><i class="ph ph-checks" aria-hidden="true"></i>Tax Audit</a></li>
-                    <li><a class="mega-link" href="pvt-ltd-statutory-audit.html" role="menuitem"><i class="ph ph-shield-check" aria-hidden="true"></i>Pvt Ltd statutory audit</a></li>
-                    <li><a class="mega-link" href="llp-statutory-audit.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>LLP statutory audit</a></li>
-                    <li><a class="mega-link" href="tax-audit-pvt-ltd-bundle.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>Tax Audit + PVT LTd Statutory Audit. + ITR6</a></li>
-                    <li><a class="mega-link" href="tax-audit-llp-bundle.html" role="menuitem"><i class="ph ph-folder-notch" aria-hidden="true"></i>Tax Audit + LLP Statutory Audit. + ITR5</a></li>
+                    <li><a class="mega-link" href="tax-audit.html" role="menuitem"><i class="ph ph-checks" aria-hidden="true"></i>Tax Audit (Sec 44AB)</a></li>
+                    <li><a class="mega-link" href="pvt-ltd-statutory-audit.html" role="menuitem"><i class="ph ph-shield-check" aria-hidden="true"></i>Pvt Ltd Statutory Audit</a></li>
+                    <li><a class="mega-link" href="llp-statutory-audit.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>LLP Statutory Audit</a></li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 2. Business Registration & Changes -->
+          <!-- 2. Business & ROC -->
           <div class="nav-item">
             <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
-              Business Registration &amp; Changes <i class="ph ph-caret-down caret" aria-hidden="true"></i>
+              Business &amp; ROC <i class="ph ph-caret-down caret" aria-hidden="true"></i>
             </button>
-            <div class="mega-menu mega-menu-4col align-center" role="menu" style="min-width: 940px;">
+            <div class="mega-menu mega-menu-4col align-center" role="menu" style="min-width: 900px;">
               <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-buildings" aria-hidden="true"></i> Business Registration</div>
+                <div class="mega-col-title"><i class="ph ph-buildings" aria-hidden="true"></i> Business Setup</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="private-limited-company-registration.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>Private Limited Company Registration</a></li>
+                  <li><a class="mega-link" href="company-registration.html" role="menuitem"><i class="ph ph-squares-four" aria-hidden="true"></i>Compare All Entities</a></li>
+                  <li><a class="mega-link" href="private-limited-company-registration.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>Private Limited Company</a></li>
                   <li><a class="mega-link" href="llp-registration.html" role="menuitem"><i class="ph ph-users-three" aria-hidden="true"></i>LLP Registration</a></li>
-                  <li><a class="mega-link" href="opc-registration.html" role="menuitem"><i class="ph ph-user-square" aria-hidden="true"></i>One Person Company (OPC) Registration</a></li>
-                  <li><a class="mega-link" href="partnership-firm-registration.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>Partnership Firm Registration</a></li>
-                  <li><a class="mega-link" href="proprietorship-registration.html" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Proprietorship Setup</a></li>
+                  <li><a class="mega-link" href="opc-registration.html" role="menuitem"><i class="ph ph-user-square" aria-hidden="true"></i>One Person Company (OPC)</a></li>
+                  <li><a class="mega-link" href="partnership-firm-registration.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>Partnership Firm</a></li>
+                  <li><a class="mega-link" href="proprietorship-registration.html" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Sole Proprietorship</a></li>
                 </ul>
               </div>
               <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Company &amp; LLP Changes</div>
+                <div class="mega-col-title"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> ROC Changes (Get Quote)</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="director-change.html" role="menuitem"><i class="ph ph-user-switch" aria-hidden="true"></i>Director Change – Appointment / Resignation / Replacement</a></li>
+                  <li><a class="mega-link" href="director-change.html" role="menuitem"><i class="ph ph-user-switch" aria-hidden="true"></i>Director Change (DIR-12)</a></li>
                   <li><a class="mega-link" href="company-name-change.html" role="menuitem"><i class="ph ph-pencil-line" aria-hidden="true"></i>Company Name Change</a></li>
                   <li><a class="mega-link" href="registered-office-change.html" role="menuitem"><i class="ph ph-map-pin" aria-hidden="true"></i>Registered Office Change</a></li>
-                  <li><a class="mega-link" href="llp-partner-change.html" role="menuitem"><i class="ph ph-users" aria-hidden="true"></i>Appointment / Resignation of LLP Designated Partner</a></li>
+                  <li><a class="mega-link" href="llp-partner-change.html" role="menuitem"><i class="ph ph-users" aria-hidden="true"></i>LLP Partner Change</a></li>
                 </ul>
               </div>
               <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-fingerprint" aria-hidden="true"></i> Digital Signature &amp; ID</div>
+                <div class="mega-col-title"><i class="ph ph-fingerprint" aria-hidden="true"></i> DSC &amp; DIN</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="new-dsc.html" role="menuitem"><i class="ph ph-pen-nib" aria-hidden="true"></i>New DSC – Individual / Director</a></li>
+                  <li><a class="mega-link" href="new-dsc.html" role="menuitem"><i class="ph ph-pen-nib" aria-hidden="true"></i>New Class-3 DSC</a></li>
                   <li><a class="mega-link" href="dsc-renewal.html" role="menuitem"><i class="ph ph-arrows-counter-clockwise" aria-hidden="true"></i>DSC Renewal / Reissue</a></li>
-                  <li><a class="mega-link" href="din-application.html" role="menuitem"><i class="ph ph-identification-badge" aria-hidden="true"></i>DIN Application / Allotment</a></li>
+                  <li><a class="mega-link" href="din-application.html" role="menuitem"><i class="ph ph-identification-badge" aria-hidden="true"></i>DIN Application (DIR-3)</a></li>
                 </ul>
               </div>
               <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-shield-check" aria-hidden="true"></i> Compliance &amp; Add-ons</div>
+                <div class="mega-col-title"><i class="ph ph-shield-check" aria-hidden="true"></i> Compliance &amp; Licenses</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="pvt-ltd-annual-compliance.html" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Private Limited Company – ROC Annual Compliance</a></li>
+                  <li><a class="mega-link" href="pvt-ltd-annual-compliance.html" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Pvt Ltd Annual Compliance</a></li>
                   <li><a class="mega-link" href="llp-annual-compliance.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>LLP Annual Compliance</a></li>
                   <li><a class="mega-link" href="msme-registration.html" role="menuitem"><i class="ph ph-medal" aria-hidden="true"></i>Udyam / MSME Registration</a></li>
-                  <li><a class="mega-link" href="startup-india-registration.html" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India Registration</a></li>
+                  <li><a class="mega-link" href="startup-india-registration.html" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India (DPIIT)</a></li>
+                  <li><a class="mega-link" href="fssai-registration.html" role="menuitem"><i class="ph ph-storefront" aria-hidden="true"></i>FSSAI Food License</a></li>
                 </ul>
               </div>
             </div>
@@ -126,30 +136,26 @@
             <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
               GST &amp; Accounting <i class="ph ph-caret-down caret" aria-hidden="true"></i>
             </button>
-            <div class="mega-menu align-center" role="menu" style="min-width: 780px;">
+            <div class="mega-menu align-center" role="menu" style="min-width: 680px;">
               <div class="mega-columns-wrap">
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> GST Services</div>
                   <ul class="mega-links" role="none">
                     <li><a class="mega-link" href="gst-registration.html" role="menuitem"><i class="ph ph-plus-circle" aria-hidden="true"></i>GST Registration</a></li>
                     <li><a class="mega-link" href="monthly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar" aria-hidden="true"></i>Monthly GST Return Filing</a></li>
-                    <li><a class="mega-link" href="quarterly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Quarterly GST Return Filing</a></li>
-                    <li><a class="mega-link" href="annual-gst-return-filing.html" role="menuitem"><i class="ph ph-archive" aria-hidden="true"></i>Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a></li>
+                    <li><a class="mega-link" href="annual-gst-return-filing.html" role="menuitem"><i class="ph ph-archive" aria-hidden="true"></i>Annual GST (GSTR-9 / 9C)</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-calculator" aria-hidden="true"></i> Accounting</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="monthly-bookkeeping.html" role="menuitem"><i class="ph ph-book-open" aria-hidden="true"></i>Bookkeeping / Accounting – Monthly</a></li>
-                    <li><a class="mega-link" href="quarterly-bookkeeping.html" role="menuitem"><i class="ph ph-notebook" aria-hidden="true"></i>Bookkeeping / Accounting – Quarterly</a></li>
+                    <li><a class="mega-link" href="monthly-bookkeeping.html" role="menuitem"><i class="ph ph-book-open" aria-hidden="true"></i>Monthly Bookkeeping</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-package" aria-hidden="true"></i> Combined Packages</div>
+                  <div class="mega-col-title"><i class="ph ph-package" aria-hidden="true"></i> Compliance Pack</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="combined-monthly-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Monthly Package</a></li>
-                    <li><a class="mega-link" href="combined-quarterly-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Quarterly Package</a></li>
-                    <li><a class="mega-link" href="combined-annual-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Annual Package</a></li>
+                    <li><a class="mega-link" href="combined-annual-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Monthly Business Compliance</a></li>
                   </ul>
                 </div>
               </div>
@@ -161,13 +167,13 @@
             <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
               Trademark <i class="ph ph-caret-down caret" aria-hidden="true"></i>
             </button>
-            <div class="mega-menu align-right" role="menu" style="min-width: 440px;">
+            <div class="mega-menu align-right" role="menu" style="min-width: 360px;">
               <div class="mega-columns-wrap">
                 <div class="mega-col" style="min-width: 100%;">
-                  <div class="mega-col-title"><i class="ph ph-trademark" aria-hidden="true"></i> Trademark Services</div>
+                  <div class="mega-col-title"><i class="ph ph-trademark" aria-hidden="true"></i> Trademark &amp; IP</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-trademark" aria-hidden="true"></i>Trademark Registration – Application Only</a></li>
-                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-gavel" aria-hidden="true"></i>Trademark Registration – Including Objection Reply &amp; Hearing</a></li>
+                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Live Trademark Search</a></li>
+                    <li><a class="mega-link" href="trademark-registration.html" role="menuitem"><i class="ph ph-trademark" aria-hidden="true"></i>Trademark Registration (TM-A)</a></li>
                   </ul>
                 </div>
               </div>
@@ -176,9 +182,13 @@
 
         </nav>
 
-        <!-- Desktop CTA -->
+        <!-- Desktop Compact Highlighted CTA -->
         <div class="header-actions">
-          <a href="free-consultation.html" class="btn btn-primary btn-sm" style="white-space:nowrap;">Free 15 Min CA/CS Consultation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a href="free-consultation.html" class="hdr-call-cta" aria-label="Book Free 15-Minute CA or CS Call">
+            <span class="hdr-cta-dot" aria-hidden="true"></span>
+            <span>Free Expert Call</span>
+            <span class="hdr-cta-tag">₹0</span>
+          </a>
           <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false">
             <i class="ph ph-list" aria-hidden="true"></i>
           </button>
@@ -186,17 +196,15 @@
 
       </div>
     </div>
-    <a href="free-consultation.html" class="m-header-cta-bar" aria-label="Book Free 15 Min CA or CS Consultation">
-    <span>Free 15 Min CA/CS Consultation</span>
-    <span class="m-cta-badge"><del>₹499</del> ₹0</span>
-    <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-  </a>
+    <a href="free-consultation.html" class="m-header-cta-bar" aria-label="Book Free 15-Minute CA or CS Call">
+      <span>Free 15-Min Call</span>
+      <span class="m-cta-badge"><del>₹499</del> ₹0</span>
+      <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+    </a>
 </header>
-
 <div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
   <div class="drawer-nav">
 
-    <!-- Direct CA Helpline Strip -->
     <div class="drawer-support-strip">
       <div class="drawer-support-left">
         <div class="drawer-support-icon">
@@ -204,15 +212,14 @@
         </div>
         <div class="drawer-support-info">
           <span class="drawer-support-label">Direct CA Helpline</span>
-          <a href="tel:+919876543210" class="drawer-support-number">+91 98765 43210</a>
+          <a href="tel:+919213243867" class="drawer-support-number">+91 92132 43867</a>
         </div>
       </div>
-      <a href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20tax%20and%20compliance%20help" class="drawer-support-whatsapp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+      <a href="https://wa.me/919213243867?text=Hi%2C%20I%20need%20tax%20and%20compliance%20help" class="drawer-support-whatsapp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
         <i class="ph-bold ph-whatsapp-logo"></i>
       </a>
     </div>
 
-    <!-- 1. Tax & Audit -->
     <div class="drawer-nav-item">
       <button class="drawer-trigger" aria-expanded="false">
         <span class="drawer-trigger-title"><i class="ph ph-receipt"></i> Tax &amp; Audit</span>
@@ -220,55 +227,54 @@
       </button>
       <div class="drawer-submenu">
         <div class="drawer-sub-title"><i class="ph ph-receipt"></i> Tax Filing</div>
-        <a class="drawer-link" href="self-itr-filing.html"><i class="ph ph-file-text"></i> ITR-1 Filing</a>
+        <a class="drawer-link" href="itr-filing.html"><i class="ph ph-sparkle"></i> All ITR Filing Plans</a>
+        <a class="drawer-link" href="self-itr-filing.html"><i class="ph ph-file-text"></i> ITR-1 Filing (Sahaj)</a>
         <a class="drawer-link" href="itr-2-filing.html"><i class="ph ph-chart-line"></i> ITR-2 Filing</a>
         <a class="drawer-link" href="itr-3-filing.html"><i class="ph ph-briefcase"></i> ITR-3 Filing</a>
-        <a class="drawer-link" href="itr-4-filing.html"><i class="ph ph-calculator"></i> ITR-4 Filing</a>
-        <a class="drawer-link" href="itr-5-6-filing.html"><i class="ph ph-buildings"></i> ITR-5/6 Filing</a>
+        <a class="drawer-link" href="itr-4-filing.html"><i class="ph ph-calculator"></i> ITR-4 Filing (Sugam)</a>
+        <a class="drawer-link" href="itr-5-6-filing.html"><i class="ph ph-buildings"></i> ITR-5 / ITR-6 Filing</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-seal-check"></i> Accounting &amp; Audit</div>
-        <a class="drawer-link" href="tax-audit.html"><i class="ph ph-checks"></i> Tax Audit</a>
-        <a class="drawer-link" href="pvt-ltd-statutory-audit.html"><i class="ph ph-shield-check"></i> Pvt Ltd statutory audit</a>
-        <a class="drawer-link" href="llp-statutory-audit.html"><i class="ph ph-handshake"></i> LLP statutory audit</a>
-        <a class="drawer-link" href="tax-audit-pvt-ltd-bundle.html"><i class="ph ph-files"></i> Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
-        <a class="drawer-link" href="tax-audit-llp-bundle.html"><i class="ph ph-folder-notch"></i> Tax Audit + LLP Statutory Audit. + ITR5</a>
+        <div class="drawer-sub-title"><i class="ph ph-seal-check"></i> Audit (Get Quote)</div>
+        <a class="drawer-link" href="tax-audit.html"><i class="ph ph-checks"></i> Tax Audit (Sec 44AB)</a>
+        <a class="drawer-link" href="pvt-ltd-statutory-audit.html"><i class="ph ph-shield-check"></i> Pvt Ltd Statutory Audit</a>
+        <a class="drawer-link" href="llp-statutory-audit.html"><i class="ph ph-handshake"></i> LLP Statutory Audit</a>
       </div>
     </div>
 
-    <!-- 2. Business Registration & Changes -->
     <div class="drawer-nav-item">
       <button class="drawer-trigger" aria-expanded="false">
-        <span class="drawer-trigger-title"><i class="ph ph-buildings"></i> Business Registration &amp; Changes</span>
+        <span class="drawer-trigger-title"><i class="ph ph-buildings"></i> Business &amp; ROC</span>
         <i class="ph ph-caret-down drawer-caret"></i>
       </button>
       <div class="drawer-submenu">
-        <div class="drawer-sub-title"><i class="ph ph-buildings"></i> Business Registration</div>
-        <a class="drawer-link" href="private-limited-company-registration.html"><i class="ph ph-buildings"></i> Private Limited Company Registration</a>
+        <div class="drawer-sub-title"><i class="ph ph-buildings"></i> Business Setup</div>
+        <a class="drawer-link" href="company-registration.html"><i class="ph ph-squares-four"></i> Compare All Entities</a>
+        <a class="drawer-link" href="private-limited-company-registration.html"><i class="ph ph-buildings"></i> Private Limited Company</a>
         <a class="drawer-link" href="llp-registration.html"><i class="ph ph-users-three"></i> LLP Registration</a>
-        <a class="drawer-link" href="opc-registration.html"><i class="ph ph-user-square"></i> One Person Company (OPC) Registration</a>
-        <a class="drawer-link" href="partnership-firm-registration.html"><i class="ph ph-handshake"></i> Partnership Firm Registration</a>
-        <a class="drawer-link" href="proprietorship-registration.html"><i class="ph ph-user"></i> Proprietorship Setup</a>
+        <a class="drawer-link" href="opc-registration.html"><i class="ph ph-user-square"></i> One Person Company (OPC)</a>
+        <a class="drawer-link" href="partnership-firm-registration.html"><i class="ph ph-handshake"></i> Partnership Firm</a>
+        <a class="drawer-link" href="proprietorship-registration.html"><i class="ph ph-user"></i> Sole Proprietorship</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-arrows-clockwise"></i> Company &amp; LLP Changes</div>
-        <a class="drawer-link" href="director-change.html"><i class="ph ph-user-switch"></i> Director Change – Appointment / Resignation / Replacement</a>
+        <div class="drawer-sub-title"><i class="ph ph-arrows-clockwise"></i> ROC Changes (Get Quote)</div>
+        <a class="drawer-link" href="director-change.html"><i class="ph ph-user-switch"></i> Director Change (DIR-12)</a>
         <a class="drawer-link" href="company-name-change.html"><i class="ph ph-pencil-line"></i> Company Name Change</a>
         <a class="drawer-link" href="registered-office-change.html"><i class="ph ph-map-pin"></i> Registered Office Change</a>
-        <a class="drawer-link" href="llp-partner-change.html"><i class="ph ph-users"></i> Appointment / Resignation of LLP Designated Partner</a>
+        <a class="drawer-link" href="llp-partner-change.html"><i class="ph ph-users"></i> LLP Partner Change</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-fingerprint"></i> Digital Signature &amp; ID</div>
-        <a class="drawer-link" href="new-dsc.html"><i class="ph ph-pen-nib"></i> New DSC – Individual / Director</a>
+        <div class="drawer-sub-title"><i class="ph ph-fingerprint"></i> DSC &amp; DIN</div>
+        <a class="drawer-link" href="new-dsc.html"><i class="ph ph-pen-nib"></i> New Class-3 DSC</a>
         <a class="drawer-link" href="dsc-renewal.html"><i class="ph ph-arrows-counter-clockwise"></i> DSC Renewal / Reissue</a>
-        <a class="drawer-link" href="din-application.html"><i class="ph ph-identification-badge"></i> DIN Application / Allotment</a>
+        <a class="drawer-link" href="din-application.html"><i class="ph ph-identification-badge"></i> DIN Application (DIR-3)</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-shield-check"></i> Compliance &amp; Add-ons</div>
-        <a class="drawer-link" href="pvt-ltd-annual-compliance.html"><i class="ph ph-folder-open"></i> Private Limited Company – ROC Annual Compliance</a>
+        <div class="drawer-sub-title"><i class="ph ph-shield-check"></i> Compliance &amp; Licenses</div>
+        <a class="drawer-link" href="pvt-ltd-annual-compliance.html"><i class="ph ph-folder-open"></i> Pvt Ltd Annual Compliance</a>
         <a class="drawer-link" href="llp-annual-compliance.html"><i class="ph ph-files"></i> LLP Annual Compliance</a>
         <a class="drawer-link" href="msme-registration.html"><i class="ph ph-medal"></i> Udyam / MSME Registration</a>
-        <a class="drawer-link" href="startup-india-registration.html"><i class="ph ph-rocket-launch"></i> Startup India Registration</a>
+        <a class="drawer-link" href="startup-india-registration.html"><i class="ph ph-rocket-launch"></i> Startup India (DPIIT)</a>
+        <a class="drawer-link" href="fssai-registration.html"><i class="ph ph-storefront"></i> FSSAI Food License</a>
       </div>
     </div>
 
-    <!-- 3. GST & Accounting -->
     <div class="drawer-nav-item">
       <button class="drawer-trigger" aria-expanded="false">
         <span class="drawer-trigger-title"><i class="ph ph-calculator"></i> GST &amp; Accounting</span>
@@ -278,333 +284,617 @@
         <div class="drawer-sub-title"><i class="ph ph-receipt"></i> GST Services</div>
         <a class="drawer-link" href="gst-registration.html"><i class="ph ph-plus-circle"></i> GST Registration</a>
         <a class="drawer-link" href="monthly-gst-return-filing.html"><i class="ph ph-calendar"></i> Monthly GST Return Filing</a>
-        <a class="drawer-link" href="quarterly-gst-return-filing.html"><i class="ph ph-calendar-blank"></i> Quarterly GST Return Filing</a>
-        <a class="drawer-link" href="annual-gst-return-filing.html"><i class="ph ph-archive"></i> Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
+        <a class="drawer-link" href="annual-gst-return-filing.html"><i class="ph ph-archive"></i> Annual GST (GSTR-9 / 9C)</a>
 
         <div class="drawer-sub-title"><i class="ph ph-calculator"></i> Accounting</div>
-        <a class="drawer-link" href="monthly-bookkeeping.html"><i class="ph ph-book-open"></i> Bookkeeping / Accounting – Monthly</a>
-        <a class="drawer-link" href="quarterly-bookkeeping.html"><i class="ph ph-notebook"></i> Bookkeeping / Accounting – Quarterly</a>
+        <a class="drawer-link" href="monthly-bookkeeping.html"><i class="ph ph-book-open"></i> Monthly Bookkeeping</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-package"></i> Combined Packages</div>
-        <a class="drawer-link" href="combined-monthly-package.html"><i class="ph ph-package"></i> Combined Monthly Package</a>
-        <a class="drawer-link" href="combined-quarterly-package.html"><i class="ph ph-package"></i> Combined Quarterly Package</a>
-        <a class="drawer-link" href="combined-annual-package.html"><i class="ph ph-package"></i> Combined Annual Package</a>
+        <div class="drawer-sub-title"><i class="ph ph-package"></i> Compliance Pack</div>
+        <a class="drawer-link" href="combined-annual-package.html"><i class="ph ph-package"></i> Monthly Business Compliance</a>
       </div>
     </div>
 
-    <!-- 4. Trademark -->
     <div class="drawer-nav-item">
       <button class="drawer-trigger" aria-expanded="false">
         <span class="drawer-trigger-title"><i class="ph ph-trademark"></i> Trademark</span>
         <i class="ph ph-caret-down drawer-caret"></i>
       </button>
       <div class="drawer-submenu">
-        <div class="drawer-sub-title"><i class="ph ph-trademark"></i> Trademark Services</div>
-        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-trademark"></i> Trademark Registration – Application Only</a>
-        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-gavel"></i> Trademark Registration – Including Objection Reply &amp; Hearing</a>
+        <div class="drawer-sub-title"><i class="ph ph-trademark"></i> Trademark &amp; IP</div>
+        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-magnifying-glass"></i> Live Trademark Search</a>
+        <a class="drawer-link" href="trademark-registration.html"><i class="ph ph-trademark"></i> Trademark Registration (TM-A)</a>
       </div>
     </div>
 
     <div class="drawer-actions">
-      <a href="free-consultation.html" class="btn btn-primary" style="grid-column:1 / -1;width:100%;justify-content:center;">Free 15 Min CA/CS Consultation <i class="ph ph-arrow-right"></i></a>
+      <a href="free-consultation.html" class="hdr-call-cta" style="grid-column:1 / -1;width:100%;justify-content:center;padding:12px 16px;">
+        <span class="hdr-cta-dot" aria-hidden="true"></span>
+        <span>Free Expert Call</span>
+        <span class="hdr-cta-tag">₹0</span>
+      </a>
     </div>
   </div>
 </div>
-
 <main id="main" role="main">
-  <section class="sm-hero" id="hero-inquiry">
+  <!-- 1. HERO (Interactive Entity Selector in Mobile First Viewport) -->
+  <section class="srv-hero-section" id="hero" aria-labelledby="hero-title">
+    <svg class="pn-deco pn-hero-deco" aria-hidden="true" style="left:3%;bottom:28px;width:210px;transform:rotate(-10deg)" viewBox="0 0 260 28"><rect x="40" y="2" width="190" height="24" fill="#f5c542"/><rect x="40" y="2" width="190" height="6" fill="#ffe27a"/><rect x="40" y="20" width="190" height="6" fill="#d9a21b"/><rect x="230" y="2" width="14" height="24" fill="#b8bcc0"/><rect x="244" y="2" width="16" height="24" rx="5" fill="#ef6f8a"/><path d="M40 2 L2 14 L40 26Z" fill="#f1d3a8"/><path d="M14 10 L2 14 L14 18Z" fill="#2b2b2b"/></svg>
+    <div class="pn-note pn-y pn-hn" aria-hidden="true" style="left:2.5%;top:56px;--r:-5.5deg"><span class="pn-pin"></span><h3>Free name check!</h3><p>Before you pay anything</p></div>
+    <div class="pn-note pn-m pn-hn" aria-hidden="true" style="right:2.5%;top:96px;--r:5deg"><span class="pn-tape"></span><h3>7–10 days COI</h3><p>PAN, TAN &amp; bank ready</p></div>
+
+    <!-- Ambient Aurora Glow Orbs & Geometric Orbitals -->
+    <div class="srv-hero-aurora-bg" aria-hidden="true">
+      <div class="srv-hero-orb srv-orb-violet"></div>
+      <div class="srv-hero-orb srv-orb-emerald"></div>
+      <div class="srv-hero-orb srv-orb-cyan"></div>
+      <div class="srv-hero-orb srv-orb-amber"></div>
+      <div class="srv-hero-orbit-ring orbit-ring-1"></div>
+      <div class="srv-hero-orbit-ring orbit-ring-2"></div>
+      <div class="srv-hero-mesh-grid"></div>
+    </div>
+
     <div class="container">
-      <div class="sm-hero-grid">
-        <div class="sm-hero-copy">
-          <nav class="sm-breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a>
-            <i class="ph ph-caret-right"></i>
-            <span>Business Registration</span>
-          </nav>
-          <div><span class="sm-eyebrow"><i class="ph-bold ph-buildings"></i> MCA V3 Incorporation Desk &bull; Pan-India</span></div>
-          <h1>Register Your Business: <span class="sm-accent">Pick the Right Structure.</span></h1>
-          <p class="sm-lead">Compare Private Limited, LLP, One Person Company (OPC), Partnership Firm &amp; Proprietorship side-by-side &mdash; transparent CA/CS fees with official government challans at actuals.</p>
-          <div class="sm-trust-row">
-            <span class="sm-pill"><i class="ph-bold ph-seal-check"></i> Official MCA Challans</span>
-            <span class="sm-pill"><i class="ph-bold ph-clock"></i> 3–10 Working Days</span>
-            <span class="sm-pill"><i class="ph-bold ph-shield-check"></i> Dedicated CS &amp; CA</span>
-          </div>
-          <div class="sm-kit-note">
-            <span class="sm-pin"></span>
-            <div class="sm-kit-head">
-              <div><span class="sm-kit-price">₹999 &ndash; ₹2,499</span><span class="sm-pkg-sub">+ Govt. fees, stamp duty &amp; GST</span></div>
-              <span class="sm-kit-turn">&#9889; 100% Online</span>
-            </div>
-            <ul class="sm-kit-list">
-              <li><i class="ph-bold ph-check-circle"></i><span>Name availability check (RUN)</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>DSC, DIN, SPICe+ / FiLLiP</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>COI, PAN, TAN &amp; Deed/MOA</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>Bank account &amp; GST-ready kit</span></li>
-            </ul>
-            <p class="sm-kit-foot">Unsure which structure saves more tax? Book a <strong>Free 15 Min CS Call</strong> (<del>₹499</del> ₹0) anytime.</p>
+
+      <!-- Centered Top Headline & Value Pill -->
+      <div class="srv-hero-centered-header">
+        <!-- Compact Eyebrow Badge -->
+        <div class="srv-hero-eyebrow-pill">
+          <span class="eyebrow-pulse-dot"></span>
+          <span class="eyebrow-tag"><i class="ph ph-lightning"></i> MCA V3 Desk</span>
+          <span class="eyebrow-text eyebrow-desktop-text">CA &amp; CS Assisted Formation</span>
+          <span class="eyebrow-text eyebrow-mobile-text">CA/CS Assisted</span>
+        </div>
+
+        <h1 id="hero-title" class="srv-hero-h1">
+          Company Registration in India <br class="srv-br-desktop" />
+          <span class="highlight-aurora">Pvt Ltd, LLP, OPC &amp; More</span>
+        </h1>
+        <p class="srv-hero-lead">
+          Compare structures and incorporate your business online in 3–10 days with dedicated CA/CS support.
+        </p>
+
+        <!-- Clean Inline Trust Highlights (Static on Desktop, Marquee on Mobile) -->
+        <div class="srv-hero-features-row">
+          <div class="srv-hero-features-track">
+            <span class="srv-feature-pill"><i class="ph ph-lightning"></i> 7–10 Days Approval</span>
+            <span class="srv-feature-pill"><i class="ph ph-seal-check"></i> Official Govt. Challans</span>
+            <span class="srv-feature-pill"><i class="ph-fill ph-star"></i> 4.9★ Rated (10K+ Startups)</span>
+            <!-- Duplicate sets for seamless mobile marquee loop -->
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph ph-lightning"></i> 7–10 Days Approval</span>
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph ph-seal-check"></i> Official Govt. Challans</span>
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph-fill ph-star"></i> 4.9★ Rated (10K+ Startups)</span>
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph ph-lightning"></i> 7–10 Days Approval</span>
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph ph-seal-check"></i> Official Govt. Challans</span>
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph-fill ph-star"></i> 4.9★ Rated (10K+ Startups)</span>
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph ph-lightning"></i> 7–10 Days Approval</span>
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph ph-seal-check"></i> Official Govt. Challans</span>
+            <span class="srv-feature-pill srv-feature-dup" aria-hidden="true"><i class="ph-fill ph-star"></i> 4.9★ Rated (10K+ Startups)</span>
           </div>
         </div>
 
-        <div class="sm-hero-form-col">
-          <div class="sm-form-card">
-            <span class="sm-tape"></span>
-            <span class="sm-form-badge">Quick Entity Selector</span>
-            <h2>Start Your Incorporation</h2>
-            <p class="sm-form-sub">Pick entity type to launch the exact 5-step registration flow.</p>
-            <form id="cr-form" novalidate>
-              <div class="cr-pills" id="cr-pills">
-                <button type="button" class="cr-pill is-active" data-entity="pvt_ltd" data-price="₹2,499">Pvt Ltd</button>
-                <button type="button" class="cr-pill" data-entity="llp" data-price="₹1,999">LLP</button>
-                <button type="button" class="cr-pill" data-entity="opc" data-price="₹2,499">OPC</button>
-                <button type="button" class="cr-pill" data-entity="partnership" data-price="₹1,499">Partnership</button>
-                <button type="button" class="cr-pill" data-entity="proprietorship" data-price="₹999">Proprietorship</button>
+        <!-- Compact Price Pill Before Form -->
+        <a href="#structures" class="srv-hero-price-pill">
+          <span class="srv-price-pill-desktop">Registration starts at <strong>₹999</strong> + Govt. fees</span>
+          <span class="srv-price-pill-mobile">Starts at <strong>₹999</strong> + Govt. fees</span>
+          <span class="view-link">View Plans →</span>
+        </a>
+      </div>
+
+      <!-- THE HERO SUPERCARD -->
+      <div class="srv-hero-supercard" id="hero-inquiry">
+        <div class="srv-hero-card-grid">
+
+          <!-- Left Side: Value Proposition & Deliverables -->
+          <div class="srv-hero-card-left">
+            <div class="srv-hero-card-intro">
+              <h2>Choose &amp; Register Your Business</h2>
+              <p>
+                Pick Private Limited, LLP, OPC, Partnership or Proprietorship — official govt challans at actuals.
+              </p>
+
+              <!-- List of Deliverables -->
+              <div class="srv-deliverables-title">All-Inclusive Registration Kit</div>
+              <ul class="srv-deliverables-list">
+                <li class="srv-deliverable-item">
+                  <span class="srv-deliv-icon"><i class="ph-bold ph-certificate" aria-hidden="true"></i></span>
+                  <span>MCA Name Approval (Part A)</span>
+                </li>
+                <li class="srv-deliverable-item">
+                  <span class="srv-deliv-icon"><i class="ph-bold ph-fingerprint" aria-hidden="true"></i></span>
+                  <span>2x Class-3 DSC Tokens</span>
+                </li>
+                <li class="srv-deliverable-item">
+                  <span class="srv-deliv-icon"><i class="ph-bold ph-identification-card" aria-hidden="true"></i></span>
+                  <span>2x Director DIN Allotment</span>
+                </li>
+                <li class="srv-deliverable-item">
+                  <span class="srv-deliv-icon"><i class="ph-bold ph-scroll" aria-hidden="true"></i></span>
+                  <span>e-MOA &amp; e-AOA Drafting</span>
+                </li>
+                <li class="srv-deliverable-item">
+                  <span class="srv-deliv-icon"><i class="ph-bold ph-file-text" aria-hidden="true"></i></span>
+                  <span>Company PAN &amp; TAN</span>
+                </li>
+                <li class="srv-deliverable-item">
+                  <span class="srv-deliv-icon"><i class="ph-bold ph-bank" aria-hidden="true"></i></span>
+                  <span>Corporate Bank Account</span>
+                </li>
+              </ul>
+
+              <!-- Official Assurance Bar -->
+              <div class="srv-hero-assurance-bar">
+                <i class="ph-bold ph-seal-check" aria-hidden="true"></i>
+                <div class="srv-hero-assurance-text">
+                  <strong>Official Govt. Filing Kit</strong>
+                  <span>Includes all statutory registrations with verified CA/CS sign-off</span>
+                </div>
               </div>
-              <div id="cr-picked-note" style="font-size:12px;font-weight:700;color:#0e7c58;background:#eef9f3;border:1px solid #bce4cf;border-radius:7px;padding:7px 10px;margin-bottom:10px;">
-                Selected: Private Limited Company &bull; From ₹2,499 + Govt fees
+            </div>
+          </div>
+
+          <!-- Right Side: Action-Driving Registration Form -->
+          <div class="srv-hero-card-right">
+            <div class="srv-form-header">
+              <h3 class="srv-form-title">Register Your Company Online</h3>
+              <p class="srv-form-subtext">
+                <i class="ph ph-handshake srv-ca-assigned-icon" aria-hidden="true"></i>
+                <span>SPICe+ filing with an assigned CA/CS expert</span>
+              </p>
+            </div>
+
+            <!-- Inline Success State -->
+            <div class="srv-form-success" role="status" aria-live="polite">
+              <div class="srv-form-success-icon"><i class="ph-bold ph-check" aria-hidden="true"></i></div>
+              <p class="srv-form-success-text">
+                Thank you! Your company registration application has been received. Our dedicated CA will connect with you in 15 minutes to initiate Name Reservation.
+              </p>
+            </div>
+
+            <!-- The Form -->
+            <form class="srv-form" id="cr-form" novalidate>
+              <div class="srv-form-group">
+                <label class="srv-form-label">Select Business Structure <span class="req">*</span></label>
+                <div class="cr-pills" id="cr-pills" style="margin-bottom:4px;">
+                  <button type="button" class="cr-pill is-active" data-entity="pvt_ltd" data-price="₹2,499" data-time="7–10 days" data-best="VC funding, startups & ESOPs">Pvt Ltd</button>
+                  <button type="button" class="cr-pill" data-entity="llp" data-price="₹1,999" data-time="7–10 days" data-best="Agencies, consultants & lower compliance">LLP</button>
+                  <button type="button" class="cr-pill" data-entity="opc" data-price="₹2,499" data-time="7–10 days" data-best="Solo founders wanting corporate status">OPC</button>
+                  <button type="button" class="cr-pill" data-entity="partnership" data-price="₹1,499" data-time="3–5 days" data-best="Fast family/local partnerships">Partnership</button>
+                  <button type="button" class="cr-pill" data-entity="proprietorship" data-price="₹999" data-time="2–4 days" data-best="Solo traders, freelancers & GST launch">Proprietorship</button>
+                </div>
+                <div id="cr-picked-note" style="font-size:11.6px;font-weight:700;color:#0e7c58;background:#eef9f3;border:1px solid #bce4cf;border-radius:7px;padding:6px 9px;">Private Limited Company &bull; From ₹2,499 + Govt fees &bull; 7–10 days</div>
               </div>
-              <div class="sm-field"><label for="cr-name">Full Name</label><input class="sm-input" id="cr-name" type="text" placeholder="Your full name" /></div>
-              <div class="sm-field"><label for="cr-email">Email Address</label><input class="sm-input" id="cr-email" type="email" placeholder="founder@company.com" /></div>
-              <div class="sm-field">
-                <label for="cr-phone">Mobile Number (+91)</label>
-                <div class="sm-phone-wrap"><span class="sm-phone-prefix">+91</span><input class="sm-input" id="cr-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" /></div>
+
+              <!-- Full Name -->
+              <div class="srv-form-group">
+                <label class="srv-form-label" for="hero-name">Full Name <span class="req">*</span></label>
+                <input type="text" id="hero-name" name="name" class="srv-form-input" placeholder="e.g. Rahul Sharma" required />
+                <span class="srv-field-error">Please enter your full name.</span>
               </div>
-              <button type="submit" class="sm-submit" style="margin-top:6px;">Continue to Registration &rarr;</button>
+
+              <!-- Email Address -->
+              <div class="srv-form-group">
+                <label class="srv-form-label" for="hero-email">Work / Personal Email <span class="req">*</span></label>
+                <input type="email" id="hero-email" name="email" class="srv-form-input" placeholder="rahul@example.com" required />
+                <span class="srv-field-error">Please enter a valid email address.</span>
+              </div>
+
+              <!-- Mobile Number with Flag & +91 -->
+              <div class="srv-form-group">
+                <label class="srv-form-label" for="hero-phone">Mobile Number <span class="req">*</span></label>
+                <div class="srv-phone-input-wrap">
+                  <span class="srv-phone-prefix">🇮🇳 +91</span>
+                  <input type="tel" id="hero-phone" name="phone" class="srv-form-input" placeholder="98765 43210" maxlength="10" required />
+                </div>
+                <span class="srv-field-error">Please enter a valid 10-digit mobile number.</span>
+              </div>
+
+              <!-- State Dropdown -->
+              <div class="srv-form-group">
+                <label class="srv-form-label" for="hero-state">State of Registered Office <span class="req">*</span></label>
+                <select id="hero-state" name="state" class="srv-form-select" required>
+                  <option value="" disabled selected>Select registered state</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                  <option value="Assam">Assam</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Chandigarh">Chandigarh</option>
+                  <option value="Chhattisgarh">Chhattisgarh</option>
+                  <option value="Delhi">Delhi (NCT)</option>
+                  <option value="Goa">Goa</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Haryana">Haryana</option>
+                  <option value="Himachal Pradesh">Himachal Pradesh</option>
+                  <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Ladakh">Ladakh</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Manipur">Manipur</option>
+                  <option value="Meghalaya">Meghalaya</option>
+                  <option value="Mizoram">Mizoram</option>
+                  <option value="Nagaland">Nagaland</option>
+                  <option value="Odisha">Odisha</option>
+                  <option value="Puducherry">Puducherry</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Sikkim">Sikkim</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Tripura">Tripura</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Uttarakhand">Uttarakhand</option>
+                  <option value="West Bengal">West Bengal</option>
+                  <option value="Other">Other Union Territory</option>
+                </select>
+                <span class="srv-field-error">Please select your state.</span>
+              </div>
+
+              <!-- Consent Checkbox -->
+              <div class="srv-form-group">
+                <div class="srv-consent-wrap">
+                  <input type="checkbox" id="hero-consent" name="consent" class="srv-consent-checkbox" required />
+                  <label for="hero-consent" class="srv-consent-text">
+                    I agree to be contacted by Tax2biz about this registration. Read our <a href="privacy-policy.html" class="srv-link">Privacy Policy</a>.
+                  </label>
+                </div>
+                <span class="srv-field-error">You must agree to continue.</span>
+              </div>
+
+              <!-- Submit CTA -->
+              <button type="submit" class="btn srv-btn-vibrant srv-btn-submit">
+                <span>Incorporate My Company Now</span> <i class="ph-bold ph-arrow-right"></i>
+              </button>
             </form>
-            <p class="sm-form-note"><i class="ph-fill ph-lock-key"></i> Free 15 Min CS guidance included &bull; Official MCA challans</p>
+          </div>
+
+        </div>
+
+        <!-- Integrated Bottom Trust Strip -->
+        <div class="srv-hero-card-trust-strip">
+          <div class="srv-trust-item">
+            <div class="srv-trust-icon-box"><i class="ph-bold ph-bank" aria-hidden="true"></i></div>
+            <div class="srv-trust-text-wrap">
+              <span class="srv-trust-val">Govt. MCA V3 Process</span>
+              <span class="srv-trust-lbl">Official Digital Filing</span>
+            </div>
+          </div>
+          <div class="srv-trust-item">
+            <div class="srv-trust-icon-box"><i class="ph-bold ph-lightning" aria-hidden="true"></i></div>
+            <div class="srv-trust-text-wrap">
+              <span class="srv-trust-val">7 – 10 Days</span>
+              <span class="srv-trust-lbl">Fast-Track Turnaround</span>
+            </div>
+          </div>
+          <div class="srv-trust-item">
+            <div class="srv-trust-icon-box"><i class="ph-bold ph-seal-check" aria-hidden="true"></i></div>
+            <div class="srv-trust-text-wrap">
+              <span class="srv-trust-val">100% Name Clearance</span>
+              <span class="srv-trust-lbl">MCA Rule 8 Pre-Checked</span>
+            </div>
+          </div>
+          <div class="srv-trust-item">
+            <div class="srv-trust-icon-box"><i class="ph-bold ph-handshake" aria-hidden="true"></i></div>
+            <div class="srv-trust-text-wrap">
+              <span class="srv-trust-val">Assigned CA/CS Expert</span>
+              <span class="srv-trust-lbl">Dedicated Filing Partner</span>
+            </div>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- 5 Entity Cards -->
+  <!-- 2. ALL 5 STRUCTURES + QUICK DECISION GUIDE -->
   <section class="sm-sec sm-sec-dots" id="structures">
     <div class="container">
-      <div class="sm-head">
-        <h2>Choose Your Business Structure</h2>
-        <p>Every structure links directly to its full checklist, pricing packages, documents &amp; 5-step incorporation flow.</p>
-      </div>
+      <div class="sm-head"><h2>Explore All 5 Indian Business Structures</h2><p>Click any structure for full deliverables, pricing, documents &amp; dedicated 5-step incorporation.</p></div>
       <div class="cr-entity-grid">
-        <a class="cr-ecard sm-note c-y" href="private-limited-company-registration.html"><span class="sm-pin"></span><h3>Private Limited Company</h3><p>Best for VC-backed startups, SaaS &amp; scaling brands. Separate legal entity, limited liability &amp; equity fundraising.</p><div class="cr-p">₹2,499</div><span class="cr-sub">+ Govt fees &amp; GST &bull; 7–10 days</span><span class="cr-go">Explore Pvt Ltd &rarr;</span></a>
-        <a class="cr-ecard sm-note c-m" href="llp-registration.html"><span class="sm-pin"></span><h3>Limited Liability Partnership (LLP)</h3><p>Best for agencies, consultants &amp; co-founders wanting limited liability with lower ROC compliance than Pvt Ltd.</p><div class="cr-p">₹1,999</div><span class="cr-sub">+ Govt fees &amp; GST &bull; 7–10 days</span><span class="cr-go">Explore LLP &rarr;</span></a>
-        <a class="cr-ecard sm-note c-b" href="opc-registration.html"><span class="sm-pin"></span><h3>One Person Company (OPC)</h3><p>Solo founders get full corporate status &amp; limited liability with just 1 Director + 1 Nominee.</p><div class="cr-p">₹2,499</div><span class="cr-sub">+ Govt fees &amp; GST &bull; 7–10 days</span><span class="cr-go">Explore OPC &rarr;</span></a>
-        <a class="cr-ecard sm-note c-p" href="partnership-firm-registration.html"><span class="sm-pin"></span><h3>Partnership Firm</h3><p>Fast, affordable structure for 2–20 partners with custom deed drafting &amp; PAN/GST setup (unlimited liability).</p><div class="cr-p">₹1,499</div><span class="cr-sub">+ Stamp duty &amp; GST &bull; 3–5 days</span><span class="cr-go">Explore Partnership &rarr;</span></a>
-        <a class="cr-ecard sm-note c-y" href="proprietorship-registration.html"><span class="sm-pin"></span><h3>Sole Proprietorship</h3><p>Fastest way to launch solo via Udyam/MSME &amp; GST registration &mdash; zero MCA filings required.</p><div class="cr-p">₹999</div><span class="cr-sub">+ GST where applicable &bull; 2–4 days</span><span class="cr-go">Explore Proprietorship &rarr;</span></a>
-        <a class="cr-ecard sm-note c-m" href="free-consultation.html"><span class="sm-pin"></span><h3>Not Sure? Ask a CS Free</h3><p>Talk 1-on-1 with a qualified Company Secretary for 15 minutes (<del>₹499</del> ₹0) to compare tax &amp; compliance.</p><div class="cr-p">₹0 <del style="font-size:15px;color:#7c8798;font-weight:600;">₹499</del></div><span class="cr-sub">Limited-time free advisory call</span><span class="cr-go">Book Free 15 Min CS Call &rarr;</span></a>
+        <a class="cr-ecard sm-note c-y" href="private-limited-company-registration.html"><span class="sm-pin"></span><h3>Private Limited Company</h3><p>Gold standard for tech startups, SaaS &amp; D2C brands planning equity fundraising, ESOPs &amp; national scale.</p><div class="cr-p">₹2,499</div><span class="cr-sub">+ Govt fees &amp; GST &bull; 7–10 days</span><span class="cr-go">Open Pvt Ltd Page &rarr;</span></a>
+        <a class="cr-ecard sm-note c-m" href="llp-registration.html"><span class="sm-pin"></span><h3>Limited Liability Partnership (LLP)</h3><p>Co-founder agencies, CA/law practices &amp; bootstrapped SMEs wanting limited liability with lighter ROC burden.</p><div class="cr-p">₹1,999</div><span class="cr-sub">+ Govt fees &amp; GST &bull; 7–10 days</span><span class="cr-go">Open LLP Page &rarr;</span></a>
+        <a class="cr-ecard sm-note c-b" href="opc-registration.html"><span class="sm-pin"></span><h3>One Person Company (OPC)</h3><p>Single founder enjoys separate legal identity, limited liability &amp; corporate bank trust (1 Director + 1 Nominee).</p><div class="cr-p">₹2,499</div><span class="cr-sub">+ Govt fees &amp; GST &bull; 7–10 days</span><span class="cr-go">Open OPC Page &rarr;</span></a>
+        <a class="cr-ecard sm-note c-p" href="partnership-firm-registration.html"><span class="sm-pin"></span><h3>Partnership Firm</h3><p>Quick, low-cost deed-based setup for 2–20 partners running local trade, retail or family businesses.</p><div class="cr-p">₹1,499</div><span class="cr-sub">+ Stamp duty &amp; GST &bull; 3–5 days</span><span class="cr-go">Open Partnership Page &rarr;</span></a>
+        <a class="cr-ecard sm-note c-y" href="proprietorship-registration.html"><span class="sm-pin"></span><h3>Sole Proprietorship</h3><p>Fastest way to start billing legally solo via Udyam/MSME + GST with zero annual MCA/ROC filings.</p><div class="cr-p">₹999</div><span class="cr-sub">+ GST where applicable &bull; 2–4 days</span><span class="cr-go">Open Proprietorship Page &rarr;</span></a>
+        <a class="cr-ecard sm-note c-m" href="startup-india-registration.html"><span class="sm-pin"></span><h3>Startup India (DPIIT) Add-On</h3><p>After incorporating Pvt Ltd / LLP, claim 80% patent rebate, 50% TM rebate, tenders &amp; Sec 80-IAC eligibility.</p><div class="cr-p">₹2,999</div><span class="cr-sub">₹0 Official DPIIT portal fee</span><span class="cr-go">Explore DPIIT Startup India &rarr;</span></a>
       </div>
     </div>
   </section>
 
-  <!-- Full Comparison Matrix -->
-  <section class="sm-sec sm-sec-white">
+  <!-- 3. DEEP 11-ROW COMPARISON MATRIX -->
+  <section class="sm-sec sm-sec-white" id="compare">
     <div class="container">
-      <div class="sm-head">
-        <h2>Side-by-Side Comparison Matrix</h2>
-        <p>Key legal, tax, funding &amp; annual audit differences across all 5 Indian structures.</p>
-      </div>
+      <div class="sm-head"><h2>Complete 11-Point Comparison Matrix</h2><p>Every legal, tax, funding, audit &amp; compliance factor side by side.</p></div>
       <div class="sm-sheet">
         <table class="sm-table">
           <thead><tr><th>Parameter</th><th>Pvt Ltd</th><th>LLP</th><th>OPC</th><th>Partnership</th><th>Proprietorship</th></tr></thead>
           <tbody>
-            <tr><td><strong>Min Members</strong></td><td>2 Directors / 2 Shareholders</td><td>2 Designated Partners</td><td>1 Director + 1 Nominee</td><td>2 Partners</td><td>1 Owner</td></tr>
-            <tr><td><strong>Liability Protection</strong></td><td>Limited</td><td>Limited</td><td>Limited</td><td>Unlimited</td><td>Unlimited</td></tr>
-            <tr><td><strong>VC / Equity Funding</strong></td><td><strong>Yes (Best)</strong></td><td>Not ideal</td><td>Convert first</td><td>No</td><td>No</td></tr>
-            <tr><td><strong>Mandatory Audit</strong></td><td>Always (even Nil)</td><td>Turnover &gt;₹40L or Cap &gt;₹25L</td><td>Always (even Nil)</td><td>Tax Audit &gt;₹1Cr/₹10Cr</td><td>Tax Audit &gt;₹1Cr/₹10Cr</td></tr>
-            <tr><td><strong>Annual ROC Filings</strong></td><td>AOC-4, MGT-7A, ADT-1</td><td>Form 11 &amp; Form 8</td><td>AOC-4, MGT-7A</td><td>None (if non-ROC)</td><td>None</td></tr>
-            <tr><td><strong>Income Tax Rate</strong></td><td>22% (Sec 115BAA)</td><td>Flat 30%</td><td>22% (Sec 115BAA)</td><td>Flat 30%</td><td>Individual Slabs</td></tr>
+            <tr><td><strong>Min Members</strong></td><td>2 Dir / 2 SH</td><td>2 Designated Partners</td><td>1 Dir + 1 Nominee</td><td>2 Partners</td><td>1 Owner</td></tr>
+            <tr><td><strong>Max Members</strong></td><td>200 Shareholders</td><td>Unlimited</td><td>1 Shareholder</td><td>50 Partners</td><td>1 Owner</td></tr>
+            <tr><td><strong>Liability</strong></td><td>Limited</td><td>Limited</td><td>Limited</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><td><strong>Separate Legal Entity</strong></td><td>&#10003; Yes</td><td>&#10003; Yes</td><td>&#10003; Yes</td><td>&#10007; No</td><td>&#10007; No</td></tr>
+            <tr><td><strong>VC / Angel Funding</strong></td><td><strong>&#10003; Best Fit</strong></td><td>Not ideal</td><td>Convert to Pvt Ltd</td><td>&#10007; No</td><td>&#10007; No</td></tr>
+            <tr><td><strong>ESOPs for Team</strong></td><td><strong>&#10003; Yes</strong></td><td>&#10007; No</td><td>Convert first</td><td>&#10007; No</td><td>&#10007; No</td></tr>
+            <tr><td><strong>Foreign Ownership (FDI)</strong></td><td>Allowed (automatic*)</td><td>Allowed (automatic*)</td><td>Resident Indian only</td><td>Restricted</td><td>Not allowed</td></tr>
+            <tr><td><strong>Statutory Audit</strong></td><td>Always (even Nil)</td><td>&gt;₹40L or Cap &gt;₹25L</td><td>Always (even Nil)</td><td>Tax Audit &gt;₹1Cr/₹10Cr</td><td>Tax Audit &gt;₹1Cr/₹10Cr</td></tr>
+            <tr><td><strong>Annual ROC Filings</strong></td><td>AOC-4, MGT-7A, ADT-1</td><td>Form 11 &amp; Form 8</td><td>AOC-4, MGT-7A</td><td>None (non-ROC)</td><td>None</td></tr>
+            <tr><td><strong>Headline Income Tax</strong></td><td>22% (Sec 115BAA)</td><td>Flat 30%</td><td>22% (Sec 115BAA)</td><td>Flat 30%</td><td>Individual Slabs</td></tr>
+            <tr><td><strong>Typical Timeline</strong></td><td>7–10 working days</td><td>7–10 working days</td><td>7–10 working days</td><td>3–5 working days</td><td>2–4 working days</td></tr>
           </tbody>
         </table>
-        <div class="sm-callout"><i class="ph-fill ph-info"></i><span><strong>Pro Tip:</strong> Raising equity or granting ESOPs? Pick <strong>Private Limited</strong>. Consulting / agency with co-founders and no VC plan? <strong>LLP</strong> keeps annual compliance lighter &amp; cheaper.</span></div>
       </div>
     </div>
   </section>
 
+  <!-- 4. FOUNDER DECISION GUIDE -->
+  <section class="sm-sec sm-sec-graph">
+    <div class="container">
+      <div class="sm-head"><h2>Which Structure Fits Your Goal?</h2><p>Three quick real-world rules of thumb founders actually use.</p></div>
+      <div class="sm-notes-3">
+        <div class="sm-note c-y"><span class="sm-pin"></span><h3>&ldquo;Raising Funding / Hiring w/ ESOPs&rdquo;</h3><p>Pick <strong>Private Limited Company</strong>. Every Indian VC, incubator &amp; angel syndicate expects equity shares, clean cap tables &amp; ESOP pools.</p></div>
+        <div class="sm-note c-m"><span class="sm-pin"></span><h3>&ldquo;Agency, Consulting or Bootstrapped Co-Founders&rdquo;</h3><p>Pick <strong>LLP</strong>. You get full limited liability, no audit under ₹40L turnover &amp; ₹25L contribution, and zero AGM/board-meeting overhead.</p></div>
+        <div class="sm-note c-b"><span class="sm-pin"></span><h3>&ldquo;Testing an Idea Solo Before Scaling&rdquo;</h3><p>Pick <strong>Proprietorship</strong> (fastest, ₹999) or <strong>OPC</strong> (if you want limited liability &amp; corporate name credibility from day 1).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. STATE-WISE STAMP DUTY & GOVT FEE GUIDE -->
+  <section class="sm-sec sm-sec-white" id="fees">
+    <div class="container">
+      <div class="sm-head"><h2>MCA Govt Fees &amp; State Stamp Duty Guide</h2><p>SPICe+ filing fee is ₹0 for authorised capital up to ₹15 Lakh — state stamp duty on MOA/AOA varies by state &amp; is always charged at actuals.</p></div>
+      <div class="sm-sheet">
+        <table class="sm-table">
+          <thead><tr><th>State / UT</th><th>Pvt Ltd (₹1L Auth Cap Est. Stamp Duty)</th><th>LLP Agreement Est. Stamp Duty</th><th>Transparency Note</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Maharashtra</strong></td><td>~₹1,300 (MOA/AOA + ₹1k cap)</td><td>₹500 – ₹1,000+ (by contrib)</td><td>Actual challan receipt shared</td></tr>
+            <tr><td><strong>Karnataka</strong></td><td>~₹1,500 – ₹2,010</td><td>₹500 – ₹1,000+</td><td>Actual e-Stamp shared</td></tr>
+            <tr><td><strong>Delhi</strong></td><td>~₹360 – ₹560 (Lowest tier)</td><td>₹100 – ₹500</td><td>Actual challan receipt shared</td></tr>
+            <tr><td><strong>Gujarat</strong></td><td>~₹500 – ₹700</td><td>₹100 – ₹500</td><td>Actual e-Stamp shared</td></tr>
+            <tr><td><strong>Tamil Nadu / Telangana</strong></td><td>~₹700 – ₹1,700</td><td>₹300 – ₹500</td><td>Varies slightly by capital slab</td></tr>
+            <tr><td><strong>Uttar Pradesh / Rajasthan</strong></td><td>~₹1,010 – ₹1,510</td><td>₹500 – ₹1,000+</td><td>Confirmed exact before payment</td></tr>
+          </tbody>
+        </table>
+        <div class="sm-callout"><i class="ph-fill ph-info"></i><span><strong>Zero Markup Rule:</strong> Estimates above are indicative for ₹1L authorised capital / small LLP contribution; <strong>exact MCA challans &amp; state stamp duty</strong> are paid transparently at actuals (plus Class-3 DSC tokens where applicable).</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DOCUMENTS CHECKLIST -->
+  <section class="sm-sec sm-sec-dots">
+    <div class="container">
+      <div class="sm-head"><h2>Documents Required for Incorporation</h2><p>Everything is uploaded digitally &mdash; zero physical visits or notary runs for domestic founders.</p></div>
+      <div class="sm-notes-3">
+        <div class="sm-note c-y"><span class="sm-pin"></span><h3>Promoter / Partner KYC</h3><ul class="sm-doc-list"><li><i class="ph-bold ph-check"></i><span>PAN Card (mandatory for Indian citizens)</span></li><li><i class="ph-bold ph-check"></i><span>Aadhaar Card + linked mobile</span></li><li><i class="ph-bold ph-check"></i><span>Bank stmt / utility bill (&lt;2 months)</span></li><li><i class="ph-bold ph-check"></i><span>Passport-size photo, email &amp; mobile</span></li></ul></div>
+        <div class="sm-note c-m"><span class="sm-pin"></span><h3>Registered Office Proof</h3><ul class="sm-doc-list"><li><i class="ph-bold ph-check"></i><span>Electricity / water / gas bill (&lt;2 months)</span></li><li><i class="ph-bold ph-check"></i><span>Owner-signed NOC (we provide draft)</span></li><li><i class="ph-bold ph-check"></i><span>Rent agreement (if rented/virtual office)</span></li><li><i class="ph-bold ph-check"></i><span>Home address is fully permitted!</span></li></ul></div>
+        <div class="sm-note c-b"><span class="sm-pin"></span><h3>Entity-Specific Extras</h3><ul class="sm-doc-list"><li><i class="ph-bold ph-check"></i><span>2 proposed names + main business object</span></li><li><i class="ph-bold ph-check"></i><span>Shareholding / profit-sharing split</span></li><li><i class="ph-bold ph-check"></i><span>Nominee KYC (required for OPC only)</span></li><li><i class="ph-bold ph-check"></i><span>Apostilled Passport (for foreign nationals)</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 5-STEP MCA V3 PROCESS -->
+  <section class="sm-sec sm-sec-white">
+    <div class="container">
+      <div class="sm-head"><h2>5-Step MCA V3 Incorporation Process</h2><p>From name check to bank-ready Certificate of Incorporation in 7–10 working days.</p></div>
+      <div class="cr-5steps">
+        <div class="sm-step"><div class="sm-step-num">1</div><h3>Name Check</h3><p>Screen MCA &amp; Trademark database; file SPICe+ Part A / RUN.</p></div>
+        <div class="sm-step"><div class="sm-step-num">2</div><h3>DSC &amp; DIN</h3><p>Paperless Class-3 DSC video e-KYC &amp; DIN allotment for promoters.</p></div>
+        <div class="sm-step"><div class="sm-step-num">3</div><h3>Drafting &amp; Filing</h3><p>e-MOA, e-AOA / LLP Deed + SPICe+ Part B / FiLLiP submitted.</p></div>
+        <div class="sm-step"><div class="sm-step-num">4</div><h3>COI, PAN &amp; TAN</h3><p>ROC approves &amp; emails Certificate of Incorporation, PAN &amp; TAN.</p></div>
+        <div class="sm-step"><div class="sm-step-num">5</div><h3>Bank &amp; Launch</h3><p>Open current account, file INC-20A &amp; activate GST / MSME.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. POST-INCORPORATION MANDATORY COMPLIANCES -->
+  <section class="sm-sec sm-sec-graph">
+    <div class="container">
+      <div class="sm-head"><h2>Mandatory Post-Incorporation Checklist</h2><p>Missing these first-year deadlines leads to heavy avoidable ROC fines.</p></div>
+      <div class="sm-sheet">
+        <table class="sm-table">
+          <thead><tr><th>Compliance Item</th><th>Applies To</th><th>Statutory Deadline</th><th>Penalty If Missed</th></tr></thead>
+          <tbody>
+            <tr><td><strong>First Board Meeting &amp; ADT-1 (Auditor)</strong></td><td>Pvt Ltd / OPC</td><td>Within <strong>30 days</strong> of COI</td><td>Escalating MCA multipliers</td></tr>
+            <tr><td><strong>INC-20A (Commencement of Business)</strong></td><td>Pvt Ltd / OPC</td><td>Within <strong>180 days</strong> of COI</td><td><strong>₹50,000</strong> Co + ₹1,000/day director</td></tr>
+            <tr><td><strong>LLP Form 3 (LLP Agreement)</strong></td><td>LLP</td><td>Within <strong>30 days</strong> of COI</td><td><strong>₹100/day</strong> (NO upper cap)</td></tr>
+            <tr><td><strong>Annual Filings (AOC-4 / MGT-7A / Form 8 &amp; 11)</strong></td><td>Pvt Ltd / OPC / LLP</td><td>May / Oct / Nov annually</td><td><strong>₹100/day</strong> per form (uncapped)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQs -->
+  <section class="sm-sec sm-sec-white">
+    <div class="container">
+      <div class="sm-head"><h2>Frequently Asked Questions</h2><p>Clear answers before incorporating your business in India.</p></div>
+      <div class="sm-faqs">
+        <div class="sm-faq is-open"><button type="button" class="sm-faq-q" aria-expanded="true"><span>Can I register my company at my residential home address?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">Yes! Most Indian startups begin from a home address. All you need is a utility bill (&lt;2 months old), owner-signed NOC &amp; rent agreement (if rented).</div></div>
+        <div class="sm-faq"><button type="button" class="sm-faq-q" aria-expanded="false"><span>Do I need a physical office or ₹1 Lakh cash locked in a bank before starting?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">No minimum paid-up capital is mandated! After incorporation, you simply open a current bank account and deposit your subscribed capital (e.g. ₹10,000 or ₹1,00,000) before filing INC-20A.</div></div>
+        <div class="sm-faq"><button type="button" class="sm-faq-q" aria-expanded="false"><span>Can a salaried employee be a director or partner?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">Legally yes under the Companies Act &mdash; just check your employment contract / moonlighting clause before taking an active executive role.</div></div>
+        <div class="sm-faq"><button type="button" class="sm-faq-q" aria-expanded="false"><span>Can I convert a Proprietorship, OPC or LLP into a Private Limited later?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">Yes — conversion is possible anytime as your business grows or raises institutional capital. However, if funding is planned within 12–18 months, starting directly as Pvt Ltd saves conversion fees.</div></div>
+        <div class="sm-faq"><button type="button" class="sm-faq-q" aria-expanded="false"><span>Are official MCA fees and state stamp duty included in ₹2,499?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">No — ₹2,499 covers our CS/CA drafting, name check, SPICe+ filing &amp; support. Official govt fees, state stamp duty, DSC hardware &amp; applicable GST are billed transparently at actuals.</div></div>
+        <div class="sm-faq"><button type="button" class="sm-faq-q" aria-expanded="false"><span>Does MCA name registration protect my brand trademark?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">No! Company name approval only prevents duplicate company names on MCA. Always file <a href="trademark-registration.html" style="color:#14936a;font-weight:700;">Trademark Registration (TM-A)</a> separately to protect your brand &amp; logo nationwide.</div></div>
+      </div>
+    </div>
+  </section>
 
   <section class="sm-pocket-band">
     <div class="container">
       <div class="sm-pocket-card">
         <div class="sm-pocket-left">
           <span class="sm-pocket-badge">&#128241; Mobile App &bull; Coming Soon</span>
-          <h2>Tax2Biz &mdash; <span>Your CA, Now in Your Pocket!</span></h2>
-          <p>Manage incorporation, GST & ROC compliance, track every filing live, get GST &amp; ROC deadline alerts and chat with your assigned CA/CS &mdash; all from one simple mobile app.</p>
+          <h2>Tax2Biz &mdash; <span>Your Company & CS, in Your Pocket!</span></h2>
+          <p>Track SPICe+ approval, COI, GST & annual ROC due dates in one clean mobile app — launching soon on Google Play & App Store.</p>
           <div class="sm-pocket-feats">
             <span><i class="ph-fill ph-check-circle"></i> Live Filing Status</span>
             <span><i class="ph-fill ph-check-circle"></i> Due-Date Reminders</span>
             <span><i class="ph-fill ph-check-circle"></i> Direct CA/CS Chat</span>
           </div>
           <div class="sm-pocket-ctas">
-            <a href="free-consultation.html" class="sm-pocket-btn"><i class="ph-bold ph-phone-call"></i> Book Free 15 Min Call</a>
+            <a href="#structures" class="sm-pocket-btn"><i class="ph-bold ph-arrow-up"></i> Choose Entity Structure</a>
             <span class="sm-pocket-stores">Launching soon on Google Play &amp; App Store</span>
           </div>
         </div>
         <div class="sm-pocket-right">
-          <span class="sm-float-note n1">ITR filed &#10003;</span>
+          <span class="sm-float-note n1">Filed on time &#10003;</span>
           <div class="sm-phone-mock">
             <strong>tax<span>2</span>biz</strong>
-            <small>Tax filing, GST, ROC &amp; personal CA in one pocket app</small>
+            <small>ITR, GST, ROC &amp; personal CA in one pocket app</small>
             <span class="sm-phone-pill">Coming Soon</span>
           </div>
-          <span class="sm-float-note n2">GST due: reminder set</span>
+          <span class="sm-float-note n2">Next due: reminder set</span>
         </div>
       </div>
     </div>
   </section>
 </main>
-
 <footer class="footer" role="contentinfo" aria-label="Site footer">
   <div class="container">
 
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid-5">
 
-      <!-- Brand -->
       <div class="footer-brand">
         <a href="index.html" class="footer-logo" aria-label="Tax2Biz Home">
           <img src="Tax2biz-white.png" alt="Tax2Biz" class="footer-logo-img" width="131" height="44">
         </a>
         <p class="footer-tagline">From Personal Taxes to Business Compliance.</p>
-        <p>Tax filing, business registration, GST, accounting and compliance services for individuals and businesses in India.</p>
+        <p>Tax filing, business registration, GST, accounting, trademark and statutory compliance across India &mdash; with clear upfront pricing.</p>
+        <div class="footer-contact-meta">
+          <span class="footer-contact-line"><i class="ph-bold ph-map-pin" aria-hidden="true"></i><span>Unique Square, 245, Dabholi Link Rd, Singanpor, Surat, Gujarat 395004</span></span>
+          <a href="tel:+919213243867"><i class="ph-bold ph-phone-call" aria-hidden="true"></i><span>+91 92132 43867 (Mon&ndash;Sat)</span></a>
+          <a href="mailto:info@tax2biz.com"><i class="ph-bold ph-envelope-simple" aria-hidden="true"></i><span>info@tax2biz.com</span></a>
+        </div>
+        <div class="footer-socials" aria-label="Tax2Biz social media">
+          <a href="https://www.facebook.com/p/Tax2bizofficial-61595869067910/" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on Facebook"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/tax2biz.official/" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on Instagram"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/company/tax2biz-official?trk=public_post_feed-actor-name" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on LinkedIn"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/channel/UC9W6IoO9XlGH8cckW2zvrgQ" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on YouTube"><i class="ph-fill ph-youtube-logo" aria-hidden="true"></i></a>
+        </div>
+        <div>
+          <a href="free-consultation.html" class="footer-cta-pill">Free 15-Min Expert Call &bull; ₹0 &rarr;</a>
+        </div>
       </div>
 
-      <!-- Tax & Audit -->
       <div>
         <div class="footer-col-title">Tax &amp; Audit</div>
         <nav class="footer-links-list" aria-label="Tax and audit services">
-          <a href="self-itr-filing.html">ITR-1 Filing</a>
+          <a href="itr-filing.html">All ITR Filing Plans</a>
+          <a href="self-itr-filing.html">ITR-1 Filing (Sahaj)</a>
           <a href="itr-2-filing.html">ITR-2 Filing</a>
           <a href="itr-3-filing.html">ITR-3 Filing</a>
-          <a href="itr-4-filing.html">ITR-4 Filing</a>
-          <a href="itr-5-6-filing.html">ITR-5/6 Filing</a>
-          <a href="tax-audit.html">Tax Audit</a>
-          <a href="pvt-ltd-statutory-audit.html">Pvt Ltd statutory audit</a>
-          <a href="llp-statutory-audit.html">LLP statutory audit</a>
-          <a href="tax-audit-pvt-ltd-bundle.html">Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
-          <a href="tax-audit-llp-bundle.html">Tax Audit + LLP Statutory Audit. + ITR5</a>
+          <a href="itr-4-filing.html">ITR-4 Filing (Sugam)</a>
+          <a href="itr-5-6-filing.html">ITR-5 / ITR-6 Filing</a>
+          <a href="tax-audit.html">Tax Audit (Get Quote)</a>
+          <a href="pvt-ltd-statutory-audit.html">Pvt Ltd Audit (Get Quote)</a>
+          <a href="llp-statutory-audit.html">LLP Audit (Get Quote)</a>
         </nav>
       </div>
 
-      <!-- Business Registration & Changes -->
       <div>
-        <div class="footer-col-title">Business Setup &amp; Changes</div>
-        <nav class="footer-links-list" aria-label="Business setup and company changes">
-          <a href="private-limited-company-registration.html">Private Limited Company Registration</a>
+        <div class="footer-col-title">Business &amp; ROC</div>
+        <nav class="footer-links-list" aria-label="Business setup and ROC changes">
+          <a href="company-registration.html">Compare All Entities</a>
+          <a href="private-limited-company-registration.html">Private Limited Company</a>
           <a href="llp-registration.html">LLP Registration</a>
-          <a href="opc-registration.html">One Person Company (OPC) Registration</a>
-          <a href="partnership-firm-registration.html">Partnership Firm Registration</a>
-          <a href="proprietorship-registration.html">Proprietorship Setup</a>
-          <a href="director-change.html">Director Change – Appointment / Resignation / Replacement</a>
-          <a href="company-name-change.html">Company Name Change</a>
-          <a href="registered-office-change.html">Registered Office Change</a>
-          <a href="llp-partner-change.html">Appointment / Resignation of LLP Designated Partner</a>
-        </nav>
-      </div>
-
-      <!-- GST & Accounting -->
-      <div>
-        <div class="footer-col-title">GST &amp; Accounting</div>
-        <nav class="footer-links-list" aria-label="GST and accounting services">
-          <a href="gst-registration.html">GST Registration</a>
-          <a href="monthly-gst-return-filing.html">Monthly GST Return Filing</a>
-          <a href="quarterly-gst-return-filing.html">Quarterly GST Return Filing</a>
-          <a href="annual-gst-return-filing.html">Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
-          <a href="monthly-bookkeeping.html">Bookkeeping / Accounting – Monthly</a>
-          <a href="quarterly-bookkeeping.html">Bookkeeping / Accounting – Quarterly</a>
-          <a href="combined-monthly-package.html">Combined Monthly Package</a>
-          <a href="combined-quarterly-package.html">Combined Quarterly Package</a>
-          <a href="combined-annual-package.html">Combined Annual Package</a>
-        </nav>
-      </div>
-
-      <!-- Compliance, ID & Trademark -->
-      <div>
-        <div class="footer-col-title">Compliance &amp; Trademark</div>
-        <nav class="footer-links-list" aria-label="Compliance, ID and trademark links">
-          <a href="pvt-ltd-annual-compliance.html">Private Limited Company – ROC Annual Compliance</a>
+          <a href="opc-registration.html">One Person Company (OPC)</a>
+          <a href="partnership-firm-registration.html">Partnership Firm</a>
+          <a href="proprietorship-registration.html">Sole Proprietorship</a>
+          <a href="director-change.html">Director Change (Quote)</a>
+          <a href="company-name-change.html">Company Name Change (Quote)</a>
+          <a href="registered-office-change.html">Office Change (Quote)</a>
+          <a href="llp-partner-change.html">LLP Partner Change (Quote)</a>
+          <a href="pvt-ltd-annual-compliance.html">Pvt Ltd Annual Compliance</a>
           <a href="llp-annual-compliance.html">LLP Annual Compliance</a>
-          <a href="new-dsc.html">New DSC – Individual / Director</a>
-          <a href="dsc-renewal.html">DSC Renewal / Reissue</a>
-          <a href="din-application.html">DIN Application / Allotment</a>
-          <a href="trademark-search.html">Trademark Registration – Application Only</a>
-          <a href="trademark-search.html">Trademark Registration – Including Objection Reply &amp; Hearing</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">GST, Licenses &amp; IP</div>
+        <nav class="footer-links-list" aria-label="GST, accounting, licenses and trademark">
+          <a href="gst-registration.html">GST Registration</a>
+          <a href="monthly-gst-return-filing.html">Monthly GST Filing</a>
+          <a href="annual-gst-return-filing.html">Annual GST (GSTR-9/9C)</a>
+          <a href="monthly-bookkeeping.html">Monthly Bookkeeping</a>
+          <a href="combined-annual-package.html">Monthly Business Compliance</a>
           <a href="msme-registration.html">Udyam / MSME Registration</a>
-          <a href="startup-india-registration.html">Startup India Registration</a>
+          <a href="startup-india-registration.html">Startup India (DPIIT)</a>
+          <a href="fssai-registration.html">FSSAI Food License</a>
+          <a href="trademark-search.html">Live Trademark Search</a>
+          <a href="trademark-registration.html">Trademark Registration</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company &amp; Legal</div>
+        <nav class="footer-links-list" aria-label="Company information and legal policies">
+          <a href="about-us.html">About Us</a>
+          <a href="contact-us.html">Contact Us</a>
+          <a href="raise-a-request.html">Raise a Request</a>
+          <a href="free-consultation.html">Free Expert Call</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="new-dsc.html">New Class-3 DSC</a>
+          <a href="dsc-renewal.html">DSC Renewal</a>
+          <a href="din-application.html">DIN Application</a>
         </nav>
       </div>
 
     </div>
 
-    <!-- Legal Disclaimer -->
     <div class="footer-legal">
       <p>
-        Tax2Biz service fees cover the professional or platform services described for each package. Government fees, statutory payments, stamp duty, Digital Signature Certificate charges and other third-party expenses, where applicable, are charged separately at actuals unless explicitly stated otherwise. Applicable GST on Tax2Biz service fees is additional where required by law. Service availability, eligibility and deliverables depend on the selected service and the customer's circumstances.
+        Tax2Biz is an independent private technology and professional-services facilitation platform and is <strong>not a government website or statutory authority</strong>. Service fees cover the professional preparation, review and filing support described for each package. Official government fees, statutory challans, stamp duty, Digital Signature Certificate (DSC) tokens (unless stated included) and applicable GST are charged separately at actuals.
       </p>
       <p>
-        Tax, legal, audit, certification and other regulated services are performed or reviewed only by appropriately qualified and eligible professionals where required. Availability depends on the nature of the engagement and applicable law.
+        Regulated tax, audit, legal, secretarial and certification engagements are performed solely by appropriately qualified, practising Chartered Accountants (ICAI), Company Secretaries (ICSI) or Advocates where required by Indian law.
       </p>
     </div>
 
-    <!-- Bottom Bar -->
     <div class="footer-bottom">
       <span>&copy; 2026 Tax2Biz. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms</a>
-        <a href="#">Refund Policy</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms</a>
+        <a href="refund-policy.html">Refund Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
         <a href="https://trademarx.in/?utm_source=api&utm_medium=attribution&utm_content=55940401" rel="noopener" target="_blank">Trademark data powered by TradeMarx</a>
       </div>
     </div>
 
   </div>
 </footer>
-
 <script src="script.js"></script>
-<script src="t2b-validator.js?v=20261223l"></script>
-<script src="service-menu.js?v=20261223l"></script>
+<script src="t2b-validator.js?v=20261224a"></script>
+<script src="service-menu.js?v=20261224b"></script>
 <script>
-(function () {
+(function(){
   'use strict';
-  const V = window.T2BValidate;
-  let picked = { entity: 'pvt_ltd', label: 'Private Limited Company', price: '₹2,499' };
-  const note = document.getElementById('cr-picked-note');
-  const LABELS = {
-    pvt_ltd: 'Private Limited Company',
-    llp: 'Limited Liability Partnership (LLP)',
-    opc: 'One Person Company (OPC)',
-    partnership: 'Partnership Firm',
-    proprietorship: 'Sole Proprietorship'
-  };
-  document.querySelectorAll('.cr-pill').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.cr-pill').forEach(b => b.classList.remove('is-active'));
+  const V=window.T2BValidate;
+  let picked={entity:'pvt_ltd',label:'Private Limited Company',price:'₹2,499',time:'7–10 days',best:'VC funding, startups & ESOPs'};
+  const LABELS={pvt_ltd:'Private Limited Company',llp:'Limited Liability Partnership (LLP)',opc:'One Person Company (OPC)',partnership:'Partnership Firm',proprietorship:'Sole Proprietorship'};
+  const note=document.getElementById('cr-picked-note');
+  document.querySelectorAll('.cr-pill').forEach(btn=>{
+    btn.onclick=()=>{
+      document.querySelectorAll('.cr-pill').forEach(b=>b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      const ent = btn.getAttribute('data-entity');
-      picked = { entity: ent, label: LABELS[ent], price: btn.getAttribute('data-price') };
-      note.textContent = `Selected: ${picked.label} • From ${picked.price} + Govt fees`;
+      const e=btn.getAttribute('data-entity');
+      picked={entity:e,label:LABELS[e],price:btn.getAttribute('data-price'),time:btn.getAttribute('data-time'),best:btn.getAttribute('data-best')};
+      note.innerHTML=`${picked.label} &bull; From ${picked.price} + Govt fees &bull; ${picked.time}<br/><span style="font-weight:600;color:#1b4332;">Best for: ${picked.best}</span>`;
     };
   });
-  const fName = document.getElementById('cr-name');
-  const fEmail = document.getElementById('cr-email');
-  const fPhone = document.getElementById('cr-phone');
-  V.autoFormatPhone(fPhone);
-  [[fName,'name'],[fEmail,'email'],[fPhone,'phone']].forEach(([el, t]) => {
-    el.addEventListener('blur', () => V.setFieldError(el, V.check(t, el.value, true)));
-  });
-  document.getElementById('cr-form').addEventListener('submit', e => {
-    e.preventDefault();
-    let bad = null;
-    [[fName,'name'],[fEmail,'email'],[fPhone,'phone']].forEach(([el, t]) => {
-      const msg = V.check(t, el.value, true);
-      V.setFieldError(el, msg);
-      if (msg && !bad) bad = el;
-    });
-    if (bad) { bad.focus(); return; }
-    try {
-      localStorage.setItem('tax2biz_lead_session', JSON.stringify({
-        name: fName.value.trim(), email: fEmail.value.trim(), phone: V.extractPhone10(fPhone.value),
-        serviceType: picked.entity, service: picked.label
-      }));
-    } catch (err) {}
-    window.location.href = 'registration-details.html';
-  });
+  const fN=document.getElementById('hero-name'),fE=document.getElementById('hero-email'),fP=document.getElementById('hero-phone');
+  V.autoFormatPhone(fP);
+  [[fN,'name'],[fE,'email'],[fP,'phone']].forEach(([el,t])=>el.addEventListener('blur',()=>V.setFieldError(el,V.check(t,el.value,true))));
+  document.getElementById('cr-form').onsubmit=e=>{
+    e.preventDefault(); let bad=null;
+    [[fN,'name'],[fE,'email'],[fP,'phone']].forEach(([el,t])=>{const m=V.check(t,el.value,true);V.setFieldError(el,m);if(m&&!bad)bad=el;});
+    if(bad){bad.focus();return;}
+    try{localStorage.setItem('tax2biz_lead_session',JSON.stringify({name:fN.value.trim(),email:fE.value.trim(),phone:V.extractPhone10(fP.value),serviceType:picked.entity,service:picked.label}));}catch(x){}
+    window.location.href='registration-details.html';
+  };
 })();
 </script>
 </body>

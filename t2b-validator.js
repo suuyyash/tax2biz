@@ -59,7 +59,7 @@
     pan: function (val) {
       const s = cleanStr(val).toUpperCase();
       if (!s) return 'PAN card number is required.';
-      if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(s)) return 'Enter valid 10-character PAN (e.g. ABCDE1234F).';
+      if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(s)) return 'Enter valid 10-character PAN (e.g. ABCPK1234F).';
       if (!'PCHABGJLFT'.includes(s[3])) return 'Invalid PAN holder type (4th letter must be P, C, H, F, etc.).';
       return '';
     },

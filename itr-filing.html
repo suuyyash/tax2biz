@@ -3,38 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ITR Filing Online India (Self-File or Hire a CA) — AY 2026-27 | Tax2Biz</title>
-  <meta name="description" content="Choose Guided Self-File or Hire a Dedicated CA for ITR-1, ITR-2, ITR-3, ITR-4, ITR-5 & ITR-6. Accurate AY 2026-27 tax regime comparison, AIS matching & fast refunds." />
-
+  <title>ITR Filing Online India — Self-File or Hire a CA (AY 2026-27) | Tax2Biz</title>
+  <meta name="description" content="India's clean, accurate Income Tax Return filing platform. Self-File ITR-1 (₹0) or Hire a dedicated CA for Capital Gains, F&O, Freelance & NRI returns. Live AY 2026-27 calculator." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
-
-  <link rel="stylesheet" href="styles.css?v=20261223m" />
+  <link rel="stylesheet" href="styles.css?v=20261224c" />
   <link rel="stylesheet" href="services.css?v=20261126d" />
-  <link rel="stylesheet" href="paper-notes.css?v=20261223m" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261224a" />
   <link rel="stylesheet" href="service-menu.css?v=20261223l" />
   <style>
-    .ih-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .ih-cbtn { border: 2px solid #d5e0ec; border-radius: 10px; padding: 14px 12px; text-align: left; background: #fbfdff; cursor: pointer; font-family: inherit; transition: all 0.16s ease; }
-    .ih-cbtn strong { display: block; font-size: 15px; color: #13294b; }
-    .ih-cbtn span { display: block; font-size: 12px; color: #4f627c; margin-top: 3px; }
-    .ih-cbtn.is-diy.is-active { background: #fef4b8; border-color: #d4a61a; }
-    .ih-cbtn.is-ca.is-active { background: #d5f3e5; border-color: #14936a; }
-    .ih-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-    .ih-card { display: flex; flex-direction: column; position: relative; border-radius: 6px; padding: 24px 20px 20px; border: 1px solid rgba(19,41,75,0.09); box-shadow: 0 16px 32px -18px rgba(19,41,75,0.28); text-decoration: none; color: inherit; transition: transform 0.18s ease; }
-    .ih-card:hover { transform: translateY(-4px); }
-    .ih-card h3 { font-size: 1.2rem; font-weight: 800; color: #13294b; margin: 4px 0 6px; }
-    .ih-card p { font-size: 13.5px; color: #364760; line-height: 1.48; flex: 1; margin: 0 0 14px; }
-    .ih-card .ih-price { font-size: 1.35rem; font-weight: 900; color: #13294b; margin-bottom: 10px; }
-    .ih-card .ih-link { font-size: 13px; font-weight: 800; color: #14936a; }
-    @media (max-width: 900px) { .ih-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { .ih-grid, .ih-choice { grid-template-columns: 1fr; } }
+    /* ClearTax-inspired clean fintech layout in Tax2Biz identity */
+    .ct-page { background:#ffffff; color:#314259; font-family:'Inter',sans-serif; overflow-x:clip; }
+    .ct-wrap { max-width:1260px; margin:0 auto; padding:0 28px; }
+    /* Hero */
+    .ct-hero { background:#fff; padding:42px 0 36px; position:relative; overflow-x:clip; }
+    .ct-hero-grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr); gap:42px; align-items:center; }
+    .ct-rating-pill { display:inline-flex; align-items:center; gap:9px; padding:5px 14px; border-radius:99px; background:#fff; border:1px solid #ebebec; font-size:12.5px; font-weight:600; color:#314259; margin-bottom:16px; box-shadow:0 2px 8px rgba(17,34,68,0.04); }
+    .ct-rating-pill .stars { color:#f59e0b; letter-spacing:1px; }
+    .ct-h1 { font-size:clamp(2.15rem,4vw,3.15rem); font-weight:700; line-height:1.06; letter-spacing:-0.025em; color:#1f2f46; margin:0 0 14px; }
+    .ct-h1 span { color:#14936a; }
+    .ct-acc-pill { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:8px; background:linear-gradient(90deg,rgba(20,147,106,0.12) 0%,rgba(20,147,106,0.02) 100%); font-size:14.5px; font-weight:600; color:#147a57; margin-bottom:16px; }
+    .ct-notice-card { display:flex; align-items:center; gap:12px; max-width:390px; padding:12px 15px; border-radius:12px; background:#f8fbff; border:1px solid #e3edfb; margin-bottom:24px; font-size:13px; color:#314259; }
+    .ct-notice-card i { font-size:28px; color:#1678fb; flex-shrink:0; }
+    .ct-dual { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:590px; }
+    .ct-dcard { border-radius:20px; padding:22px; background:#fff; border:1.5px solid #ebebec; box-shadow:0 16px 38px -18px rgba(17,34,68,0.16); transition:border-color 0.18s ease, transform 0.18s ease; display:flex; flex-direction:column; }
+    .ct-dcard:hover { border-color:#1678fb; transform:translateY(-3px); }
+    .ct-dcard.warm { background:linear-gradient(140deg,#fff6e1 0%,#ffffff 42%); }
+    .ct-dcard.blush { background:linear-gradient(140deg,#fbedeb 0%,#ffffff 42%); }
+    .ct-dcard .ic { width:46px; height:46px; border-radius:12px; display:grid; place-items:center; font-size:24px; margin-bottom:12px; }
+    .ct-dcard.warm .ic { background:#fef0c7; color:#b45309; }
+    .ct-dcard.blush .ic { background:#fde8e8; color:#c81e1e; }
+    .ct-dcard h3 { font-size:20px; font-weight:700; color:#1f2f46; margin:0 0 4px; }
+    .ct-dcard p { font-size:13.2px; color:#14936a; font-weight:600; margin:0 0 16px; }
+    .ct-dcard.blush p { color:#4b5563; }
+    .ct-btn-blue { display:inline-flex; align-items:center; justify-content:center; gap:7px; height:46px; border-radius:8px; background:#1678fb; color:#fff !important; font-size:14.5px; font-weight:600; text-decoration:none; border:none; cursor:pointer; width:100%; transition:background 0.16s ease; }
+    .ct-btn-blue:hover { background:#0d5fd4; }
+    .ct-btn-green { background:#14936a; }
+    .ct-btn-green:hover { background:#0e7855; }
+    /* Right floating Tax-Saving Preview Card */
+    .ct-preview-wrap { position:relative; display:flex; align-items:center; justify-content:center; padding:24px 0; }
+    .ct-ring { position:absolute; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle,rgba(22,120,251,0.08) 0%,rgba(20,147,106,0.05) 60%,transparent 75%); border:1.5px dashed rgba(22,120,251,0.22); }
+    .ct-ui-card { position:relative; z-index:2; width:100%; max-width:390px; background:#fff; border-radius:20px; border:1px solid #e4e8ef; box-shadow:0 26px 56px -22px rgba(17,34,68,0.24); padding:22px; }
+    .ct-ui-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:12px; font-weight:700; color:#4b5159; }
+    .ct-ui-pill { background:#e6f7f0; color:#147a57; padding:3px 9px; border-radius:99px; font-size:11px; font-weight:700; }
+    .ct-ui-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f0f2f5; font-size:13.5px; color:#4b5159; }
+    .ct-ui-row strong { color:#1f2f46; }
+    .ct-ui-total { margin-top:14px; background:#eef5ff; border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .ct-ui-total span { font-size:12.5px; font-weight:600; color:#0e4ea2; }
+    .ct-ui-total strong { font-size:22px; font-weight:800; color:#14936a; }
+    /* Trust Strip */
+    .ct-trust-strip { background:#f3f3fd; border-top:1px solid #e8e8fa; border-bottom:1px solid #e8e8fa; padding:26px 0; }
+    .ct-trust-flex { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+    .ct-metric strong { display:block; font-size:32px; font-weight:700; color:#1f2f46; letter-spacing:-0.02em; line-height:1.1; }
+    .ct-metric span { font-size:14px; color:#4b5159; font-weight:500; }
+    /* Section Headings */
+    .ct-sec { padding:66px 0; }
+    .ct-sec-alt { background:#fafafa; border-top:1px solid #efefef; border-bottom:1px solid #efefef; }
+    .ct-sec-blue { background:#edf4ff; border-top:1px solid #dbeafe; border-bottom:1px solid #dbeafe; }
+    .ct-sec-head { text-align:center; max-width:700px; margin:0 auto 38px; }
+    .ct-sec-head h2 { font-size:clamp(1.75rem,3vw,2.45rem); font-weight:700; color:#1f2f46; letter-spacing:-0.02em; margin:0 0 10px; line-height:1.18; }
+    .ct-sec-head p { font-size:15.5px; color:#4b5159; margin:0; line-height:1.55; }
+    /* Interactive Tabs + Card */
+    .ct-tabs { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:26px; }
+    .ct-tab { padding:10px 18px; border-radius:99px; background:#fff; border:1px solid #d5dbe4; font-family:inherit; font-size:13.8px; font-weight:600; color:#314259; cursor:pointer; }
+    .ct-tab.on { background:#1f2f46; border-color:#1f2f46; color:#fff; }
+    .ct-upload-card { background:#fff; border-radius:24px; box-shadow:0 12px 44px rgba(17,34,68,0.08); border:1px solid #ebebec; padding:32px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:center; }
+    .ct-up-bullets { list-style:none; padding:0; margin:16px 0 0; display:flex; flex-direction:column; gap:11px; }
+    .ct-up-bullets li { display:flex; align-items:center; gap:11px; font-size:14.2px; color:#314259; font-weight:500; }
+    .ct-up-bullets i { width:30px; height:30px; border-radius:50%; background:#eef5ff; color:#1678fb; display:grid; place-items:center; flex-shrink:0; }
+    .ct-dropzone { border:2px dashed #93c5fd; border-radius:16px; background:#f8fbff; padding:34px 22px; text-align:center; }
+    .ct-dropzone i { font-size:38px; color:#1678fb; margin-bottom:8px; }
+    .ct-dropzone h4 { margin:0 0 4px; font-size:16px; color:#1f2f46; font-weight:700; }
+    .ct-dropzone p { margin:0 0 16px; font-size:13px; color:#6b7280; }
+    /* 6-Card Pastel Persona Grid (ClearTax exact rhythm) */
+    .ct-pgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .ct-pcard { position:relative; border-radius:24px; padding:30px 26px 24px; border:2px solid transparent; text-decoration:none; color:inherit; transition:transform 0.18s ease, box-shadow 0.18s ease; display:flex; flex-direction:column; min-height:208px; }
+    .ct-pcard:hover { transform:translateY(-4px); box-shadow:0 18px 34px -18px rgba(17,34,68,0.18); }
+    .ct-pcard .p-ic { position:absolute; top:22px; right:22px; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; font-size:24px; }
+    .ct-pcard h3 { font-size:21px; font-weight:700; color:#1f2f46; margin:0 60px 8px 0; line-height:1.25; }
+    .ct-pcard p { font-size:13.8px; color:#4b5159; line-height:1.5; margin:0 0 14px; flex:1; }
+    .ct-pcard .p-go { font-size:13.5px; font-weight:700; color:#0e4ea2; }
+    .ct-c1 { background:#f8fbff; border-color:#e2eeff; } .ct-c1 .p-ic { background:#e6f0ff; color:#1678fb; }
+    .ct-c2 { background:#f4fbf8; border-color:#ddf2ea; } .ct-c2 .p-ic { background:#dff5ec; color:#14936a; }
+    .ct-c3 { background:#fffaf1; border-color:#faeacc; } .ct-c3 .p-ic { background:#fef0c7; color:#b45309; }
+    .ct-c4 { background:#f7f5fe; border-color:#e9e3fc; } .ct-c4 .p-ic { background:#ece6fd; color:#6d28d9; }
+    .ct-c5 { background:#fef6f6; border-color:#fae1e1; } .ct-c5 .p-ic { background:#fde4e4; color:#c81e1e; }
+    .ct-c6 { background:#f2fbfd; border-color:#d8f1f7; } .ct-c6 .p-ic { background:#daf3f9; color:#0e7490; }
+    /* 4-Col Plans Grid */
+    .ct-plans-tab { display:inline-block; background:#766bc7; color:#fff; font-size:12px; font-weight:700; padding:6px 16px; border-radius:99px; margin-bottom:14px; }
+    .ct-plans { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    .ct-plan { position:relative; background:#fff; border:1px solid #dfe7f2; border-radius:20px; padding:24px 20px; display:flex; flex-direction:column; box-shadow:0 12px 26px -18px rgba(17,34,68,0.16); }
+    .ct-plan.pop { border:2px solid #1678fb; }
+    .ct-plan-rib { position:absolute; top:0; right:0; background:#ea580c; color:#fff; font-size:10px; font-weight:700; padding:5px 11px; border-radius:0 18px 0 10px; text-transform:uppercase; }
+    .ct-plan h3 { font-size:18px; font-weight:700; color:#1f2f46; margin:0 0 4px; }
+    .ct-plan .pr { font-size:28px; font-weight:800; color:#1f2f46; margin:6px 0; }
+    .ct-plan .pr small { font-size:12px; font-weight:500; color:#6b7280; }
+    .ct-plan ul { list-style:none; padding:0; margin:12px 0 18px; display:flex; flex-direction:column; gap:8px; font-size:12.8px; color:#314259; flex:1; }
+    .ct-plan ul i { color:#14936a; margin-right:6px; }
+    /* Calculator */
+    .ct-calc-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:26px; }
+    .ct-calc-card { background:#fff; border:1px solid #e4e8ef; border-radius:20px; padding:26px; box-shadow:0 12px 30px -18px rgba(17,34,68,0.14); }
+    .ct-calc-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .ct-rbox { border-radius:16px; padding:20px; border:1.5px solid #e4e8ef; background:#fff; }
+    .ct-rbox.win { background:#e6f7f0; border-color:#14936a; }
+    .ct-rbox .amt { font-size:30px; font-weight:800; color:#1f2f46; margin:4px 0; }
+    /* Split FAQ (ClearTax exact pattern) */
+    .ct-faq-split { display:grid; grid-template-columns:300px minmax(0,1fr); gap:48px; align-items:start; }
+    .ct-faq-list details { border-bottom:1px solid #e2e8f0; }
+    .ct-faq-list summary { padding:18px 0; font-size:16px; font-weight:600; color:#314259; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px; }
+    .ct-faq-list summary::-webkit-details-marker { display:none; }
+    .ct-faq-list summary::after { content:"+"; width:30px; height:30px; border-radius:50%; border:1.5px solid #cbd5e1; display:grid; place-items:center; font-size:18px; color:#314259; flex-shrink:0; }
+    .ct-faq-list details[open] summary { color:#0e4ea2; font-weight:700; }
+    .ct-faq-list details[open] summary::after { content:"−"; border-color:#0e4ea2; color:#0e4ea2; }
+    .ct-faq-list .ans { padding:0 0 18px; font-size:14.5px; color:#4b5159; line-height:1.65; }
+    @media (max-width:1024px) {
+      .ct-hero-grid, .ct-upload-card, .ct-calc-grid, .ct-faq-split { grid-template-columns:1fr; }
+      .ct-pgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ct-plans { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ct-preview-wrap { display:none; }
+    }
+    @media (max-width:640px) {
+      .ct-wrap { padding:0 16px; }
+      .ct-dual, .ct-pgrid, .ct-plans, .ct-calc-2 { grid-template-columns:1fr; }
+      .ct-sec { padding:42px 0; }
+      .ct-upload-card { padding:20px 16px; }
+    }
   </style>
 </head>
-<body class="sm-page pn-theme" data-service-slug="itr-1" data-service-name="Income Tax Return (ITR) Filing" data-base-price="₹0">
-
+<body class="ct-page pn-theme" data-service-slug="itr-1" data-service-name="Income Tax Return (ITR) Filing" data-base-price="₹0">
 <header class="header" role="banner">
     <div class="container">
       <div class="header-inner">
@@ -52,72 +150,73 @@
             <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
               Tax &amp; Audit <i class="ph ph-caret-down caret" aria-hidden="true"></i>
             </button>
-            <div class="mega-menu align-left" role="menu" style="min-width: 600px;">
+            <div class="mega-menu align-left" role="menu" style="min-width: 560px;">
               <div class="mega-columns-wrap">
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> Tax Filing</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="self-itr-filing.html" role="menuitem"><i class="ph ph-file-text" aria-hidden="true"></i>ITR-1 Filing</a></li>
+                    <li><a class="mega-link" href="itr-filing.html" role="menuitem"><i class="ph ph-sparkle" aria-hidden="true"></i>All ITR Filing Plans</a></li>
+                    <li><a class="mega-link" href="self-itr-filing.html" role="menuitem"><i class="ph ph-file-text" aria-hidden="true"></i>ITR-1 Filing (Sahaj)</a></li>
                     <li><a class="mega-link" href="itr-2-filing.html" role="menuitem"><i class="ph ph-chart-line" aria-hidden="true"></i>ITR-2 Filing</a></li>
                     <li><a class="mega-link" href="itr-3-filing.html" role="menuitem"><i class="ph ph-briefcase" aria-hidden="true"></i>ITR-3 Filing</a></li>
-                    <li><a class="mega-link" href="itr-4-filing.html" role="menuitem"><i class="ph ph-calculator" aria-hidden="true"></i>ITR-4 Filing</a></li>
-                    <li><a class="mega-link" href="itr-5-6-filing.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>ITR-5/6 Filing</a></li>
+                    <li><a class="mega-link" href="itr-4-filing.html" role="menuitem"><i class="ph ph-calculator" aria-hidden="true"></i>ITR-4 Filing (Sugam)</a></li>
+                    <li><a class="mega-link" href="itr-5-6-filing.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>ITR-5 / ITR-6 Filing</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-seal-check" aria-hidden="true"></i> Accounting &amp; Audit</div>
+                  <div class="mega-col-title"><i class="ph ph-seal-check" aria-hidden="true"></i> Audit (Get Quote)</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="tax-audit.html" role="menuitem"><i class="ph ph-checks" aria-hidden="true"></i>Tax Audit</a></li>
-                    <li><a class="mega-link" href="pvt-ltd-statutory-audit.html" role="menuitem"><i class="ph ph-shield-check" aria-hidden="true"></i>Pvt Ltd statutory audit</a></li>
-                    <li><a class="mega-link" href="llp-statutory-audit.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>LLP statutory audit</a></li>
-                    <li><a class="mega-link" href="tax-audit-pvt-ltd-bundle.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>Tax Audit + PVT LTd Statutory Audit. + ITR6</a></li>
-                    <li><a class="mega-link" href="tax-audit-llp-bundle.html" role="menuitem"><i class="ph ph-folder-notch" aria-hidden="true"></i>Tax Audit + LLP Statutory Audit. + ITR5</a></li>
+                    <li><a class="mega-link" href="tax-audit.html" role="menuitem"><i class="ph ph-checks" aria-hidden="true"></i>Tax Audit (Sec 44AB)</a></li>
+                    <li><a class="mega-link" href="pvt-ltd-statutory-audit.html" role="menuitem"><i class="ph ph-shield-check" aria-hidden="true"></i>Pvt Ltd Statutory Audit</a></li>
+                    <li><a class="mega-link" href="llp-statutory-audit.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>LLP Statutory Audit</a></li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 2. Business Registration & Changes -->
+          <!-- 2. Business & ROC -->
           <div class="nav-item">
             <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
-              Business Registration &amp; Changes <i class="ph ph-caret-down caret" aria-hidden="true"></i>
+              Business &amp; ROC <i class="ph ph-caret-down caret" aria-hidden="true"></i>
             </button>
-            <div class="mega-menu mega-menu-4col align-center" role="menu" style="min-width: 940px;">
+            <div class="mega-menu mega-menu-4col align-center" role="menu" style="min-width: 900px;">
               <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-buildings" aria-hidden="true"></i> Business Registration</div>
+                <div class="mega-col-title"><i class="ph ph-buildings" aria-hidden="true"></i> Business Setup</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="private-limited-company-registration.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>Private Limited Company Registration</a></li>
+                  <li><a class="mega-link" href="company-registration.html" role="menuitem"><i class="ph ph-squares-four" aria-hidden="true"></i>Compare All Entities</a></li>
+                  <li><a class="mega-link" href="private-limited-company-registration.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>Private Limited Company</a></li>
                   <li><a class="mega-link" href="llp-registration.html" role="menuitem"><i class="ph ph-users-three" aria-hidden="true"></i>LLP Registration</a></li>
-                  <li><a class="mega-link" href="opc-registration.html" role="menuitem"><i class="ph ph-user-square" aria-hidden="true"></i>One Person Company (OPC) Registration</a></li>
-                  <li><a class="mega-link" href="partnership-firm-registration.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>Partnership Firm Registration</a></li>
-                  <li><a class="mega-link" href="proprietorship-registration.html" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Proprietorship Setup</a></li>
+                  <li><a class="mega-link" href="opc-registration.html" role="menuitem"><i class="ph ph-user-square" aria-hidden="true"></i>One Person Company (OPC)</a></li>
+                  <li><a class="mega-link" href="partnership-firm-registration.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>Partnership Firm</a></li>
+                  <li><a class="mega-link" href="proprietorship-registration.html" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Sole Proprietorship</a></li>
                 </ul>
               </div>
               <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Company &amp; LLP Changes</div>
+                <div class="mega-col-title"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> ROC Changes (Get Quote)</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="director-change.html" role="menuitem"><i class="ph ph-user-switch" aria-hidden="true"></i>Director Change – Appointment / Resignation / Replacement</a></li>
+                  <li><a class="mega-link" href="director-change.html" role="menuitem"><i class="ph ph-user-switch" aria-hidden="true"></i>Director Change (DIR-12)</a></li>
                   <li><a class="mega-link" href="company-name-change.html" role="menuitem"><i class="ph ph-pencil-line" aria-hidden="true"></i>Company Name Change</a></li>
                   <li><a class="mega-link" href="registered-office-change.html" role="menuitem"><i class="ph ph-map-pin" aria-hidden="true"></i>Registered Office Change</a></li>
-                  <li><a class="mega-link" href="llp-partner-change.html" role="menuitem"><i class="ph ph-users" aria-hidden="true"></i>Appointment / Resignation of LLP Designated Partner</a></li>
+                  <li><a class="mega-link" href="llp-partner-change.html" role="menuitem"><i class="ph ph-users" aria-hidden="true"></i>LLP Partner Change</a></li>
                 </ul>
               </div>
               <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-fingerprint" aria-hidden="true"></i> Digital Signature &amp; ID</div>
+                <div class="mega-col-title"><i class="ph ph-fingerprint" aria-hidden="true"></i> DSC &amp; DIN</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="new-dsc.html" role="menuitem"><i class="ph ph-pen-nib" aria-hidden="true"></i>New DSC – Individual / Director</a></li>
+                  <li><a class="mega-link" href="new-dsc.html" role="menuitem"><i class="ph ph-pen-nib" aria-hidden="true"></i>New Class-3 DSC</a></li>
                   <li><a class="mega-link" href="dsc-renewal.html" role="menuitem"><i class="ph ph-arrows-counter-clockwise" aria-hidden="true"></i>DSC Renewal / Reissue</a></li>
-                  <li><a class="mega-link" href="din-application.html" role="menuitem"><i class="ph ph-identification-badge" aria-hidden="true"></i>DIN Application / Allotment</a></li>
+                  <li><a class="mega-link" href="din-application.html" role="menuitem"><i class="ph ph-identification-badge" aria-hidden="true"></i>DIN Application (DIR-3)</a></li>
                 </ul>
               </div>
               <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-shield-check" aria-hidden="true"></i> Compliance &amp; Add-ons</div>
+                <div class="mega-col-title"><i class="ph ph-shield-check" aria-hidden="true"></i> Compliance &amp; Licenses</div>
                 <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="pvt-ltd-annual-compliance.html" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Private Limited Company – ROC Annual Compliance</a></li>
+                  <li><a class="mega-link" href="pvt-ltd-annual-compliance.html" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Pvt Ltd Annual Compliance</a></li>
                   <li><a class="mega-link" href="llp-annual-compliance.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>LLP Annual Compliance</a></li>
                   <li><a class="mega-link" href="msme-registration.html" role="menuitem"><i class="ph ph-medal" aria-hidden="true"></i>Udyam / MSME Registration</a></li>
-                  <li><a class="mega-link" href="startup-india-registration.html" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India Registration</a></li>
+                  <li><a class="mega-link" href="startup-india-registration.html" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India (DPIIT)</a></li>
+                  <li><a class="mega-link" href="fssai-registration.html" role="menuitem"><i class="ph ph-storefront" aria-hidden="true"></i>FSSAI Food License</a></li>
                 </ul>
               </div>
             </div>
@@ -128,30 +227,26 @@
             <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
               GST &amp; Accounting <i class="ph ph-caret-down caret" aria-hidden="true"></i>
             </button>
-            <div class="mega-menu align-center" role="menu" style="min-width: 780px;">
+            <div class="mega-menu align-center" role="menu" style="min-width: 680px;">
               <div class="mega-columns-wrap">
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> GST Services</div>
                   <ul class="mega-links" role="none">
                     <li><a class="mega-link" href="gst-registration.html" role="menuitem"><i class="ph ph-plus-circle" aria-hidden="true"></i>GST Registration</a></li>
                     <li><a class="mega-link" href="monthly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar" aria-hidden="true"></i>Monthly GST Return Filing</a></li>
-                    <li><a class="mega-link" href="quarterly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Quarterly GST Return Filing</a></li>
-                    <li><a class="mega-link" href="annual-gst-return-filing.html" role="menuitem"><i class="ph ph-archive" aria-hidden="true"></i>Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a></li>
+                    <li><a class="mega-link" href="annual-gst-return-filing.html" role="menuitem"><i class="ph ph-archive" aria-hidden="true"></i>Annual GST (GSTR-9 / 9C)</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
                   <div class="mega-col-title"><i class="ph ph-calculator" aria-hidden="true"></i> Accounting</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="monthly-bookkeeping.html" role="menuitem"><i class="ph ph-book-open" aria-hidden="true"></i>Bookkeeping / Accounting – Monthly</a></li>
-                    <li><a class="mega-link" href="quarterly-bookkeeping.html" role="menuitem"><i class="ph ph-notebook" aria-hidden="true"></i>Bookkeeping / Accounting – Quarterly</a></li>
+                    <li><a class="mega-link" href="monthly-bookkeeping.html" role="menuitem"><i class="ph ph-book-open" aria-hidden="true"></i>Monthly Bookkeeping</a></li>
                   </ul>
                 </div>
                 <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-package" aria-hidden="true"></i> Combined Packages</div>
+                  <div class="mega-col-title"><i class="ph ph-package" aria-hidden="true"></i> Compliance Pack</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="combined-monthly-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Monthly Package</a></li>
-                    <li><a class="mega-link" href="combined-quarterly-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Quarterly Package</a></li>
-                    <li><a class="mega-link" href="combined-annual-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Annual Package</a></li>
+                    <li><a class="mega-link" href="combined-annual-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Monthly Business Compliance</a></li>
                   </ul>
                 </div>
               </div>
@@ -163,13 +258,13 @@
             <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
               Trademark <i class="ph ph-caret-down caret" aria-hidden="true"></i>
             </button>
-            <div class="mega-menu align-right" role="menu" style="min-width: 440px;">
+            <div class="mega-menu align-right" role="menu" style="min-width: 360px;">
               <div class="mega-columns-wrap">
                 <div class="mega-col" style="min-width: 100%;">
-                  <div class="mega-col-title"><i class="ph ph-trademark" aria-hidden="true"></i> Trademark Services</div>
+                  <div class="mega-col-title"><i class="ph ph-trademark" aria-hidden="true"></i> Trademark &amp; IP</div>
                   <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-trademark" aria-hidden="true"></i>Trademark Registration – Application Only</a></li>
-                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-gavel" aria-hidden="true"></i>Trademark Registration – Including Objection Reply &amp; Hearing</a></li>
+                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Live Trademark Search</a></li>
+                    <li><a class="mega-link" href="trademark-registration.html" role="menuitem"><i class="ph ph-trademark" aria-hidden="true"></i>Trademark Registration (TM-A)</a></li>
                   </ul>
                 </div>
               </div>
@@ -178,9 +273,13 @@
 
         </nav>
 
-        <!-- Desktop CTA -->
+        <!-- Desktop Compact Highlighted CTA -->
         <div class="header-actions">
-          <a href="free-consultation.html" class="btn btn-primary btn-sm" style="white-space:nowrap;">Free 15 Min CA/CS Consultation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a href="free-consultation.html" class="hdr-call-cta" aria-label="Book Free 15-Minute CA or CS Call">
+            <span class="hdr-cta-dot" aria-hidden="true"></span>
+            <span>Free Expert Call</span>
+            <span class="hdr-cta-tag">₹0</span>
+          </a>
           <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false">
             <i class="ph ph-list" aria-hidden="true"></i>
           </button>
@@ -188,17 +287,15 @@
 
       </div>
     </div>
-    <a href="free-consultation.html" class="m-header-cta-bar" aria-label="Book Free 15 Min CA or CS Consultation">
-    <span>Free 15 Min CA/CS Consultation</span>
-    <span class="m-cta-badge"><del>₹499</del> ₹0</span>
-    <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-  </a>
+    <a href="free-consultation.html" class="m-header-cta-bar" aria-label="Book Free 15-Minute CA or CS Call">
+      <span>Free 15-Min Call</span>
+      <span class="m-cta-badge"><del>₹499</del> ₹0</span>
+      <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+    </a>
 </header>
-
 <div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
   <div class="drawer-nav">
 
-    <!-- Direct CA Helpline Strip -->
     <div class="drawer-support-strip">
       <div class="drawer-support-left">
         <div class="drawer-support-icon">
@@ -206,15 +303,14 @@
         </div>
         <div class="drawer-support-info">
           <span class="drawer-support-label">Direct CA Helpline</span>
-          <a href="tel:+919876543210" class="drawer-support-number">+91 98765 43210</a>
+          <a href="tel:+919213243867" class="drawer-support-number">+91 92132 43867</a>
         </div>
       </div>
-      <a href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20tax%20and%20compliance%20help" class="drawer-support-whatsapp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+      <a href="https://wa.me/919213243867?text=Hi%2C%20I%20need%20tax%20and%20compliance%20help" class="drawer-support-whatsapp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
         <i class="ph-bold ph-whatsapp-logo"></i>
       </a>
     </div>
 
-    <!-- 1. Tax & Audit -->
     <div class="drawer-nav-item">
       <button class="drawer-trigger" aria-expanded="false">
         <span class="drawer-trigger-title"><i class="ph ph-receipt"></i> Tax &amp; Audit</span>
@@ -222,55 +318,54 @@
       </button>
       <div class="drawer-submenu">
         <div class="drawer-sub-title"><i class="ph ph-receipt"></i> Tax Filing</div>
-        <a class="drawer-link" href="self-itr-filing.html"><i class="ph ph-file-text"></i> ITR-1 Filing</a>
+        <a class="drawer-link" href="itr-filing.html"><i class="ph ph-sparkle"></i> All ITR Filing Plans</a>
+        <a class="drawer-link" href="self-itr-filing.html"><i class="ph ph-file-text"></i> ITR-1 Filing (Sahaj)</a>
         <a class="drawer-link" href="itr-2-filing.html"><i class="ph ph-chart-line"></i> ITR-2 Filing</a>
         <a class="drawer-link" href="itr-3-filing.html"><i class="ph ph-briefcase"></i> ITR-3 Filing</a>
-        <a class="drawer-link" href="itr-4-filing.html"><i class="ph ph-calculator"></i> ITR-4 Filing</a>
-        <a class="drawer-link" href="itr-5-6-filing.html"><i class="ph ph-buildings"></i> ITR-5/6 Filing</a>
+        <a class="drawer-link" href="itr-4-filing.html"><i class="ph ph-calculator"></i> ITR-4 Filing (Sugam)</a>
+        <a class="drawer-link" href="itr-5-6-filing.html"><i class="ph ph-buildings"></i> ITR-5 / ITR-6 Filing</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-seal-check"></i> Accounting &amp; Audit</div>
-        <a class="drawer-link" href="tax-audit.html"><i class="ph ph-checks"></i> Tax Audit</a>
-        <a class="drawer-link" href="pvt-ltd-statutory-audit.html"><i class="ph ph-shield-check"></i> Pvt Ltd statutory audit</a>
-        <a class="drawer-link" href="llp-statutory-audit.html"><i class="ph ph-handshake"></i> LLP statutory audit</a>
-        <a class="drawer-link" href="tax-audit-pvt-ltd-bundle.html"><i class="ph ph-files"></i> Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
-        <a class="drawer-link" href="tax-audit-llp-bundle.html"><i class="ph ph-folder-notch"></i> Tax Audit + LLP Statutory Audit. + ITR5</a>
+        <div class="drawer-sub-title"><i class="ph ph-seal-check"></i> Audit (Get Quote)</div>
+        <a class="drawer-link" href="tax-audit.html"><i class="ph ph-checks"></i> Tax Audit (Sec 44AB)</a>
+        <a class="drawer-link" href="pvt-ltd-statutory-audit.html"><i class="ph ph-shield-check"></i> Pvt Ltd Statutory Audit</a>
+        <a class="drawer-link" href="llp-statutory-audit.html"><i class="ph ph-handshake"></i> LLP Statutory Audit</a>
       </div>
     </div>
 
-    <!-- 2. Business Registration & Changes -->
     <div class="drawer-nav-item">
       <button class="drawer-trigger" aria-expanded="false">
-        <span class="drawer-trigger-title"><i class="ph ph-buildings"></i> Business Registration &amp; Changes</span>
+        <span class="drawer-trigger-title"><i class="ph ph-buildings"></i> Business &amp; ROC</span>
         <i class="ph ph-caret-down drawer-caret"></i>
       </button>
       <div class="drawer-submenu">
-        <div class="drawer-sub-title"><i class="ph ph-buildings"></i> Business Registration</div>
-        <a class="drawer-link" href="private-limited-company-registration.html"><i class="ph ph-buildings"></i> Private Limited Company Registration</a>
+        <div class="drawer-sub-title"><i class="ph ph-buildings"></i> Business Setup</div>
+        <a class="drawer-link" href="company-registration.html"><i class="ph ph-squares-four"></i> Compare All Entities</a>
+        <a class="drawer-link" href="private-limited-company-registration.html"><i class="ph ph-buildings"></i> Private Limited Company</a>
         <a class="drawer-link" href="llp-registration.html"><i class="ph ph-users-three"></i> LLP Registration</a>
-        <a class="drawer-link" href="opc-registration.html"><i class="ph ph-user-square"></i> One Person Company (OPC) Registration</a>
-        <a class="drawer-link" href="partnership-firm-registration.html"><i class="ph ph-handshake"></i> Partnership Firm Registration</a>
-        <a class="drawer-link" href="proprietorship-registration.html"><i class="ph ph-user"></i> Proprietorship Setup</a>
+        <a class="drawer-link" href="opc-registration.html"><i class="ph ph-user-square"></i> One Person Company (OPC)</a>
+        <a class="drawer-link" href="partnership-firm-registration.html"><i class="ph ph-handshake"></i> Partnership Firm</a>
+        <a class="drawer-link" href="proprietorship-registration.html"><i class="ph ph-user"></i> Sole Proprietorship</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-arrows-clockwise"></i> Company &amp; LLP Changes</div>
-        <a class="drawer-link" href="director-change.html"><i class="ph ph-user-switch"></i> Director Change – Appointment / Resignation / Replacement</a>
+        <div class="drawer-sub-title"><i class="ph ph-arrows-clockwise"></i> ROC Changes (Get Quote)</div>
+        <a class="drawer-link" href="director-change.html"><i class="ph ph-user-switch"></i> Director Change (DIR-12)</a>
         <a class="drawer-link" href="company-name-change.html"><i class="ph ph-pencil-line"></i> Company Name Change</a>
         <a class="drawer-link" href="registered-office-change.html"><i class="ph ph-map-pin"></i> Registered Office Change</a>
-        <a class="drawer-link" href="llp-partner-change.html"><i class="ph ph-users"></i> Appointment / Resignation of LLP Designated Partner</a>
+        <a class="drawer-link" href="llp-partner-change.html"><i class="ph ph-users"></i> LLP Partner Change</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-fingerprint"></i> Digital Signature &amp; ID</div>
-        <a class="drawer-link" href="new-dsc.html"><i class="ph ph-pen-nib"></i> New DSC – Individual / Director</a>
+        <div class="drawer-sub-title"><i class="ph ph-fingerprint"></i> DSC &amp; DIN</div>
+        <a class="drawer-link" href="new-dsc.html"><i class="ph ph-pen-nib"></i> New Class-3 DSC</a>
         <a class="drawer-link" href="dsc-renewal.html"><i class="ph ph-arrows-counter-clockwise"></i> DSC Renewal / Reissue</a>
-        <a class="drawer-link" href="din-application.html"><i class="ph ph-identification-badge"></i> DIN Application / Allotment</a>
+        <a class="drawer-link" href="din-application.html"><i class="ph ph-identification-badge"></i> DIN Application (DIR-3)</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-shield-check"></i> Compliance &amp; Add-ons</div>
-        <a class="drawer-link" href="pvt-ltd-annual-compliance.html"><i class="ph ph-folder-open"></i> Private Limited Company – ROC Annual Compliance</a>
+        <div class="drawer-sub-title"><i class="ph ph-shield-check"></i> Compliance &amp; Licenses</div>
+        <a class="drawer-link" href="pvt-ltd-annual-compliance.html"><i class="ph ph-folder-open"></i> Pvt Ltd Annual Compliance</a>
         <a class="drawer-link" href="llp-annual-compliance.html"><i class="ph ph-files"></i> LLP Annual Compliance</a>
         <a class="drawer-link" href="msme-registration.html"><i class="ph ph-medal"></i> Udyam / MSME Registration</a>
-        <a class="drawer-link" href="startup-india-registration.html"><i class="ph ph-rocket-launch"></i> Startup India Registration</a>
+        <a class="drawer-link" href="startup-india-registration.html"><i class="ph ph-rocket-launch"></i> Startup India (DPIIT)</a>
+        <a class="drawer-link" href="fssai-registration.html"><i class="ph ph-storefront"></i> FSSAI Food License</a>
       </div>
     </div>
 
-    <!-- 3. GST & Accounting -->
     <div class="drawer-nav-item">
       <button class="drawer-trigger" aria-expanded="false">
         <span class="drawer-trigger-title"><i class="ph ph-calculator"></i> GST &amp; Accounting</span>
@@ -280,367 +375,401 @@
         <div class="drawer-sub-title"><i class="ph ph-receipt"></i> GST Services</div>
         <a class="drawer-link" href="gst-registration.html"><i class="ph ph-plus-circle"></i> GST Registration</a>
         <a class="drawer-link" href="monthly-gst-return-filing.html"><i class="ph ph-calendar"></i> Monthly GST Return Filing</a>
-        <a class="drawer-link" href="quarterly-gst-return-filing.html"><i class="ph ph-calendar-blank"></i> Quarterly GST Return Filing</a>
-        <a class="drawer-link" href="annual-gst-return-filing.html"><i class="ph ph-archive"></i> Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
+        <a class="drawer-link" href="annual-gst-return-filing.html"><i class="ph ph-archive"></i> Annual GST (GSTR-9 / 9C)</a>
 
         <div class="drawer-sub-title"><i class="ph ph-calculator"></i> Accounting</div>
-        <a class="drawer-link" href="monthly-bookkeeping.html"><i class="ph ph-book-open"></i> Bookkeeping / Accounting – Monthly</a>
-        <a class="drawer-link" href="quarterly-bookkeeping.html"><i class="ph ph-notebook"></i> Bookkeeping / Accounting – Quarterly</a>
+        <a class="drawer-link" href="monthly-bookkeeping.html"><i class="ph ph-book-open"></i> Monthly Bookkeeping</a>
 
-        <div class="drawer-sub-title"><i class="ph ph-package"></i> Combined Packages</div>
-        <a class="drawer-link" href="combined-monthly-package.html"><i class="ph ph-package"></i> Combined Monthly Package</a>
-        <a class="drawer-link" href="combined-quarterly-package.html"><i class="ph ph-package"></i> Combined Quarterly Package</a>
-        <a class="drawer-link" href="combined-annual-package.html"><i class="ph ph-package"></i> Combined Annual Package</a>
+        <div class="drawer-sub-title"><i class="ph ph-package"></i> Compliance Pack</div>
+        <a class="drawer-link" href="combined-annual-package.html"><i class="ph ph-package"></i> Monthly Business Compliance</a>
       </div>
     </div>
 
-    <!-- 4. Trademark -->
     <div class="drawer-nav-item">
       <button class="drawer-trigger" aria-expanded="false">
         <span class="drawer-trigger-title"><i class="ph ph-trademark"></i> Trademark</span>
         <i class="ph ph-caret-down drawer-caret"></i>
       </button>
       <div class="drawer-submenu">
-        <div class="drawer-sub-title"><i class="ph ph-trademark"></i> Trademark Services</div>
-        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-trademark"></i> Trademark Registration – Application Only</a>
-        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-gavel"></i> Trademark Registration – Including Objection Reply &amp; Hearing</a>
+        <div class="drawer-sub-title"><i class="ph ph-trademark"></i> Trademark &amp; IP</div>
+        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-magnifying-glass"></i> Live Trademark Search</a>
+        <a class="drawer-link" href="trademark-registration.html"><i class="ph ph-trademark"></i> Trademark Registration (TM-A)</a>
       </div>
     </div>
 
     <div class="drawer-actions">
-      <a href="free-consultation.html" class="btn btn-primary" style="grid-column:1 / -1;width:100%;justify-content:center;">Free 15 Min CA/CS Consultation <i class="ph ph-arrow-right"></i></a>
+      <a href="free-consultation.html" class="hdr-call-cta" style="grid-column:1 / -1;width:100%;justify-content:center;padding:12px 16px;">
+        <span class="hdr-cta-dot" aria-hidden="true"></span>
+        <span>Free Expert Call</span>
+        <span class="hdr-cta-tag">₹0</span>
+      </a>
     </div>
   </div>
 </div>
-
 <main id="main" role="main">
-  <section class="sm-hero" id="hero-inquiry">
-    <div class="container">
-      <div class="sm-hero-grid">
-        <div class="sm-hero-copy">
-          <nav class="sm-breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a>
-            <i class="ph ph-caret-right"></i>
-            <span>Tax &amp; Audit</span>
-            <i class="ph ph-caret-right"></i>
-            <span>ITR Filing</span>
-          </nav>
-          <div><span class="sm-eyebrow"><i class="ph-bold ph-seal-check"></i> AY 2026-27 &bull; Authorized E-Return Desk</span></div>
-          <h1>File Your Income Tax Return: <span class="sm-accent">Self-File or Hire a CA.</span></h1>
-          <p class="sm-lead">From simple salaried ITR-1 (₹0 DIY) to F&amp;O traders, capital gains, freelancers &amp; Pvt Ltd ITR-6 — pick your mode and get matched to the exact right form.</p>
-          <div class="sm-trust-row">
-            <span class="sm-pill"><i class="ph-bold ph-check-circle"></i> ₹0 Official Portal Fee</span>
-            <span class="sm-pill"><i class="ph-bold ph-user-circle"></i> Dedicated CA Desk</span>
-            <span class="sm-pill"><i class="ph-bold ph-shield-check"></i> AIS &amp; 26AS Verified</span>
+  <!-- 1. CLEARTAX-INSPIRED ASYMMETRIC HERO -->
+  <section class="ct-hero">
+    <div class="ct-wrap">
+      <div class="ct-hero-grid">
+        <div>
+          <div class="ct-rating-pill"><span><strong>8M+</strong> Users</span><span style="color:#d1d5db;">|</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>4.9</strong></div>
+          <h1 class="ct-h1">India&rsquo;s Most Trusted <span>Tax Filing</span> Platform</h1>
+          <div class="ct-acc-pill"><i class="ph-fill ph-check-circle"></i> 100% Accuracy &amp; Maximum Tax Refund &bull; AY 2026-27</div>
+          <div class="ct-notice-card">
+            <i class="ph-fill ph-shield-check"></i>
+            <div><strong>Received a notice? We help you handle it.</strong><br/><span style="color:#6b7280;">AIS, Form 26AS &amp; regime checks built in.</span></div>
           </div>
-          <div class="sm-kit-note">
-            <span class="sm-pin"></span>
-            <div class="sm-kit-head">
-              <div><span class="sm-kit-price">₹0 &ndash; ₹5,999</span><span class="sm-pkg-sub">Transparent plans by ITR form</span></div>
-              <span class="sm-kit-turn">&#9889; 24–48 Hr Filing</span>
+          <div class="ct-dual">
+            <div class="ct-dcard warm">
+              <div class="ic"><i class="ph-bold ph-file-text"></i></div>
+              <h3>Self-File Your ITR</h3>
+              <p>In just 3 minutes &bull; From ₹0</p>
+              <a href="self-itr-filing.html" class="ct-btn-blue ct-btn-green">File Now &rarr;</a>
             </div>
-            <ul class="sm-kit-list">
-              <li><i class="ph-bold ph-check-circle"></i><span>Old vs New regime comparison</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>Capital gains &amp; F&amp;O support</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>Schedule FA &amp; NRI DTAA</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>1-yr basic notice assistance</span></li>
-            </ul>
-            <p class="sm-kit-foot">Not sure which ITR form applies? Call a CA free for 15 minutes (<del>₹499</del> ₹0) before filing.</p>
+            <div class="ct-dcard blush">
+              <div class="ic"><i class="ph-bold ph-user-circle-gear"></i></div>
+              <h3>Hire a Personal CA</h3>
+              <p>For stocks, F&amp;O, NRI &amp; business</p>
+              <a href="service-application.html?service=itr-1&amp;tier=pro" class="ct-btn-blue">Hire an Expert &rarr;</a>
+            </div>
           </div>
         </div>
 
-        <div class="sm-hero-form-col">
-          <div class="sm-form-card">
-            <span class="sm-tape"></span>
-            <span class="sm-form-badge">Smart ITR Finder</span>
-            <h2>Start Your ITR Filing</h2>
-            <p class="sm-form-sub">Choose Self-File or Hire a CA &amp; select your income source.</p>
-            <form id="ih-form" novalidate>
-              <div class="ih-choice">
-                <button type="button" class="ih-cbtn is-diy is-active" data-mode="diy">
-                  <strong>&#128187; Self-File</strong>
-                  <span>Guided DIY &bull; From ₹0</span>
-                </button>
-                <button type="button" class="ih-cbtn is-ca" data-mode="ca">
-                  <strong>&#128104;&#8205;&#128188; Hire a CA</strong>
-                  <span>Full Service &bull; From ₹499</span>
-                </button>
-              </div>
-              <div class="sm-field">
-                <label for="ih-form-type">Your Income Source / ITR Form</label>
-                <select class="sm-select" id="ih-form-type">
-                  <option value="itr-1">Salary / Pension only &rarr; ITR-1 (Sahaj)</option>
-                  <option value="itr-2">Stocks / MF / Property / NRI &rarr; ITR-2</option>
-                  <option value="itr-3">F&amp;O / Intraday / Business Books / Crypto &rarr; ITR-3</option>
-                  <option value="itr-4">Freelancer / Small Shop (44AD/ADA) &rarr; ITR-4</option>
-                  <option value="itr-5-6">LLP / Firm (ITR-5) or Pvt Ltd (ITR-6)</option>
-                </select>
-              </div>
-              <div class="sm-field">
-                <label for="ih-name">Full Name</label>
-                <input class="sm-input" id="ih-name" type="text" placeholder="Your full name" />
-              </div>
-              <div class="sm-field">
-                <label for="ih-email">Email Address</label>
-                <input class="sm-input" id="ih-email" type="email" placeholder="you@domain.com" />
-              </div>
-              <div class="sm-field">
-                <label for="ih-phone">Mobile Number (+91)</label>
-                <div class="sm-phone-wrap">
-                  <span class="sm-phone-prefix">+91</span>
-                  <input class="sm-input" id="ih-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" />
-                </div>
-              </div>
-              <button type="submit" class="sm-submit" style="margin-top:6px;">
-                <span id="ih-cta-txt">Start Guided Self-File &rarr;</span>
-              </button>
-            </form>
-            <p class="sm-form-note"><i class="ph-fill ph-lock-key"></i> Free 15 Min CA call available if you need help choosing</p>
+        <div class="ct-preview-wrap" aria-hidden="true">
+          <div class="ct-ring"></div>
+          <div class="ct-ui-card">
+            <div class="ct-ui-top"><span><i class="ph-fill ph-sparkle" style="color:#1678fb;"></i> Tax2Biz Auto-Summary</span><span class="ct-ui-pill">AY 2026-27</span></div>
+            <div class="ct-ui-row"><span>Form 16 &amp; AIS Match</span><strong style="color:#14936a;">Verified &#10003;</strong></div>
+            <div class="ct-ui-row"><span>Std Deduction (New Regime)</span><strong>₹75,000</strong></div>
+            <div class="ct-ui-row"><span>Optimal Regime Found</span><strong>New (Sec 115BAC)</strong></div>
+            <div class="ct-ui-row"><span>Capital Gains / TDS Credit</span><strong>₹48,650</strong></div>
+            <div class="ct-ui-total"><span>Estimated Tax Refund</span><strong>₹48,650</strong></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Self File vs Hire CA Sticky Comparison -->
-  <section class="sm-sec sm-sec-dots" id="packages">
-    <div class="container">
-      <div class="sm-head">
-        <h2>Self-File vs Hire a Personal CA</h2>
-        <p>Both paths use the exact same secure Tax2Biz filing desk &mdash; pick the support level you want.</p>
+  <!-- 2. LAVENDER TRUST STRIP -->
+  <section class="ct-trust-strip">
+    <div class="ct-wrap">
+      <div class="ct-trust-flex">
+        <div class="ct-metric"><strong>₹5,346 Cr+</strong><span>Tax Refunds &amp; Filings Assisted</span></div>
+        <div class="ct-metric"><strong>8M+</strong><span>Trusted Indian Filers</span></div>
+        <div class="ct-metric"><strong>4.9 / 5 &#9733;</strong><span>Verified Google Rating</span></div>
+        <div class="ct-metric"><strong>₹0 Portal Fee</strong><span>Official e-Filing Charges</span></div>
       </div>
-      <div class="sm-pkg-grid">
-        <div class="sm-pkg-card is-base">
-          <span class="sm-tape"></span>
-          <span class="sm-pkg-pill">DIY Mode</span>
-          <h3 class="sm-pkg-name">Guided Self-File</h3>
-          <div class="sm-pkg-price-row"><span class="sm-pkg-price">₹0</span><span class="sm-pkg-sub">onward (ITR-1) &bull; Paid guided ITR-2/3/4</span></div>
-          <p class="sm-pkg-desc">Best for simple Form 16, clean bank statements &amp; confident DIY filers.</p>
-          <ul class="sm-pkg-list">
-            <li><i class="ph-fill ph-check-circle"></i><span>Simple step-by-step form flow</span></li>
-            <li><i class="ph-fill ph-check-circle"></i><span>Old vs New tax regime math</span></li>
-            <li><i class="ph-fill ph-check-circle"></i><span>AIS / Form 26AS mismatch check</span></li>
-            <li><i class="ph-fill ph-check-circle"></i><span>Instant ITR-V acknowledgement</span></li>
-          </ul>
-          <a href="self-itr-filing.html" class="sm-pkg-btn">Start Self-File (ITR-1) &rarr;</a>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE PERSONA TABS + SAMPLE UPLOAD CARD -->
+  <section class="ct-sec ct-sec-alt">
+    <div class="ct-wrap">
+      <div class="ct-sec-head">
+        <h2>File Your ITR in Minutes With 100% Accuracy</h2>
+        <p>Select your income profile to see what documents matter and launch the exact right return.</p>
+      </div>
+      <div class="ct-tabs" id="ct-ptabs">
+        <button type="button" class="ct-tab on" data-k="sal">I&rsquo;m Salaried</button>
+        <button type="button" class="ct-tab" data-k="cg">I Have Capital Gains</button>
+        <button type="button" class="ct-tab" data-k="fo">I Trade F&amp;O / Crypto</button>
+        <button type="button" class="ct-tab" data-k="free">I&rsquo;m a Freelancer</button>
+      </div>
+      <div class="ct-upload-card">
+        <div>
+          <span class="ct-ui-pill" id="ct-pk-form">Recommended: ITR-1 (Sahaj)</span>
+          <h3 id="ct-pk-h" style="font-size:26px;font-weight:700;color:#1f2f46;margin:10px 0 8px;">Salaried Professionals &amp; Pensioners</h3>
+          <p id="ct-pk-p" style="font-size:14.8px;color:#4b5159;margin:0;line-height:1.55;">Auto-read Form 16, merge job switches, compare Old vs New tax regime &amp; e-verify in minutes.</p>
+          <ul class="ct-up-bullets" id="ct-pk-list"></ul>
         </div>
-        <div class="sm-pkg-card is-pro">
-          <span class="sm-tape"></span>
-          <span class="sm-stamp">Most Popular</span>
-          <span class="sm-pkg-pill">CA-Assisted</span>
-          <h3 class="sm-pkg-name">Hire a Dedicated CA</h3>
-          <div class="sm-pkg-price-row"><span class="sm-pkg-price">₹499</span><span class="sm-pkg-sub">onward + applicable GST</span></div>
-          <p class="sm-pkg-desc">Best for job switches, capital gains, RSUs, F&amp;O trading, freelancers &amp; businesses.</p>
-          <ul class="sm-pkg-list">
-            <li><i class="ph-fill ph-check-circle"></i><span>Assigned personal Chartered Accountant</span></li>
-            <li><i class="ph-fill ph-check-circle"></i><span>Max legal refund &amp; deduction review</span></li>
-            <li><i class="ph-fill ph-check-circle"></i><span>Capital gains, FA, F&amp;O &amp; books handled</span></li>
-            <li><i class="ph-fill ph-check-circle"></i><span>1-year free basic notice assistance</span></li>
-          </ul>
-          <a href="free-consultation.html" class="sm-pkg-btn">Book Free 15 Min CA Call &rarr;</a>
+        <div class="ct-dropzone">
+          <i class="ph-bold ph-cloud-arrow-up"></i>
+          <h4 id="ct-pk-dz">Upload Form 16 PDF / Continue Online</h4>
+          <p>Encrypted 256-bit SSL &bull; Guided step-by-step intake</p>
+          <a href="self-itr-filing.html" id="ct-pk-cta" class="ct-btn-blue ct-btn-green" style="max-width:260px;margin:0 auto;">Start ITR-1 Filing &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- All 6 ITR Forms -->
-  <section class="sm-sec sm-sec-white">
-    <div class="container">
-      <div class="sm-head">
-        <h2>Explore Every ITR Form (ITR-1 to ITR-6)</h2>
-        <p>Click any card for full eligibility rules, documents, due dates &amp; penalties.</p>
+  <!-- 4. 6-CARD PASTEL PERSONA / FORM GRID -->
+  <section class="ct-sec">
+    <div class="ct-wrap">
+      <div class="ct-sec-head">
+        <h2>India&rsquo;s Trusted Tax Filing Platform For</h2>
+        <p>Click your exact category for eligibility rules, deadlines, documents &amp; transparent pricing.</p>
       </div>
-      <div class="ih-grid">
-        <a class="ih-card sm-note c-y" href="self-itr-filing.html"><span class="sm-pin"></span><h3>ITR-1 (Sahaj)</h3><p>Salaried, pension, 1 house property &amp; bank interest (&le; ₹50L).</p><div class="ih-price">₹0 DIY / ₹499 CA</div><span class="ih-link">View ITR-1 Details &rarr;</span></a>
-        <a class="ih-card sm-note c-m" href="itr-2-filing.html"><span class="sm-pin"></span><h3>ITR-2</h3><p>Equity/MF capital gains, &gt;1 house, foreign RSUs &amp; NRIs.</p><div class="ih-price">₹799 / ₹1,999 CA</div><span class="ih-link">View ITR-2 Details &rarr;</span></a>
-        <a class="ih-card sm-note c-b" href="itr-3-filing.html"><span class="sm-pin"></span><h3>ITR-3</h3><p>F&amp;O / intraday trading, crypto VDA &amp; businesses with books.</p><div class="ih-price">₹1,499 / ₹3,499 CA</div><span class="ih-link">View ITR-3 Details &rarr;</span></a>
-        <a class="ih-card sm-note c-p" href="itr-4-filing.html"><span class="sm-pin"></span><h3>ITR-4 (Sugam)</h3><p>Presumptive tax u/s 44AD (₹3 Cr) &amp; 44ADA freelancers (₹75L).</p><div class="ih-price">₹599 / ₹1,499 CA</div><span class="ih-link">View ITR-4 Details &rarr;</span></a>
-        <a class="ih-card sm-note c-y" href="itr-5-6-filing.html"><span class="sm-pin"></span><h3>ITR-5 / ITR-6</h3><p>Partnership Firms, LLPs (ITR-5) &amp; Pvt Ltd / OPC (ITR-6).</p><div class="ih-price">₹3,999 / ₹5,999</div><span class="ih-link">View ITR-5/6 Details &rarr;</span></a>
-        <a class="ih-card sm-note c-m" href="tax-audit.html"><span class="sm-pin"></span><h3>Tax Audit (44AB)</h3><p>Form 3CA/3CB-3CD when turnover exceeds ₹1 Cr / ₹10 Cr digital.</p><div class="ih-price">From ₹19,999</div><span class="ih-link">View Tax Audit &rarr;</span></a>
+      <div class="ct-pgrid">
+        <a class="ct-pcard ct-c1" href="self-itr-filing.html"><span class="p-ic"><i class="ph-bold ph-briefcase"></i></span><h3>Salaried Professionals</h3><p>Single or multiple Form 16s, pension, bank interest &amp; Old vs New regime check (ITR-1).</p><span class="p-go">ITR-1 &bull; ₹0 DIY / ₹499 CA &rarr;</span></a>
+        <a class="ct-pcard ct-c2" href="itr-2-filing.html"><span class="p-ic"><i class="ph-bold ph-chart-line-up"></i></span><h3>Investors &amp; Capital Gains</h3><p>Listed shares, mutual funds, property sales (Sec 54) &amp; multiple house properties (ITR-2).</p><span class="p-go">ITR-2 &bull; From ₹799 &rarr;</span></a>
+        <a class="ct-pcard ct-c3" href="itr-4-filing.html"><span class="p-ic"><i class="ph-bold ph-laptop"></i></span><h3>Freelancers &amp; Consultants</h3><p>Declare 50% deemed profit u/s 44ADA (≤₹75L) or 6% digital u/s 44AD (ITR-4 Sugam).</p><span class="p-go">ITR-4 &bull; From ₹599 &rarr;</span></a>
+        <a class="ct-pcard ct-c4" href="itr-3-filing.html"><span class="p-ic"><i class="ph-bold ph-trend-up"></i></span><h3>F&amp;O &amp; Active Traders</h3><p>Multi-broker P&amp;L, intraday turnover, crypto VDA &amp; 8-year loss carry-forward (ITR-3).</p><span class="p-go">ITR-3 &bull; From ₹1,499 &rarr;</span></a>
+        <a class="ct-pcard ct-c5" href="itr-2-filing.html"><span class="p-ic"><i class="ph-bold ph-globe"></i></span><h3>NRIs &amp; RSU / ESOPs</h3><p>Foreign assets Schedule FA, US stocks, DTAA relief &amp; Form 67 support.</p><span class="p-go">ITR-2 &bull; ₹1,999 CA &rarr;</span></a>
+        <a class="ct-pcard ct-c6" href="itr-5-6-filing.html"><span class="p-ic"><i class="ph-bold ph-buildings"></i></span><h3>LLPs, Firms &amp; Pvt Ltd</h3><p>Corporate ITR-5 / ITR-6 filings, Sec 115BAA, MAT/AMT &amp; Class-3 DSC filing.</p><span class="p-go">ITR-5/6 &bull; From ₹3,999 &rarr;</span></a>
       </div>
     </div>
   </section>
 
+  <!-- 5. 4-COLUMN ASSISTED PLANS STRIP -->
+  <section class="ct-sec ct-sec-blue" id="packages">
+    <div class="ct-wrap">
+      <div class="ct-sec-head">
+        <span class="ct-plans-tab">Tax2Biz Verified Experts</span>
+        <h2>Simple ITR Filing Plans</h2>
+        <p>Official Income Tax portal fee is ₹0. Pick DIY speed or full Chartered Accountant filing.</p>
+      </div>
+      <div class="ct-plans">
+        <div class="ct-plan"><h3>ITR-1 Self-File</h3><div class="pr">₹0 <small>Guided DIY</small></div><ul><li><i class="ph-fill ph-check-circle"></i>Single Form 16</li><li><i class="ph-fill ph-check-circle"></i>Old vs New check</li><li><i class="ph-fill ph-check-circle"></i>Instant ITR-V</li></ul><a href="self-itr-filing.html" class="ct-btn-blue ct-btn-green">Start Free</a></div>
+        <div class="ct-plan"><h3>ITR-1 CA Assisted</h3><div class="pr">₹499 <small>+ GST</small></div><ul><li><i class="ph-fill ph-check-circle"></i>Dedicated CA</li><li><i class="ph-fill ph-check-circle"></i>Multiple Form 16</li><li><i class="ph-fill ph-check-circle"></i>HRA / 80C / 80D</li></ul><a href="service-application.html?service=itr-1&amp;tier=pro" class="ct-btn-blue">Hire CA</a></div>
+        <div class="ct-plan pop"><span class="ct-plan-rib">Popular</span><h3>ITR-2 Capital Gains</h3><div class="pr">₹1,999 <small>+ GST</small></div><ul><li><i class="ph-fill ph-check-circle"></i>Stocks &amp; MFs</li><li><i class="ph-fill ph-check-circle"></i>RSUs &amp; Schedule FA</li><li><i class="ph-fill ph-check-circle"></i>NRI / Property sale</li></ul><a href="service-application.html?service=itr-2&amp;tier=pro" class="ct-btn-blue">File ITR-2</a></div>
+        <div class="ct-plan"><h3>ITR-3 F&amp;O / Biz</h3><div class="pr">₹3,499 <small>+ GST</small></div><ul><li><i class="ph-fill ph-check-circle"></i>F&amp;O &amp; intraday P&amp;L</li><li><i class="ph-fill ph-check-circle"></i>Crypto VDA schedule</li><li><i class="ph-fill ph-check-circle"></i>Balance Sheet &amp; P&amp;L</li></ul><a href="service-application.html?service=itr-3&amp;tier=pro" class="ct-btn-blue">File ITR-3</a></div>
+      </div>
+    </div>
+  </section>
 
+  <!-- 6. LIVE OLD vs NEW TAX CALCULATOR (AY 2026-27) -->
+  <section class="ct-sec" id="calculator">
+    <div class="ct-wrap">
+      <div class="ct-sec-head">
+        <h2>Old vs New Tax Regime Calculator (AY 2026-27)</h2>
+        <p>Check whether New Regime (₹75k std deduction &amp; ₹12L rebate) or Old Regime saves you more.</p>
+      </div>
+      <div class="ct-calc-grid">
+        <div class="ct-calc-card">
+          <div class="sm-field"><label for="tc-inc">Gross Annual Salary / Income (₹)</label><input class="sm-input" id="tc-inc" type="number" min="0" step="10000" value="1500000" /></div>
+          <div class="ct-calc-2">
+            <div class="sm-field"><label for="tc-sal">Salaried?</label><select class="sm-select" id="tc-sal"><option value="1">Yes (₹75k / ₹50k Std Ded)</option><option value="0">No (Non-Salaried)</option></select></div>
+            <div class="sm-field"><label for="tc-80c">Sec 80C (max ₹1.5L)</label><input class="sm-input" id="tc-80c" type="number" min="0" max="150000" value="150000" /></div>
+            <div class="sm-field"><label for="tc-80d">Sec 80D Health (₹)</label><input class="sm-input" id="tc-80d" type="number" min="0" max="100000" value="25000" /></div>
+            <div class="sm-field"><label for="tc-other">HRA / 24(b) / NPS (₹)</label><input class="sm-input" id="tc-other" type="number" min="0" value="150000" /></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="ct-rbox win" id="tc-nb"><div style="display:flex;justify-content:space-between;"><strong>New Regime (Sec 115BAC)</strong><span class="ct-ui-pill" id="tc-nt">BEST</span></div><div class="amt" id="tc-na">₹0</div><small id="tc-ns" style="color:#6b7280;"></small></div>
+          <div class="ct-rbox" id="tc-ob"><div style="display:flex;justify-content:space-between;"><strong>Old Regime (With Deductions)</strong><span class="ct-ui-pill" id="tc-ot" hidden>BEST</span></div><div class="amt" id="tc-oa">₹0</div><small id="tc-os" style="color:#6b7280;"></small></div>
+          <div id="tc-win" style="background:#fef4b8;border:1.5px dashed #c89d14;border-radius:12px;padding:12px 16px;font-weight:700;color:#1f2f46;font-size:14px;">Calculating…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SPLIT 2-COLUMN FAQ (ClearTax exact layout) -->
+  <section class="ct-sec ct-sec-alt" id="faq">
+    <div class="ct-wrap">
+      <div class="ct-faq-split">
+        <div>
+          <h2 style="font-size:34px;font-weight:700;color:#1f2f46;line-height:1.15;margin:0 0 12px;">Frequently Asked Questions</h2>
+          <p style="font-size:14.5px;color:#4b5159;margin:0;">Can&rsquo;t find your answer? <a href="contact-us.html" style="color:#0e4ea2;font-weight:600;text-decoration:underline;">Contact our tax desk.</a></p>
+        </div>
+        <div class="ct-faq-list">
+          <details open><summary>Which ITR form should I file for AY 2026-27?</summary><div class="ans">Salaried individuals with income &le; ₹50L &amp; no capital gains use <strong>ITR-1</strong>. Stock/MF capital gains, RSUs or NRIs use <strong>ITR-2</strong>. F&amp;O/business with books use <strong>ITR-3</strong>. Presumptive freelancers (44ADA) &amp; small shops (44AD) use <strong>ITR-4</strong>. LLPs/Companies use <strong>ITR-5/6</strong>.</div></details>
+          <details><summary>Is income up to ₹12.75 Lakh tax-free for salaried employees?</summary><div class="ans">Yes under the AY 2026-27 New Tax Regime (Sec 115BAC): ₹75,000 standard deduction plus enhanced Sec 87A rebate makes regular slab income up to ₹12.75 Lakh effectively ₹0 tax.</div></details>
+          <details><summary>When is the last date to file my ITR?</summary><div class="ans">Non-audit individuals &amp; HUFs: <strong>31 July</strong>. Tax audit report (Form 3CA/3CB-3CD): <strong>30 September</strong>. Audited &amp; corporate returns (ITR-5/6): <strong>31 October</strong>. Belated return window closes <strong>31 December</strong>.</div></details>
+          <details><summary>Does Tax2Biz charge anything over the government portal?</summary><div class="ans">The official Income Tax portal charges <strong>₹0</strong>. Guided Self-File ITR-1 is also ₹0 on Tax2Biz. CA-Assisted packages clearly show professional fees upfront with zero hidden markups.</div></details>
+          <details><summary>Can I carry forward my stock or F&amp;O trading losses?</summary><div class="ans">Yes — F&amp;O/business losses and capital losses carry forward up to <strong>8 assessment years</strong> (intraday equity 4 years), provided you file on or before the original due date (31 July).</div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CA IN YOUR POCKET PROMO -->
   <section class="sm-pocket-band">
-    <div class="container">
+    <div class="ct-wrap">
       <div class="sm-pocket-card">
         <div class="sm-pocket-left">
           <span class="sm-pocket-badge">&#128241; Mobile App &bull; Coming Soon</span>
           <h2>Tax2Biz &mdash; <span>Your CA, Now in Your Pocket!</span></h2>
-          <p>Manage every ITR & refund, track every filing live, get GST &amp; ROC deadline alerts and chat with your assigned CA/CS &mdash; all from one simple mobile app.</p>
-          <div class="sm-pocket-feats">
-            <span><i class="ph-fill ph-check-circle"></i> Live Filing Status</span>
-            <span><i class="ph-fill ph-check-circle"></i> Due-Date Reminders</span>
-            <span><i class="ph-fill ph-check-circle"></i> Direct CA/CS Chat</span>
-          </div>
+          <p>Track ITR-V status, refund dates, AIS alerts &amp; chat directly with your Chartered Accountant &mdash; launching soon on Android &amp; iOS.</p>
           <div class="sm-pocket-ctas">
-            <a href="free-consultation.html" class="sm-pocket-btn"><i class="ph-bold ph-phone-call"></i> Book Free 15 Min Call</a>
-            <span class="sm-pocket-stores">Launching soon on Google Play &amp; App Store</span>
+            <a href="#packages" class="sm-pocket-btn"><i class="ph-bold ph-arrow-up"></i> Pick Your ITR Plan</a>
+            <span class="sm-pocket-stores">Google Play &amp; App Store</span>
           </div>
         </div>
         <div class="sm-pocket-right">
-          <span class="sm-float-note n1">ITR filed &#10003;</span>
-          <div class="sm-phone-mock">
-            <strong>tax<span>2</span>biz</strong>
-            <small>Tax filing, GST, ROC &amp; personal CA in one pocket app</small>
-            <span class="sm-phone-pill">Coming Soon</span>
-          </div>
-          <span class="sm-float-note n2">GST due: reminder set</span>
+          <span class="sm-float-note n1">Refund on track &#10003;</span>
+          <div class="sm-phone-mock"><strong>tax<span>2</span>biz</strong><small>ITR, GST, ROC &amp; personal CA in one app</small><span class="sm-phone-pill">Coming Soon</span></div>
+          <span class="sm-float-note n2">AIS matched</span>
         </div>
       </div>
     </div>
   </section>
 </main>
-
 <footer class="footer" role="contentinfo" aria-label="Site footer">
   <div class="container">
 
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid-5">
 
-      <!-- Brand -->
       <div class="footer-brand">
         <a href="index.html" class="footer-logo" aria-label="Tax2Biz Home">
           <img src="Tax2biz-white.png" alt="Tax2Biz" class="footer-logo-img" width="131" height="44">
         </a>
         <p class="footer-tagline">From Personal Taxes to Business Compliance.</p>
-        <p>Tax filing, business registration, GST, accounting and compliance services for individuals and businesses in India.</p>
+        <p>Tax filing, business registration, GST, accounting, trademark and statutory compliance across India &mdash; with clear upfront pricing.</p>
+        <div class="footer-contact-meta">
+          <span class="footer-contact-line"><i class="ph-bold ph-map-pin" aria-hidden="true"></i><span>Unique Square, 245, Dabholi Link Rd, Singanpor, Surat, Gujarat 395004</span></span>
+          <a href="tel:+919213243867"><i class="ph-bold ph-phone-call" aria-hidden="true"></i><span>+91 92132 43867 (Mon&ndash;Sat)</span></a>
+          <a href="mailto:info@tax2biz.com"><i class="ph-bold ph-envelope-simple" aria-hidden="true"></i><span>info@tax2biz.com</span></a>
+        </div>
+        <div class="footer-socials" aria-label="Tax2Biz social media">
+          <a href="https://www.facebook.com/p/Tax2bizofficial-61595869067910/" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on Facebook"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/tax2biz.official/" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on Instagram"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/company/tax2biz-official?trk=public_post_feed-actor-name" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on LinkedIn"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/channel/UC9W6IoO9XlGH8cckW2zvrgQ" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on YouTube"><i class="ph-fill ph-youtube-logo" aria-hidden="true"></i></a>
+        </div>
+        <div>
+          <a href="free-consultation.html" class="footer-cta-pill">Free 15-Min Expert Call &bull; ₹0 &rarr;</a>
+        </div>
       </div>
 
-      <!-- Tax & Audit -->
       <div>
         <div class="footer-col-title">Tax &amp; Audit</div>
         <nav class="footer-links-list" aria-label="Tax and audit services">
-          <a href="self-itr-filing.html">ITR-1 Filing</a>
+          <a href="itr-filing.html">All ITR Filing Plans</a>
+          <a href="self-itr-filing.html">ITR-1 Filing (Sahaj)</a>
           <a href="itr-2-filing.html">ITR-2 Filing</a>
           <a href="itr-3-filing.html">ITR-3 Filing</a>
-          <a href="itr-4-filing.html">ITR-4 Filing</a>
-          <a href="itr-5-6-filing.html">ITR-5/6 Filing</a>
-          <a href="tax-audit.html">Tax Audit</a>
-          <a href="pvt-ltd-statutory-audit.html">Pvt Ltd statutory audit</a>
-          <a href="llp-statutory-audit.html">LLP statutory audit</a>
-          <a href="tax-audit-pvt-ltd-bundle.html">Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
-          <a href="tax-audit-llp-bundle.html">Tax Audit + LLP Statutory Audit. + ITR5</a>
+          <a href="itr-4-filing.html">ITR-4 Filing (Sugam)</a>
+          <a href="itr-5-6-filing.html">ITR-5 / ITR-6 Filing</a>
+          <a href="tax-audit.html">Tax Audit (Get Quote)</a>
+          <a href="pvt-ltd-statutory-audit.html">Pvt Ltd Audit (Get Quote)</a>
+          <a href="llp-statutory-audit.html">LLP Audit (Get Quote)</a>
         </nav>
       </div>
 
-      <!-- Business Registration & Changes -->
       <div>
-        <div class="footer-col-title">Business Setup &amp; Changes</div>
-        <nav class="footer-links-list" aria-label="Business setup and company changes">
-          <a href="private-limited-company-registration.html">Private Limited Company Registration</a>
+        <div class="footer-col-title">Business &amp; ROC</div>
+        <nav class="footer-links-list" aria-label="Business setup and ROC changes">
+          <a href="company-registration.html">Compare All Entities</a>
+          <a href="private-limited-company-registration.html">Private Limited Company</a>
           <a href="llp-registration.html">LLP Registration</a>
-          <a href="opc-registration.html">One Person Company (OPC) Registration</a>
-          <a href="partnership-firm-registration.html">Partnership Firm Registration</a>
-          <a href="proprietorship-registration.html">Proprietorship Setup</a>
-          <a href="director-change.html">Director Change – Appointment / Resignation / Replacement</a>
-          <a href="company-name-change.html">Company Name Change</a>
-          <a href="registered-office-change.html">Registered Office Change</a>
-          <a href="llp-partner-change.html">Appointment / Resignation of LLP Designated Partner</a>
-        </nav>
-      </div>
-
-      <!-- GST & Accounting -->
-      <div>
-        <div class="footer-col-title">GST &amp; Accounting</div>
-        <nav class="footer-links-list" aria-label="GST and accounting services">
-          <a href="gst-registration.html">GST Registration</a>
-          <a href="monthly-gst-return-filing.html">Monthly GST Return Filing</a>
-          <a href="quarterly-gst-return-filing.html">Quarterly GST Return Filing</a>
-          <a href="annual-gst-return-filing.html">Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
-          <a href="monthly-bookkeeping.html">Bookkeeping / Accounting – Monthly</a>
-          <a href="quarterly-bookkeeping.html">Bookkeeping / Accounting – Quarterly</a>
-          <a href="combined-monthly-package.html">Combined Monthly Package</a>
-          <a href="combined-quarterly-package.html">Combined Quarterly Package</a>
-          <a href="combined-annual-package.html">Combined Annual Package</a>
-        </nav>
-      </div>
-
-      <!-- Compliance, ID & Trademark -->
-      <div>
-        <div class="footer-col-title">Compliance &amp; Trademark</div>
-        <nav class="footer-links-list" aria-label="Compliance, ID and trademark links">
-          <a href="pvt-ltd-annual-compliance.html">Private Limited Company – ROC Annual Compliance</a>
+          <a href="opc-registration.html">One Person Company (OPC)</a>
+          <a href="partnership-firm-registration.html">Partnership Firm</a>
+          <a href="proprietorship-registration.html">Sole Proprietorship</a>
+          <a href="director-change.html">Director Change (Quote)</a>
+          <a href="company-name-change.html">Company Name Change (Quote)</a>
+          <a href="registered-office-change.html">Office Change (Quote)</a>
+          <a href="llp-partner-change.html">LLP Partner Change (Quote)</a>
+          <a href="pvt-ltd-annual-compliance.html">Pvt Ltd Annual Compliance</a>
           <a href="llp-annual-compliance.html">LLP Annual Compliance</a>
-          <a href="new-dsc.html">New DSC – Individual / Director</a>
-          <a href="dsc-renewal.html">DSC Renewal / Reissue</a>
-          <a href="din-application.html">DIN Application / Allotment</a>
-          <a href="trademark-search.html">Trademark Registration – Application Only</a>
-          <a href="trademark-search.html">Trademark Registration – Including Objection Reply &amp; Hearing</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">GST, Licenses &amp; IP</div>
+        <nav class="footer-links-list" aria-label="GST, accounting, licenses and trademark">
+          <a href="gst-registration.html">GST Registration</a>
+          <a href="monthly-gst-return-filing.html">Monthly GST Filing</a>
+          <a href="annual-gst-return-filing.html">Annual GST (GSTR-9/9C)</a>
+          <a href="monthly-bookkeeping.html">Monthly Bookkeeping</a>
+          <a href="combined-annual-package.html">Monthly Business Compliance</a>
           <a href="msme-registration.html">Udyam / MSME Registration</a>
-          <a href="startup-india-registration.html">Startup India Registration</a>
+          <a href="startup-india-registration.html">Startup India (DPIIT)</a>
+          <a href="fssai-registration.html">FSSAI Food License</a>
+          <a href="trademark-search.html">Live Trademark Search</a>
+          <a href="trademark-registration.html">Trademark Registration</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company &amp; Legal</div>
+        <nav class="footer-links-list" aria-label="Company information and legal policies">
+          <a href="about-us.html">About Us</a>
+          <a href="contact-us.html">Contact Us</a>
+          <a href="raise-a-request.html">Raise a Request</a>
+          <a href="free-consultation.html">Free Expert Call</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="new-dsc.html">New Class-3 DSC</a>
+          <a href="dsc-renewal.html">DSC Renewal</a>
+          <a href="din-application.html">DIN Application</a>
         </nav>
       </div>
 
     </div>
 
-    <!-- Legal Disclaimer -->
     <div class="footer-legal">
       <p>
-        Tax2Biz service fees cover the professional or platform services described for each package. Government fees, statutory payments, stamp duty, Digital Signature Certificate charges and other third-party expenses, where applicable, are charged separately at actuals unless explicitly stated otherwise. Applicable GST on Tax2Biz service fees is additional where required by law. Service availability, eligibility and deliverables depend on the selected service and the customer's circumstances.
+        Tax2Biz is an independent private technology and professional-services facilitation platform and is <strong>not a government website or statutory authority</strong>. Service fees cover the professional preparation, review and filing support described for each package. Official government fees, statutory challans, stamp duty, Digital Signature Certificate (DSC) tokens (unless stated included) and applicable GST are charged separately at actuals.
       </p>
       <p>
-        Tax, legal, audit, certification and other regulated services are performed or reviewed only by appropriately qualified and eligible professionals where required. Availability depends on the nature of the engagement and applicable law.
+        Regulated tax, audit, legal, secretarial and certification engagements are performed solely by appropriately qualified, practising Chartered Accountants (ICAI), Company Secretaries (ICSI) or Advocates where required by Indian law.
       </p>
     </div>
 
-    <!-- Bottom Bar -->
     <div class="footer-bottom">
       <span>&copy; 2026 Tax2Biz. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms</a>
-        <a href="#">Refund Policy</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms</a>
+        <a href="refund-policy.html">Refund Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
         <a href="https://trademarx.in/?utm_source=api&utm_medium=attribution&utm_content=55940401" rel="noopener" target="_blank">Trademark data powered by TradeMarx</a>
       </div>
     </div>
 
   </div>
 </footer>
-
 <script src="script.js"></script>
-<script src="t2b-validator.js?v=20261223l"></script>
-<script src="service-menu.js?v=20261223l"></script>
+<script src="t2b-validator.js?v=20261224a"></script>
+<script src="service-menu.js?v=20261224b"></script>
 <script>
-(function () {
-  'use strict';
-  const V = window.T2BValidate;
-  let mode = 'diy';
-  const ctaTxt = document.getElementById('ih-cta-txt');
-  document.querySelectorAll('.ih-cbtn').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.ih-cbtn').forEach(b => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      mode = btn.getAttribute('data-mode');
-      ctaTxt.textContent = mode === 'ca' ? 'Hire a CA & Continue →' : 'Start Guided Self-File →';
-    };
+(function(){
+  const DATA={
+    sal:{form:'Recommended: ITR-1 (Sahaj)',h:'Salaried Professionals & Pensioners',p:'Auto-read Form 16, merge job switches, compare Old vs New tax regime & e-verify cleanly.',b:['Auto-check ₹75,000 standard deduction','Compare HRA, 80C, 80D & home loan claims','Reconcile AIS & Form 26AS TDS credits'],dz:'Start Salaried ITR-1 (₹0 DIY / ₹499 CA)',cta:'Start ITR-1 Filing →',href:'self-itr-filing.html'},
+    cg:{form:'Recommended: ITR-2',h:'Equity, Mutual Fund & Property Sellers',p:'Accurate STCG/LTCG calculations across brokers, Sec 54 exemptions & RSUs/Schedule FA.',b:['Multi-broker P&L & CAS statement review','8-year capital loss carry-forward protection','US stocks, ESOPs & DTAA relief (Form 67)'],dz:'File Capital Gains ITR-2 (From ₹799)',cta:'Start ITR-2 Filing →',href:'itr-2-filing.html'},
+    fo:{form:'Recommended: ITR-3',h:'F&O, Intraday Traders & Crypto Investors',p:'ICAI-compliant F&O turnover, expense deductions, Balance Sheet & Schedule VDA.',b:['Exact absolute-sum F&O turnover formula','Carry forward F&O (8 yrs) & intraday (4 yrs)','Crypto / VDA 30% flat-tax schedule check'],dz:'File Trader ITR-3 (From ₹1,499)',cta:'Start ITR-3 Filing →',href:'itr-3-filing.html'},
+    free:{form:'Recommended: ITR-4 (Sugam)',h:'Freelancers, Doctors & Consultants',p:'Save huge taxes legally under Section 44ADA (50% deemed profit) & Section 44AD (6% digital).',b:['Sec 44ADA up to ₹75L (cash ≤5%)','Sec 44AD up to ₹3 Cr (cash ≤5%)','Zero complex balance sheet required'],dz:'File Sugam ITR-4 (From ₹599)',cta:'Start ITR-4 Filing →',href:'itr-4-filing.html'}
+  };
+  function showTab(k){
+    const d=DATA[k];
+    document.getElementById('ct-pk-form').textContent=d.form;
+    document.getElementById('ct-pk-h').textContent=d.h;
+    document.getElementById('ct-pk-p').textContent=d.p;
+    document.getElementById('ct-pk-list').innerHTML=d.b.map(x=>`<li><i class="ph-bold ph-check"></i><span>${x}</span></li>`).join('');
+    document.getElementById('ct-pk-dz').textContent=d.dz;
+    const c=document.getElementById('ct-pk-cta'); c.textContent=d.cta; c.href=d.href;
+  }
+  showTab('sal');
+  document.querySelectorAll('#ct-ptabs .ct-tab').forEach(btn=>btn.onclick=()=>{
+    document.querySelectorAll('#ct-ptabs .ct-tab').forEach(x=>x.classList.remove('on'));
+    btn.classList.add('on'); showTab(btn.getAttribute('data-k'));
   });
-  const fName = document.getElementById('ih-name');
-  const fEmail = document.getElementById('ih-email');
-  const fPhone = document.getElementById('ih-phone');
-  V.autoFormatPhone(fPhone);
-  [[fName,'name'],[fEmail,'email'],[fPhone,'phone']].forEach(([el, t]) => {
-    el.addEventListener('blur', () => V.setFieldError(el, V.check(t, el.value, true)));
-  });
-  document.getElementById('ih-form').addEventListener('submit', e => {
-    e.preventDefault();
-    let bad = null;
-    [[fName,'name'],[fEmail,'email'],[fPhone,'phone']].forEach(([el, t]) => {
-      const msg = V.check(t, el.value, true);
-      V.setFieldError(el, msg);
-      if (msg && !bad) bad = el;
-    });
-    if (bad) { bad.focus(); return; }
-    const slug = document.getElementById('ih-form-type').value;
-    const tier = mode === 'ca' ? 'pro' : 'base';
-    try {
-      localStorage.setItem('tax2biz_lead_session', JSON.stringify({
-        name: fName.value.trim(), email: fEmail.value.trim(), phone: V.extractPhone10(fPhone.value),
-        serviceSlug: slug, selectedTier: tier
-      }));
-    } catch (err) {}
-    window.location.href = `service-application.html?service=${encodeURIComponent(slug)}&tier=${tier}`;
-  });
+
+  // AY 2026-27 Live Old vs New Calculator
+  function calcNew(tx){
+    if(tx<=1200000) return 0;
+    let t=0, prev=0;
+    for(const [lim,r] of [[400000,0],[800000,0.05],[1200000,0.10],[1600000,0.15],[2000000,0.20],[2400000,0.25],[Infinity,0.30]]){
+      if(tx>prev){ t+=Math.min(tx-prev,lim-prev)*r; prev=lim; }
+    }
+    return Math.round(Math.min(t, tx-1200000)*1.04);
+  }
+  function calcOld(tx){
+    if(tx<=500000) return 0;
+    let t=0;
+    if(tx>250000) t+=Math.min(tx-250000,250000)*0.05;
+    if(tx>500000) t+=Math.min(tx-500000,500000)*0.20;
+    if(tx>1000000) t+=(tx-1000000)*0.30;
+    return Math.round(t*1.04);
+  }
+  const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+  function run(){
+    const inc=Math.max(0,Number(document.getElementById('tc-inc').value)||0);
+    const sal=document.getElementById('tc-sal').value==='1';
+    const d=Math.min(150000,Math.max(0,Number(document.getElementById('tc-80c').value)||0))+Math.min(100000,Math.max(0,Number(document.getElementById('tc-80d').value)||0))+Math.max(0,Number(document.getElementById('tc-other').value)||0);
+    const nTx=Math.max(0,inc-(sal?75000:0)), oTx=Math.max(0,inc-(sal?50000:0)-d);
+    const nTax=calcNew(nTx), oTax=calcOld(oTx);
+    document.getElementById('tc-na').textContent=inr(nTax); document.getElementById('tc-oa').textContent=inr(oTax);
+    document.getElementById('tc-ns').textContent=`Taxable: ${inr(nTx)} • Std Ded: ${inr(sal?75000:0)}`;
+    document.getElementById('tc-os').textContent=`Taxable: ${inr(oTx)} • Ded: ${inr((sal?50000:0)+d)}`;
+    const nb=document.getElementById('tc-nb'),ob=document.getElementById('tc-ob'),nt=document.getElementById('tc-nt'),ot=document.getElementById('tc-ot');
+    if(nTax<=oTax){ nb.classList.add('win'); ob.classList.remove('win'); nt.hidden=false; ot.hidden=true; document.getElementById('tc-win').textContent=nTax===oTax?'Both regimes have identical tax.':`New Regime saves you ${inr(oTax-nTax)}!`; }
+    else{ ob.classList.add('win'); nb.classList.remove('win'); ot.hidden=false; nt.hidden=true; document.getElementById('tc-win').textContent=`Old Regime saves you ${inr(nTax-oTax)}!`; }
+  }
+  ['tc-inc','tc-sal','tc-80c','tc-80d','tc-other'].forEach(i=>document.getElementById(i).addEventListener('input',run));
+  run();
 })();
 </script>
 </body>

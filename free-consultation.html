@@ -3,693 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free 15 Min CA / CS Consultation (₹499 → ₹0) | Tax2Biz India</title>
-  <meta name="description" content="Book a FREE 15-minute 1-on-1 call with a verified Chartered Accountant (CA) or Company Secretary (CS). Choose GST, ITR, Audit, Company Registration or ROC compliance. ₹499 waived!" />
-
+  <title>Free 15 Min CA / CS Consultation (₹499 → ₹0) | Tax2Biz</title>
+  <meta name="description" content="Get on a free 15-minute call with a verified CA or CS. Pick GST, ITR, Audit, Company Reg or ROC compliance. ₹499 waived!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
-
-  <link rel="stylesheet" href="styles.css?v=20261223m" />
-  <link rel="stylesheet" href="services.css?v=20261126d" />
-  <link rel="stylesheet" href="paper-notes.css?v=20261223m" />
+  <link rel="stylesheet" href="styles.css?v=20261224c" />
   <link rel="stylesheet" href="service-menu.css?v=20261223l" />
   <style>
-    .fc-role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .fc-role-btn { border: 2px solid #d5e0ec; border-radius: 10px; padding: 11px 10px; text-align: left; cursor: pointer; background: #fbfdff; font-family: inherit; transition: all 0.16s ease; }
-    .fc-role-btn strong { display: block; font-size: 13.8px; color: #13294b; }
-    .fc-role-btn span { display: block; font-size: 11px; color: #5b6d86; margin-top: 2px; line-height: 1.3; }
-    .fc-role-btn.is-ca.is-active { background: #fef4b8; border-color: #d4a61a; box-shadow: 0 8px 18px -12px rgba(19,41,75,0.3); }
-    .fc-role-btn.is-cs.is-active { background: #d5f3e5; border-color: #14936a; box-shadow: 0 8px 18px -12px rgba(19,41,75,0.3); }
-    .fc-seg-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .fc-seg-chip { border: 1.5px solid #d5e0ec; border-radius: 999px; background: #fff; color: #13294b; padding: 6px 11px; font-family: inherit; font-size: 11.8px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
-    .fc-seg-chip.is-active { background: #13294b; border-color: #13294b; color: #fff; }
-    .fc-price-tag { display: inline-flex; align-items: center; gap: 7px; background: #fef4b8; border: 1px solid rgba(19,41,75,0.12); padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #13294b; margin-bottom: 8px; }
-    .fc-price-tag del { color: #7c8798; font-weight: 600; }
-    .fc-price-tag em { font-style: normal; color: #0e7c58; font-size: 14px; }
-    .fc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    @media (max-width: 760px) { .fc-two { grid-template-columns: 1fr; } }
-  </style>
+:root {
+  --t2b-navy: #0f2342;
+  --t2b-pri: #14936a;
+  --t2b-pri-d: #0e7855;
+  --t2b-mint: #d9f3e7;
+  --t2b-yellow: #fef4b8;
+  --t2b-pink: #fbe1e6;
+  --t2b-mut: #54657d;
+  --t2b-line: #e2e8f0;
+  --t2b-bg: #f6f9fd;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--t2b-navy);
+  background-color: #eef3f8;
+  background-image:
+    linear-gradient(to right, rgba(15,35,66,0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,35,66,0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  overflow-x: hidden;
+}
+.dz-page { max-width: 460px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 52px rgba(15,35,66,0.12); position: relative; padding-bottom: 112px; }
+.hw { font-family: 'Caveat', cursive; font-weight: 700; }
+/* Top Promo Strip */
+.dz-strip { background: var(--t2b-navy); color: #fff; font-size: 12px; font-weight: 600; padding: 8px 12px; display: flex; align-items: center; justify-content: center; gap: 7px; text-align: center; flex-wrap: wrap; }
+.dz-strip a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.dz-strip .tag { background: #fef4b8; color: var(--t2b-navy); font-size: 10.2px; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+.dz-strip .tm { color: #fde047; font-weight: 800; font-variant-numeric: tabular-nums; }
+/* Header */
+.dz-head { height: 60px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid var(--t2b-line); position: sticky; top: 0; z-index: 40; }
+.dz-head img { height: 35px; width: auto; display: block; }
+.dz-head nav { display: flex; gap: 14px; }
+.dz-head nav a { font-size: 12.8px; font-weight: 700; color: var(--t2b-navy); text-decoration: none; }
+.dz-head nav a:hover { color: var(--t2b-pri); }
+/* Hero */
+.dz-hero { padding: 18px 18px 24px; background: linear-gradient(180deg, #effaf4 0%, #f8fcfa 230px, #ffffff 370px); }
+.dz-live { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #ccead9; border-radius: 999px; padding: 5px 12px; font-size: 11.8px; font-weight: 700; color: var(--t2b-pri-d); margin-bottom: 11px; }
+.dz-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: dzPulse 1.8s infinite; }
+@keyframes dzPulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,0.55);} 70%{box-shadow:0 0 0 7px rgba(16,185,129,0);} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0);} }
+.dz-hero h1 { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 8px; color: var(--t2b-navy); }
+.dz-hero h1 span { color: var(--t2b-pri); }
+.dz-sub { font-size: 14.2px; line-height: 1.5; color: var(--t2b-mut); margin: 0 0 15px; }
+/* Expert Illustration Banner (Tax2Biz Navy-Emerald Grid) */
+.dz-illus {
+  position: relative; border-radius: 16px; overflow: hidden; padding: 16px 12px 34px; text-align: center;
+  background-color: #0f2342;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(145deg, #0f2342 0%, #114b4a 65%, #147a5b 100%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+  box-shadow: 0 16px 32px -18px rgba(15,35,66,0.45);
+}
+.dz-illus-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(15,35,66,0.85); color: #fef4b8; border: 1px solid rgba(254,244,184,0.35); font-size: 11.4px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+/* Overlapping Taped Paper Offer Card */
+.dz-offer {
+  position: relative; z-index: 3; margin: -26px 2px 16px; background: #fff;
+  border: 1.5px solid #d5e0ec; border-left: 4px solid #f29b9b; border-radius: 14px;
+  padding: 20px 16px 16px; box-shadow: 0 20px 40px -20px rgba(15,35,66,0.28);
+}
+.dz-tape { position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-1.5deg); width: 78px; height: 20px; background: rgba(182,208,232,0.62); border-left: 1px dashed rgba(255,255,255,0.7); border-right: 1px dashed rgba(255,255,255,0.7); }
+.dz-offer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; gap: 8px; }
+.dz-kicker { font-size: 11.5px; font-weight: 700; color: var(--t2b-mut); margin-bottom: 2px; }
+.dz-price { font-size: 33px; font-weight: 900; color: var(--t2b-navy); line-height: 1; }
+.dz-was { font-size: 15px; color: #7c8798; text-decoration: line-through; margin-left: 6px; font-weight: 600; }
+.dz-badge-y { background: var(--t2b-yellow); color: var(--t2b-navy); font-size: 10.8px; font-weight: 800; padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(15,35,66,0.1); white-space: nowrap; }
+.dz-timer-bar { display: flex; align-items: center; gap: 6px; background: var(--t2b-yellow); color: var(--t2b-navy); border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.dz-timer-bar b { font-variant-numeric: tabular-nums; }
+.dz-adj-bar { display: flex; align-items: center; gap: 7px; background: var(--t2b-mint); color: #0c583d; border: 1px solid #b4e3cb; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; margin-bottom: 10px; line-height: 1.35; }
+.dz-roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 9px; }
+.dz-role { border: 1.5px solid #d5e0ec; border-radius: 9px; padding: 8px 10px; text-align: left; background: #fbfdff; cursor: pointer; font-family: inherit; }
+.dz-role strong { display: block; font-size: 12.8px; color: var(--t2b-navy); }
+.dz-role span { display: block; font-size: 10.4px; color: var(--t2b-mut); }
+.dz-role.on.ca { background: var(--t2b-yellow); border-color: #c89d14; }
+.dz-role.on.cs { background: var(--t2b-mint); border-color: var(--t2b-pri); }
+.dz-segs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dz-seg { border: 1.5px solid #d5e0ec; border-radius: 999px; background: #fff; color: var(--t2b-navy); font-size: 11px; font-weight: 700; padding: 5px 9px; cursor: pointer; font-family: inherit; }
+.dz-seg.on { background: var(--t2b-navy); border-color: var(--t2b-navy); color: #fff; }
+.dz-prow { display: flex; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fbfdff; margin-bottom: 8px; }
+.dz-prow:focus-within { border-color: var(--t2b-pri); box-shadow: 0 0 0 3px rgba(20,147,106,0.14); }
+.dz-prow.bad { border-color: #dc2626; animation: dzShake 0.28s ease; }
+@keyframes dzShake { 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);} }
+.dz-pref { display: inline-flex; align-items: center; padding: 0 11px; background: #eef3f8; border-right: 1px solid #cbd5e1; font-size: 13.5px; font-weight: 700; }
+.dz-prow input { flex: 1; min-width: 0; height: 47px; border: none; outline: none; padding: 0 12px; font-size: 15px; font-family: inherit; background: transparent; color: var(--t2b-navy); }
+.dz-cta { width: 100%; min-height: 50px; border: none; border-radius: 10px; background: var(--t2b-pri); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 12px 24px -10px rgba(20,147,106,0.58); }
+.dz-cta:hover { background: var(--t2b-pri-d); }
+.dz-cta del { opacity: 0.72; font-weight: 600; font-size: 13px; }
+.dz-err { color: #c53030; font-size: 11.8px; font-weight: 600; margin: 0 0 8px; }
+.dz-fine { font-size: 11.2px; color: var(--t2b-mut); text-align: center; margin: 8px 0 0; }
+/* Ticks, Bonus & 2x2 Stats */
+.dz-ticks { list-style: none; padding: 0; margin: 0 0 13px; display: flex; flex-direction: column; gap: 8px; font-size: 13.2px; color: #2b3a4f; font-weight: 500; }
+.dz-ticks li { display: flex; align-items: flex-start; gap: 8px; }
+.dz-ticks i { color: var(--t2b-pri); font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+.dz-bonus { background: var(--t2b-yellow); border: 1px dashed #c89d14; border-radius: 10px; padding: 9px 12px; font-size: 12.2px; font-weight: 700; color: var(--t2b-navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.dz-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.dz-stat { background: var(--t2b-bg); border: 1px solid var(--t2b-line); border-radius: 10px; padding: 11px; text-align: center; }
+.dz-stat strong { display: block; font-size: 19px; font-weight: 800; color: var(--t2b-navy); }
+.dz-stat span { font-size: 11px; color: var(--t2b-mut); font-weight: 600; }
+/* Bands */
+.dz-band { padding: 30px 18px; border-top: 1px solid var(--t2b-line); background: #fff; }
+.dz-band.dots { background-color: #fbfcfe; background-image: radial-gradient(rgba(15,35,66,0.08) 1px, transparent 1px); background-size: 18px 18px; }
+.dz-band.proof { background: var(--t2b-navy); color: #fff; text-align: center; border-top: none; }
+.dz-band.final { background: linear-gradient(155deg, #0f2342, #126d51); color: #fff; text-align: center; border-top: none; }
+.dz-lbl { font-size: 11.2px; font-weight: 800; color: var(--t2b-pri); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.dz-band h2 { font-size: 21px; font-weight: 800; line-height: 1.22; margin: 0 0 10px; color: var(--t2b-navy); }
+.dz-band.proof h2, .dz-band.final h2 { color: #fff; }
+/* Sticky-Note Included / Excluded */
+.dz-inc { position: relative; background: var(--t2b-mint); border: 1px solid #b4e3cb; border-radius: 8px; padding: 16px 15px 14px; margin-bottom: 12px; }
+.dz-inc h3 { font-size: 14px; color: #0c583d; margin: 0 0 8px; font-weight: 800; }
+.dz-exc { background: var(--t2b-bg); border: 1px solid var(--t2b-line); border-radius: 8px; padding: 13px 15px; }
+.dz-exc h3 { font-size: 13.5px; color: var(--t2b-navy); margin: 0 0 6px; font-weight: 800; }
+.dz-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; font-size: 12.8px; color: #263448; }
+.dz-list li { display: flex; align-items: flex-start; gap: 7px; }
+/* Comparison table */
+.dz-tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--t2b-line); border-left: 3px solid #f29b9b; border-radius: 8px; overflow: hidden; font-size: 12px; }
+.dz-tbl th, .dz-tbl td { padding: 9px 7px; border-bottom: 1px solid #ebf0f6; text-align: center; }
+.dz-tbl th:first-child, .dz-tbl td:first-child { text-align: left; font-weight: 600; }
+.dz-tbl th.hi, .dz-tbl td.hi { background: var(--t2b-mint); color: #0b583d; font-weight: 800; }
+.dz-tbl th { background: #f2f6fb; font-weight: 800; }
+/* Steps */
+.dz-st { display: flex; gap: 11px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed #d5e0ec; }
+.dz-st:last-child { border-bottom: none; }
+.dz-sn { width: 28px; height: 28px; border-radius: 50%; background: var(--t2b-pri); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+.dz-st h3 { font-size: 13.8px; margin: 0 0 2px; font-weight: 800; }
+.dz-st p { font-size: 12.4px; color: var(--t2b-mut); margin: 0; }
+/* Perforated Proof Ticket */
+.dz-avs { display: flex; justify-content: center; margin-bottom: 7px; }
+.dz-avs span { width: 32px; height: 32px; border-radius: 50%; background: #1e3a5f; border: 2px solid var(--t2b-navy); color: #fff; font-size: 10.5px; font-weight: 800; display: grid; place-items: center; margin-left: -7px; }
+.dz-avs span:first-child { margin-left: 0; background: var(--t2b-pri); }
+.dz-pbig { font-size: 42px; font-weight: 900; line-height: 1; margin: 4px 0; }
+.dz-ticket { background: #fef4b8; color: var(--t2b-navy); border-radius: 12px; padding: 16px; margin-top: 16px; position: relative; text-align: left; }
+.dz-ticket::before, .dz-ticket::after { content: ""; position: absolute; top: 52px; width: 16px; height: 16px; border-radius: 50%; background: var(--t2b-navy); }
+.dz-ticket::before { left: -8px; }
+.dz-ticket::after { right: -8px; }
+.dz-tear { border-top: 1.5px dashed rgba(15,35,66,0.22); margin: 11px 0; }
+/* Mistakes 2-col */
+.dz-ms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.dz-m { border-radius: 8px; padding: 11px; border: 1px solid rgba(15,35,66,0.08); font-size: 11.6px; }
+.dz-m.y { background: var(--t2b-yellow); }
+.dz-m.p { background: var(--t2b-pink); }
+.dz-m.m { background: var(--t2b-mint); }
+.dz-m.b { background: #dcebfa; }
+.dz-m strong { display: block; font-size: 12.2px; margin-bottom: 3px; }
+/* Reviews */
+.dz-rev { background: #fff; border: 1px solid var(--t2b-line); border-left: 4px solid #f2c94c; border-radius: 8px; padding: 12px 13px; margin-bottom: 9px; }
+.dz-rev p { font-size: 12.6px; color: #2b3a4f; margin: 4px 0 6px; line-height: 1.45; }
+.dz-rev small { font-size: 11.2px; color: var(--t2b-mut); font-weight: 700; }
+/* FAQs */
+.dz-faq details { border: 1px solid var(--t2b-line); border-left: 4px solid var(--t2b-pri); border-radius: 8px; margin-bottom: 7px; background: #fff; }
+.dz-faq summary { padding: 11px 13px; font-size: 13px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dz-faq summary::-webkit-details-marker { display: none; }
+.dz-faq summary::after { content: "+"; font-size: 17px; color: var(--t2b-pri); font-weight: 800; }
+.dz-faq details[open] summary::after { content: "−"; }
+.dz-faq .a { padding: 0 13px 11px; font-size: 12.4px; color: var(--t2b-mut); line-height: 1.5; }
+/* Footer & Sticky Bar */
+.dz-foot { background: #f8fafc; border-top: 1px solid var(--t2b-line); padding: 18px 16px 24px; font-size: 11.2px; color: var(--t2b-mut); text-align: center; line-height: 1.5; }
+.dz-foot a { color: var(--t2b-navy); font-weight: 600; text-decoration: none; margin: 0 6px; }
+.dz-sticky { position: fixed; bottom: 0; left: 50%; transform: translate(-50%, 110%); width: min(100%, 460px); background: var(--t2b-navy); color: #fff; border-radius: 16px 16px 0 0; padding: 10px 14px 12px; box-shadow: 0 -10px 30px rgba(15,35,66,0.28); z-index: 60; transition: transform 0.25s ease; }
+.dz-sticky.show { transform: translate(-50%, 0); }
+.dz-st-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.4px; font-weight: 700; margin-bottom: 7px; }
+.dz-st-top b { background: #fef4b8; color: var(--t2b-navy); padding: 2px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+</style>
 </head>
-<body class="sm-page pn-theme" data-service-slug="free-consultation" data-service-name="Free 15 Min CA/CS Consultation" data-base-price="₹0">
+<body>
+<div class="dz-page">
+  <div class="dz-strip"><a href="#book"><span class="tag">100% FREE</span> Free 15 Min CA/CS Call (<del>₹499</del> ₹0) &middot; ends in <span class="tm js-tm">09:58</span></a></div>
+  <header class="dz-head">
+    <a href="index.html"><img src="tax2biz.png" alt="Tax2Biz" /></a>
+    <nav><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+  </header>
 
-<header class="header" role="banner">
-    <div class="container">
-      <div class="header-inner">
+  <section class="dz-hero" id="book">
+    <span class="dz-live"><span class="dz-dot"></span> Verified CA &amp; CS help in 15 mins</span>
+    <h1>Get on a Free 15-min call with a <span>CA or CS.</span></h1>
+    <p class="dz-sub">Straight answers on ITR, GST, Audit, Company Registration or ROC &mdash; zero sales script.</p>
 
-        <!-- Logo -->
-        <a href="index.html" class="logo" aria-label="Tax2Biz – Return to homepage">
-          <img src="tax2biz.png" alt="Tax2Biz" class="logo-img" width="128" height="44">
-        </a>
+    <div class="dz-illus">
+      <div class="dz-illus-pill"><span class="dz-dot"></span> 150+ Verified Experts &middot; Tax2Biz Desk</div>
+      
+<svg viewBox="0 0 380 112" width="100%" height="110" aria-hidden="true" style="display:block;margin:0 auto;">
+  <circle cx="44" cy="24" r="13" fill="rgba(254,244,184,0.22)"/><text x="44" y="29" text-anchor="middle" fill="#fef4b8" font-size="13" font-weight="800">₹</text>
+  <circle cx="336" cy="24" r="13" fill="rgba(217,243,231,0.22)"/><text x="336" y="29" text-anchor="middle" fill="#d9f3e7" font-size="13" font-weight="800">✓</text>
+  <g transform="translate(50,38)"><circle cx="28" cy="22" r="15" fill="#fef4b8" stroke="#0f2342" stroke-width="2.4"/><path d="M11 74 C11 49 45 49 45 74" fill="#fff" stroke="#0f2342" stroke-width="2.4"/><circle cx="22" cy="20" r="2" fill="#0f2342"/><circle cx="34" cy="20" r="2" fill="#0f2342"/><path d="M22 28 Q28 33 34 28" stroke="#0f2342" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(120,34)"><circle cx="28" cy="23" r="16" fill="#dcebfa" stroke="#0f2342" stroke-width="2.4"/><path d="M10 78 C10 50 46 50 46 78" fill="#fff" stroke="#0f2342" stroke-width="2.4"/><rect x="17" y="17" width="9" height="6" rx="2" fill="none" stroke="#0f2342" stroke-width="1.8"/><rect x="30" y="17" width="9" height="6" rx="2" fill="none" stroke="#0f2342" stroke-width="1.8"/><path d="M23 30 Q28 34 33 30" stroke="#0f2342" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(190,36)"><circle cx="28" cy="22" r="15" fill="#d9f3e7" stroke="#0f2342" stroke-width="2.4"/><path d="M11 76 C11 49 45 49 45 76" fill="#fff" stroke="#0f2342" stroke-width="2.4"/><circle cx="22" cy="20" r="2" fill="#0f2342"/><circle cx="34" cy="20" r="2" fill="#0f2342"/><path d="M22 28 Q28 33 34 28" stroke="#0f2342" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(260,38)"><circle cx="28" cy="22" r="15" fill="#fbe1e6" stroke="#0f2342" stroke-width="2.4"/><path d="M11 74 C11 49 45 49 45 74" fill="#fff" stroke="#0f2342" stroke-width="2.4"/><circle cx="22" cy="20" r="2" fill="#0f2342"/><circle cx="34" cy="20" r="2" fill="#0f2342"/><path d="M22 28 Q28 33 34 28" stroke="#0f2342" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+</svg>
+    </div>
 
-        <!-- Desktop Navigation -->
-        <nav class="nav" role="navigation" aria-label="Main navigation">
-
-          <!-- 1. Tax & Audit -->
-          <div class="nav-item">
-            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
-              Tax &amp; Audit <i class="ph ph-caret-down caret" aria-hidden="true"></i>
-            </button>
-            <div class="mega-menu align-left" role="menu" style="min-width: 600px;">
-              <div class="mega-columns-wrap">
-                <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> Tax Filing</div>
-                  <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="self-itr-filing.html" role="menuitem"><i class="ph ph-file-text" aria-hidden="true"></i>ITR-1 Filing</a></li>
-                    <li><a class="mega-link" href="itr-2-filing.html" role="menuitem"><i class="ph ph-chart-line" aria-hidden="true"></i>ITR-2 Filing</a></li>
-                    <li><a class="mega-link" href="itr-3-filing.html" role="menuitem"><i class="ph ph-briefcase" aria-hidden="true"></i>ITR-3 Filing</a></li>
-                    <li><a class="mega-link" href="itr-4-filing.html" role="menuitem"><i class="ph ph-calculator" aria-hidden="true"></i>ITR-4 Filing</a></li>
-                    <li><a class="mega-link" href="itr-5-6-filing.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>ITR-5/6 Filing</a></li>
-                  </ul>
-                </div>
-                <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-seal-check" aria-hidden="true"></i> Accounting &amp; Audit</div>
-                  <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="tax-audit.html" role="menuitem"><i class="ph ph-checks" aria-hidden="true"></i>Tax Audit</a></li>
-                    <li><a class="mega-link" href="pvt-ltd-statutory-audit.html" role="menuitem"><i class="ph ph-shield-check" aria-hidden="true"></i>Pvt Ltd statutory audit</a></li>
-                    <li><a class="mega-link" href="llp-statutory-audit.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>LLP statutory audit</a></li>
-                    <li><a class="mega-link" href="tax-audit-pvt-ltd-bundle.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>Tax Audit + PVT LTd Statutory Audit. + ITR6</a></li>
-                    <li><a class="mega-link" href="tax-audit-llp-bundle.html" role="menuitem"><i class="ph ph-folder-notch" aria-hidden="true"></i>Tax Audit + LLP Statutory Audit. + ITR5</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. Business Registration & Changes -->
-          <div class="nav-item">
-            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
-              Business Registration &amp; Changes <i class="ph ph-caret-down caret" aria-hidden="true"></i>
-            </button>
-            <div class="mega-menu mega-menu-4col align-center" role="menu" style="min-width: 940px;">
-              <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-buildings" aria-hidden="true"></i> Business Registration</div>
-                <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="private-limited-company-registration.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>Private Limited Company Registration</a></li>
-                  <li><a class="mega-link" href="llp-registration.html" role="menuitem"><i class="ph ph-users-three" aria-hidden="true"></i>LLP Registration</a></li>
-                  <li><a class="mega-link" href="opc-registration.html" role="menuitem"><i class="ph ph-user-square" aria-hidden="true"></i>One Person Company (OPC) Registration</a></li>
-                  <li><a class="mega-link" href="partnership-firm-registration.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>Partnership Firm Registration</a></li>
-                  <li><a class="mega-link" href="proprietorship-registration.html" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Proprietorship Setup</a></li>
-                </ul>
-              </div>
-              <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Company &amp; LLP Changes</div>
-                <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="director-change.html" role="menuitem"><i class="ph ph-user-switch" aria-hidden="true"></i>Director Change – Appointment / Resignation / Replacement</a></li>
-                  <li><a class="mega-link" href="company-name-change.html" role="menuitem"><i class="ph ph-pencil-line" aria-hidden="true"></i>Company Name Change</a></li>
-                  <li><a class="mega-link" href="registered-office-change.html" role="menuitem"><i class="ph ph-map-pin" aria-hidden="true"></i>Registered Office Change</a></li>
-                  <li><a class="mega-link" href="llp-partner-change.html" role="menuitem"><i class="ph ph-users" aria-hidden="true"></i>Appointment / Resignation of LLP Designated Partner</a></li>
-                </ul>
-              </div>
-              <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-fingerprint" aria-hidden="true"></i> Digital Signature &amp; ID</div>
-                <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="new-dsc.html" role="menuitem"><i class="ph ph-pen-nib" aria-hidden="true"></i>New DSC – Individual / Director</a></li>
-                  <li><a class="mega-link" href="dsc-renewal.html" role="menuitem"><i class="ph ph-arrows-counter-clockwise" aria-hidden="true"></i>DSC Renewal / Reissue</a></li>
-                  <li><a class="mega-link" href="din-application.html" role="menuitem"><i class="ph ph-identification-badge" aria-hidden="true"></i>DIN Application / Allotment</a></li>
-                </ul>
-              </div>
-              <div class="mega-col">
-                <div class="mega-col-title"><i class="ph ph-shield-check" aria-hidden="true"></i> Compliance &amp; Add-ons</div>
-                <ul class="mega-links" role="none">
-                  <li><a class="mega-link" href="pvt-ltd-annual-compliance.html" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Private Limited Company – ROC Annual Compliance</a></li>
-                  <li><a class="mega-link" href="llp-annual-compliance.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>LLP Annual Compliance</a></li>
-                  <li><a class="mega-link" href="msme-registration.html" role="menuitem"><i class="ph ph-medal" aria-hidden="true"></i>Udyam / MSME Registration</a></li>
-                  <li><a class="mega-link" href="startup-india-registration.html" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India Registration</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. GST & Accounting -->
-          <div class="nav-item">
-            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
-              GST &amp; Accounting <i class="ph ph-caret-down caret" aria-hidden="true"></i>
-            </button>
-            <div class="mega-menu align-center" role="menu" style="min-width: 780px;">
-              <div class="mega-columns-wrap">
-                <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> GST Services</div>
-                  <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="gst-registration.html" role="menuitem"><i class="ph ph-plus-circle" aria-hidden="true"></i>GST Registration</a></li>
-                    <li><a class="mega-link" href="monthly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar" aria-hidden="true"></i>Monthly GST Return Filing</a></li>
-                    <li><a class="mega-link" href="quarterly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Quarterly GST Return Filing</a></li>
-                    <li><a class="mega-link" href="annual-gst-return-filing.html" role="menuitem"><i class="ph ph-archive" aria-hidden="true"></i>Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a></li>
-                  </ul>
-                </div>
-                <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-calculator" aria-hidden="true"></i> Accounting</div>
-                  <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="monthly-bookkeeping.html" role="menuitem"><i class="ph ph-book-open" aria-hidden="true"></i>Bookkeeping / Accounting – Monthly</a></li>
-                    <li><a class="mega-link" href="quarterly-bookkeeping.html" role="menuitem"><i class="ph ph-notebook" aria-hidden="true"></i>Bookkeeping / Accounting – Quarterly</a></li>
-                  </ul>
-                </div>
-                <div class="mega-col">
-                  <div class="mega-col-title"><i class="ph ph-package" aria-hidden="true"></i> Combined Packages</div>
-                  <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="combined-monthly-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Monthly Package</a></li>
-                    <li><a class="mega-link" href="combined-quarterly-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Quarterly Package</a></li>
-                    <li><a class="mega-link" href="combined-annual-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Combined Annual Package</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4. Trademark -->
-          <div class="nav-item">
-            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
-              Trademark <i class="ph ph-caret-down caret" aria-hidden="true"></i>
-            </button>
-            <div class="mega-menu align-right" role="menu" style="min-width: 440px;">
-              <div class="mega-columns-wrap">
-                <div class="mega-col" style="min-width: 100%;">
-                  <div class="mega-col-title"><i class="ph ph-trademark" aria-hidden="true"></i> Trademark Services</div>
-                  <ul class="mega-links" role="none">
-                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-trademark" aria-hidden="true"></i>Trademark Registration – Application Only</a></li>
-                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-gavel" aria-hidden="true"></i>Trademark Registration – Including Objection Reply &amp; Hearing</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </nav>
-
-        <!-- Desktop CTA -->
-        <div class="header-actions">
-          <a href="free-consultation.html" class="btn btn-primary btn-sm" style="white-space:nowrap;">Free 15 Min CA/CS Consultation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false">
-            <i class="ph ph-list" aria-hidden="true"></i>
-          </button>
-        </div>
-
+    <div class="dz-offer">
+      <span class="dz-tape" aria-hidden="true"></span>
+      <div class="dz-offer-top">
+        <div><div class="dz-kicker">15-min 1-on-1 expert call</div><div><span class="dz-price">₹0</span><span class="dz-was">₹499</span></div></div>
+        <span class="dz-badge-y">100% FREE</span>
       </div>
-    </div>
-    <a href="free-consultation.html" class="m-header-cta-bar" aria-label="Book Free 15 Min CA or CS Consultation">
-    <span>Free 15 Min CA/CS Consultation</span>
-    <span class="m-cta-badge"><del>₹499</del> ₹0</span>
-    <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-  </a>
-</header>
+      <div class="dz-timer-bar"><i class="ph-bold ph-timer"></i> Launch offer ends in <b class="js-tm">09:58</b></div>
 
-<div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-  <div class="drawer-nav">
-
-    <!-- Direct CA Helpline Strip -->
-    <div class="drawer-support-strip">
-      <div class="drawer-support-left">
-        <div class="drawer-support-icon">
-          <i class="ph-bold ph-phone-call"></i>
-        </div>
-        <div class="drawer-support-info">
-          <span class="drawer-support-label">Direct CA Helpline</span>
-          <a href="tel:+919876543210" class="drawer-support-number">+91 98765 43210</a>
-        </div>
+      <div class="dz-roles">
+        <button type="button" class="dz-role ca on" data-role="CA"><strong>Need a CA</strong><span>GST, ITR, Audit &amp; Books</span></button>
+        <button type="button" class="dz-role cs" data-role="CS"><strong>Need a CS</strong><span>Company Reg &amp; ROC</span></button>
       </div>
-      <a href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20tax%20and%20compliance%20help" class="drawer-support-whatsapp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
-        <i class="ph-bold ph-whatsapp-logo"></i>
-      </a>
+      <div class="dz-segs" id="fc-segs"></div>
+
+      <div class="dz-prow" id="dz-pr"><span class="dz-pref">+91</span><input type="tel" class="js-ph" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" /></div>
+      <p class="dz-err" id="dz-err" hidden></p>
+      <button type="button" class="dz-cta js-go" id="fc-cta">Book Free CA Call &mdash; ₹0 <del>₹499</del></button>
+      <p class="dz-fine">OTP popup confirms number &rarr; Next page: Details &amp; Slot</p>
     </div>
 
-    <!-- 1. Tax & Audit -->
-    <div class="drawer-nav-item">
-      <button class="drawer-trigger" aria-expanded="false">
-        <span class="drawer-trigger-title"><i class="ph ph-receipt"></i> Tax &amp; Audit</span>
-        <i class="ph ph-caret-down drawer-caret"></i>
-      </button>
-      <div class="drawer-submenu">
-        <div class="drawer-sub-title"><i class="ph ph-receipt"></i> Tax Filing</div>
-        <a class="drawer-link" href="self-itr-filing.html"><i class="ph ph-file-text"></i> ITR-1 Filing</a>
-        <a class="drawer-link" href="itr-2-filing.html"><i class="ph ph-chart-line"></i> ITR-2 Filing</a>
-        <a class="drawer-link" href="itr-3-filing.html"><i class="ph ph-briefcase"></i> ITR-3 Filing</a>
-        <a class="drawer-link" href="itr-4-filing.html"><i class="ph ph-calculator"></i> ITR-4 Filing</a>
-        <a class="drawer-link" href="itr-5-6-filing.html"><i class="ph ph-buildings"></i> ITR-5/6 Filing</a>
+    <ul class="dz-ticks">
+      <li><i class="ph-fill ph-check-circle"></i><span>ICAI / ICSI qualified expert assigned cleanly</span></li>
+      <li><i class="ph-fill ph-check-circle"></i><span>Phone, Google Meet or WhatsApp &mdash; your pick</span></li>
+      <li><i class="ph-fill ph-check-circle"></i><span>Clear govt fee vs professional fee split</span></li>
+    </ul>
+    <div class="dz-bonus"><i class="ph-fill ph-gift"></i><span>FREE bonus: Written checklist + CA in Your Pocket app invite</span></div>
+    <div class="dz-stats">
+      <div class="dz-stat"><strong>10,000+</strong><span>Clients guided</span></div>
+      <div class="dz-stat"><strong>4.9 &#9733;</strong><span>Average rating</span></div>
+      <div class="dz-stat"><strong>₹499 &rarr; ₹0</strong><span>First call free</span></div>
+      <div class="dz-stat"><strong>15 Mins</strong><span>Focused 1-on-1</span></div>
+    </div>
+  </section>
 
-        <div class="drawer-sub-title"><i class="ph ph-seal-check"></i> Accounting &amp; Audit</div>
-        <a class="drawer-link" href="tax-audit.html"><i class="ph ph-checks"></i> Tax Audit</a>
-        <a class="drawer-link" href="pvt-ltd-statutory-audit.html"><i class="ph ph-shield-check"></i> Pvt Ltd statutory audit</a>
-        <a class="drawer-link" href="llp-statutory-audit.html"><i class="ph ph-handshake"></i> LLP statutory audit</a>
-        <a class="drawer-link" href="tax-audit-pvt-ltd-bundle.html"><i class="ph ph-files"></i> Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
-        <a class="drawer-link" href="tax-audit-llp-bundle.html"><i class="ph ph-folder-notch"></i> Tax Audit + LLP Statutory Audit. + ITR5</a>
+  <section class="dz-band">
+    <div class="dz-lbl">What&rsquo;s Included</div>
+    <h2>One right expert for your exact query</h2>
+    <div class="dz-inc">
+      <h3>&#10003; Your CA or CS covers</h3>
+      <ul class="dz-list">
+        <li><i class="ph-bold ph-check" style="color:#14936a;"></i><span>Right ITR form, GST scheme or Pvt Ltd vs LLP</span></li>
+        <li><i class="ph-bold ph-check" style="color:#14936a;"></i><span>Deadlines, penalties &amp; document checklist</span></li>
+        <li><i class="ph-bold ph-check" style="color:#14936a;"></i><span>Exact official govt fee estimate upfront</span></li>
+      </ul>
+    </div>
+    <div class="dz-exc">
+      <h3>Not included</h3>
+      <ul class="dz-list"><li><i class="ph-bold ph-minus" style="color:#64748b;"></i><span>Actual filing or audit reports (quoted separately only if you proceed)</span></li></ul>
+    </div>
+  </section>
+
+  <section class="dz-band dots">
+    <div class="dz-lbl">Why Tax2Biz</div>
+    <h2>Better than guessing on Google</h2>
+    <table class="dz-tbl">
+      <thead><tr><th>Feature</th><th>Google / YT</th><th class="hi">Tax2Biz</th></tr></thead>
+      <tbody>
+        <tr><td>Specific to your case</td><td>Generic</td><td class="hi">&#10003; Yes</td></tr>
+        <tr><td>FY 2025-26 rules</td><td>Outdated</td><td class="hi">&#10003; Current</td></tr>
+        <tr><td>Real CA / CS</td><td>&#10007; No</td><td class="hi">&#10003; Yes</td></tr>
+        <tr><td>Cost today</td><td>Time lost</td><td class="hi"><del>₹499</del> ₹0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="dz-band" id="how">
+    <div class="dz-lbl">How It Works</div>
+    <h2>Four quick steps</h2>
+    <div class="dz-st"><div class="dz-sn">1</div><div><h3>Verify OTP popup</h3><p>Confirm your WhatsApp number in 10 seconds.</p></div></div>
+    <div class="dz-st"><div class="dz-sn">2</div><div><h3>Share basic details</h3><p>Name, city/state &amp; email on our clean step page.</p></div></div>
+    <div class="dz-st"><div class="dz-sn">3</div><div><h3>₹499 &rarr; ₹0 summary</h3><p>No card or UPI requested.</p></div></div>
+    <div class="dz-st"><div class="dz-sn">4</div><div><h3>Pick slot &amp; connect</h3><p>Instant call or scheduled date &amp; time.</p></div></div>
+  </section>
+
+  <section class="dz-band proof">
+    <div class="dz-avs"><span>AK</span><span>RS</span><span>PM</span><span>VD</span></div>
+    <div style="color:#fde047;letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="dz-pbig">10,000+</div>
+    <div style="font-size:12.5px;color:#cbd5e1;">filings &amp; calls completed &middot; 4.9&#9733; avg</div>
+    <div class="dz-ticket">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10.5px;font-weight:700;color:#4f4a33;">YOUR CA/CS CALL, TODAY</div><div style="font-size:22px;font-weight:900;"><del style="color:#7c8798;font-size:14px;">₹499</del> ₹0 FREE</div></div>
+        <span style="background:#0f2342;color:#fff;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:6px;">FREE</span>
       </div>
+      <div class="dz-tear"></div>
+      <div class="dz-prow" style="background:#fff;"><span class="dz-pref">+91</span><input type="tel" class="js-ph" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" /></div>
+      <button type="button" class="dz-cta js-go">Claim Free Slot &rarr;</button>
     </div>
+  </section>
 
-    <!-- 2. Business Registration & Changes -->
-    <div class="drawer-nav-item">
-      <button class="drawer-trigger" aria-expanded="false">
-        <span class="drawer-trigger-title"><i class="ph ph-buildings"></i> Business Registration &amp; Changes</span>
-        <i class="ph ph-caret-down drawer-caret"></i>
-      </button>
-      <div class="drawer-submenu">
-        <div class="drawer-sub-title"><i class="ph ph-buildings"></i> Business Registration</div>
-        <a class="drawer-link" href="private-limited-company-registration.html"><i class="ph ph-buildings"></i> Private Limited Company Registration</a>
-        <a class="drawer-link" href="llp-registration.html"><i class="ph ph-users-three"></i> LLP Registration</a>
-        <a class="drawer-link" href="opc-registration.html"><i class="ph ph-user-square"></i> One Person Company (OPC) Registration</a>
-        <a class="drawer-link" href="partnership-firm-registration.html"><i class="ph ph-handshake"></i> Partnership Firm Registration</a>
-        <a class="drawer-link" href="proprietorship-registration.html"><i class="ph ph-user"></i> Proprietorship Setup</a>
+  <section class="dz-band dots">
+    <div class="dz-lbl">Reviews</div>
+    <h2>Short &amp; real feedback</h2>
+    <div class="dz-rev"><div style="color:#f59e0b;font-size:12px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Saved me from filing the wrong ITR form for F&amp;O losses. Clear 15-min call.&rdquo;</p><small>Rohan M. &middot; Pune &middot; CA Call</small></div>
+    <div class="dz-rev"><div style="color:#f59e0b;font-size:12px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;CS explained Pvt Ltd vs LLP audit rules cleanly in one call.&rdquo;</p><small>Neha S. &middot; Bengaluru &middot; CS Call</small></div>
+  </section>
 
-        <div class="drawer-sub-title"><i class="ph ph-arrows-clockwise"></i> Company &amp; LLP Changes</div>
-        <a class="drawer-link" href="director-change.html"><i class="ph ph-user-switch"></i> Director Change – Appointment / Resignation / Replacement</a>
-        <a class="drawer-link" href="company-name-change.html"><i class="ph ph-pencil-line"></i> Company Name Change</a>
-        <a class="drawer-link" href="registered-office-change.html"><i class="ph ph-map-pin"></i> Registered Office Change</a>
-        <a class="drawer-link" href="llp-partner-change.html"><i class="ph ph-users"></i> Appointment / Resignation of LLP Designated Partner</a>
-
-        <div class="drawer-sub-title"><i class="ph ph-fingerprint"></i> Digital Signature &amp; ID</div>
-        <a class="drawer-link" href="new-dsc.html"><i class="ph ph-pen-nib"></i> New DSC – Individual / Director</a>
-        <a class="drawer-link" href="dsc-renewal.html"><i class="ph ph-arrows-counter-clockwise"></i> DSC Renewal / Reissue</a>
-        <a class="drawer-link" href="din-application.html"><i class="ph ph-identification-badge"></i> DIN Application / Allotment</a>
-
-        <div class="drawer-sub-title"><i class="ph ph-shield-check"></i> Compliance &amp; Add-ons</div>
-        <a class="drawer-link" href="pvt-ltd-annual-compliance.html"><i class="ph ph-folder-open"></i> Private Limited Company – ROC Annual Compliance</a>
-        <a class="drawer-link" href="llp-annual-compliance.html"><i class="ph ph-files"></i> LLP Annual Compliance</a>
-        <a class="drawer-link" href="msme-registration.html"><i class="ph ph-medal"></i> Udyam / MSME Registration</a>
-        <a class="drawer-link" href="startup-india-registration.html"><i class="ph ph-rocket-launch"></i> Startup India Registration</a>
-      </div>
+  <section class="dz-band" id="faq">
+    <div class="dz-lbl">FAQ</div>
+    <h2>Questions before you book</h2>
+    <div class="dz-faq">
+      <details open><summary>Is this call really ₹0?</summary><div class="a">Yes &mdash; ₹499 is waived automatically with zero card/UPI details needed.</div></details>
+      <details><summary>CA vs CS &mdash; who do I pick?</summary><div class="a"><strong>CA</strong> for GST, ITR, Audit &amp; Books. <strong>CS</strong> for Company/LLP Reg, ROC &amp; Director changes.</div></details>
+      <details><summary>Is this a sales pitch call?</summary><div class="a">No &mdash; practical eligibility, deadline &amp; fee clarity first.</div></details>
     </div>
+  </section>
 
-    <!-- 3. GST & Accounting -->
-    <div class="drawer-nav-item">
-      <button class="drawer-trigger" aria-expanded="false">
-        <span class="drawer-trigger-title"><i class="ph ph-calculator"></i> GST &amp; Accounting</span>
-        <i class="ph ph-caret-down drawer-caret"></i>
-      </button>
-      <div class="drawer-submenu">
-        <div class="drawer-sub-title"><i class="ph ph-receipt"></i> GST Services</div>
-        <a class="drawer-link" href="gst-registration.html"><i class="ph ph-plus-circle"></i> GST Registration</a>
-        <a class="drawer-link" href="monthly-gst-return-filing.html"><i class="ph ph-calendar"></i> Monthly GST Return Filing</a>
-        <a class="drawer-link" href="quarterly-gst-return-filing.html"><i class="ph ph-calendar-blank"></i> Quarterly GST Return Filing</a>
-        <a class="drawer-link" href="annual-gst-return-filing.html"><i class="ph ph-archive"></i> Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
+  <section class="dz-band final">
+    <h2>Sort your tax or company doubts today.</h2>
+    <div class="dz-prow" style="border:none;background:#fff;margin-top:12px;"><span class="dz-pref">+91</span><input type="tel" class="js-ph" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" /></div>
+    <button type="button" class="dz-cta js-go" style="background:#fef4b8;color:#0f2342;box-shadow:none;">Book Free Call &mdash; ₹0 <del>₹499</del></button>
+  </section>
 
-        <div class="drawer-sub-title"><i class="ph ph-calculator"></i> Accounting</div>
-        <a class="drawer-link" href="monthly-bookkeeping.html"><i class="ph ph-book-open"></i> Bookkeeping / Accounting – Monthly</a>
-        <a class="drawer-link" href="quarterly-bookkeeping.html"><i class="ph ph-notebook"></i> Bookkeeping / Accounting – Quarterly</a>
-
-        <div class="drawer-sub-title"><i class="ph ph-package"></i> Combined Packages</div>
-        <a class="drawer-link" href="combined-monthly-package.html"><i class="ph ph-package"></i> Combined Monthly Package</a>
-        <a class="drawer-link" href="combined-quarterly-package.html"><i class="ph ph-package"></i> Combined Quarterly Package</a>
-        <a class="drawer-link" href="combined-annual-package.html"><i class="ph ph-package"></i> Combined Annual Package</a>
-      </div>
-    </div>
-
-    <!-- 4. Trademark -->
-    <div class="drawer-nav-item">
-      <button class="drawer-trigger" aria-expanded="false">
-        <span class="drawer-trigger-title"><i class="ph ph-trademark"></i> Trademark</span>
-        <i class="ph ph-caret-down drawer-caret"></i>
-      </button>
-      <div class="drawer-submenu">
-        <div class="drawer-sub-title"><i class="ph ph-trademark"></i> Trademark Services</div>
-        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-trademark"></i> Trademark Registration – Application Only</a>
-        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-gavel"></i> Trademark Registration – Including Objection Reply &amp; Hearing</a>
-      </div>
-    </div>
-
-    <div class="drawer-actions">
-      <a href="free-consultation.html" class="btn btn-primary" style="grid-column:1 / -1;width:100%;justify-content:center;">Free 15 Min CA/CS Consultation <i class="ph ph-arrow-right"></i></a>
-    </div>
-  </div>
+  <footer class="dz-foot">
+    <div>&copy; 2026 Tax2Biz &bull; Private facilitation platform (not a govt portal)</div>
+    <div style="margin-top:6px;"><a href="privacy-policy.html">Privacy</a><a href="terms-and-conditions.html">Terms</a><a href="refund-policy.html">Refund</a><a href="disclaimer.html">Disclaimer</a></div>
+  </footer>
 </div>
 
-<main id="main" role="main">
-  <section class="sm-hero" id="hero-inquiry">
-    <div class="container">
-      <div class="sm-hero-grid">
-        <div class="sm-hero-copy">
-          <nav class="sm-breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a>
-            <i class="ph ph-caret-right" aria-hidden="true"></i>
-            <span>Free Advisory</span>
-          </nav>
-          <div>
-            <span class="fc-price-tag"><i class="ph-fill ph-sparkle" style="color:#14936a;"></i> First Call Offer: <del>₹499</del> <em>₹0 FREE</em></span>
-          </div>
-          <h1>Talk to a Verified <span class="sm-accent">CA or CS Free</span> for 15 Minutes.</h1>
-          <p class="sm-lead">Not sure whether to file ITR-2 or ITR-3, incorporate Pvt Ltd vs LLP, or fix a GST/ROC notice? Pick your expert below and lock a free 15-minute slot.</p>
-          <div class="sm-trust-row">
-            <span class="sm-pill"><i class="ph-bold ph-seal-check"></i> ICAI / ICSI Verified</span>
-            <span class="sm-pill"><i class="ph-bold ph-clock"></i> 15-Min Focused Call</span>
-            <span class="sm-pill"><i class="ph-bold ph-shield-check"></i> Zero Sales Pressure</span>
-          </div>
-          <div class="sm-kit-note">
-            <span class="sm-pin" aria-hidden="true"></span>
-            <div class="sm-kit-head">
-              <div><span class="sm-kit-price">₹0</span><span class="sm-kit-was">₹499</span><span class="sm-pkg-sub">Limited-time free advisory</span></div>
-              <span class="sm-kit-turn">&#9889; Next-Day Slots Open</span>
-            </div>
-            <ul class="sm-kit-list">
-              <li><i class="ph-bold ph-check-circle"></i><span>Exact entity or ITR form advice</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>Penalty &amp; due-date check</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>Clear document checklist</span></li>
-              <li><i class="ph-bold ph-check-circle"></i><span>Honest govt-fee estimate</span></li>
-            </ul>
-            <p class="sm-kit-foot">Coupon <strong>TAX2BIZFREE</strong> is applied automatically on the next screen — no card or UPI needed.</p>
-          </div>
-        </div>
+<div class="dz-sticky" id="dz-sticky">
+  <div class="dz-st-top"><span>Free 15 Min CA/CS Call (<del>₹499</del> ₹0)</span><b class="js-tm">09:58</b></div>
+  <button type="button" class="dz-cta" style="min-height:44px;font-size:14px;" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book Free Call Now &rarr;</button>
+</div>
 
-        <div class="sm-hero-form-col">
-          <div class="sm-form-card">
-            <span class="sm-tape" aria-hidden="true"></span>
-            <span class="sm-form-badge">Step 1 of 3 &bull; <del style="opacity:.65;margin-right:3px;">₹499</del> ₹0 Free</span>
-            <h2>Book Your Free 15 Min Call</h2>
-            <p class="sm-form-sub">Choose CA or CS to see matching topics.</p>
-
-            <form id="fc-form" novalidate>
-              <div class="fc-role-grid" role="radiogroup" aria-label="Choose expert type">
-                <button type="button" class="fc-role-btn is-ca is-active" data-role="CA">
-                  <strong>&#128202; Need a CA</strong>
-                  <span>GST, ITR, Audit, Books &amp; Tax</span>
-                </button>
-                <button type="button" class="fc-role-btn is-cs" data-role="CS">
-                  <strong>&#9878;&#65039; Need a CS</strong>
-                  <span>Company Reg, ROC &amp; MCA</span>
-                </button>
-              </div>
-
-              <div class="sm-field" style="margin-bottom:8px;">
-                <label id="fc-seg-label">Select CA Topic</label>
-                <div class="fc-seg-grid" id="fc-segs"></div>
-              </div>
-
-              <div class="fc-two">
-                <div class="sm-field">
-                  <label for="fc-name">Full Name</label>
-                  <input class="sm-input" id="fc-name" type="text" placeholder="Your full name" />
-                </div>
-                <div class="sm-field">
-                  <label for="fc-dob">Date of Birth</label>
-                  <input class="sm-input" id="fc-dob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" />
-                </div>
-              </div>
-
-              <div class="fc-two">
-                <div class="sm-field">
-                  <label for="fc-email">Email Address</label>
-                  <input class="sm-input" id="fc-email" type="email" placeholder="you@company.com" />
-                </div>
-                <div class="sm-field">
-                  <label for="fc-phone">Mobile Number (+91)</label>
-                  <div class="sm-phone-wrap">
-                    <span class="sm-phone-prefix">+91</span>
-                    <input class="sm-input" id="fc-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" />
-                  </div>
-                </div>
-              </div>
-
-              <button type="submit" class="sm-submit" style="margin-top:6px;">
-                <span>Claim Free Slot (<del style="opacity:.75;margin:0 3px;">₹499</del> ₹0)</span>
-                <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-              </button>
-            </form>
-            <p class="sm-form-note"><i class="ph-fill ph-lock-key"></i> Instant calendar slot on next step &bull; 100% confidential</p>
-          </div>
-        </div>
-      </div>
+<div class="sm-otp-overlay" id="dz-otp-ov" role="dialog" aria-modal="true" aria-labelledby="dz-otp-t">
+  <div class="sm-otp-card">
+    <span class="sm-tape" aria-hidden="true"></span>
+    <button type="button" class="sm-otp-close" id="dz-otp-close" aria-label="Close">&times;</button>
+    <h3 id="dz-otp-t">Verify Your Mobile</h3>
+    <p>Enter 6-digit demo OTP sent to <strong id="dz-otp-ph">+91</strong></p>
+    <div class="sm-otp-boxes">
+      <input class="sm-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP 1"/>
+      <input class="sm-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP 2"/>
+      <input class="sm-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP 3"/>
+      <input class="sm-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP 4"/>
+      <input class="sm-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP 5"/>
+      <input class="sm-otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP 6"/>
     </div>
-  </section>
-
-  <!-- CA vs CS Guide -->
-  <section class="sm-sec sm-sec-white">
-    <div class="container">
-      <div class="sm-head">
-        <h2>Should You Talk to a CA or a CS?</h2>
-        <p>Pick the right specialist so every minute of your 15-minute session counts.</p>
-      </div>
-      <div class="sm-sheet">
-        <table class="sm-table">
-          <thead><tr><th>Expert</th><th>Best Topics Covered</th><th>Typical Outcome</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Chartered Accountant (CA)</strong></td><td>GST Registration &amp; Returns, ITR-1 to ITR-6, Tax &amp; Statutory Audit, Bookkeeping, TDS, Notice Replies</td><td>Right ITR/GST plan, tax-saving roadmap &amp; penalty check</td></tr>
-            <tr><td><strong>Company Secretary (CS)</strong></td><td>Pvt Ltd / OPC / LLP Registration, ROC Annual Compliance (AOC-4 / MGT-7), Director &amp; Partner Changes, Name / Office Shift, DIN / DSC, Startup India</td><td>Best entity structure, MCA V3 checklist &amp; transparent govt-fee estimate</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- What Happens Next -->
-  <section class="sm-sec sm-sec-dots">
-    <div class="container">
-      <div class="sm-head">
-        <h2>How Your Free 15-Minute Consultation Works</h2>
-        <p>From topic selection to personalized action plan in 4 crisp steps.</p>
-      </div>
-      <div class="sm-steps">
-        <div class="sm-step"><div class="sm-step-num">1</div><h3>Pick CA or CS &amp; Topic</h3><p>Select the exact segment — GST, ITR, Audit, Company Reg or ROC compliance.</p></div>
-        <div class="sm-step"><div class="sm-step-num">2</div><h3>₹499 &rarr; ₹0 Checkout</h3><p>Promo code applies automatically so your first 15-min call costs ₹0.</p></div>
-        <div class="sm-step"><div class="sm-step-num">3</div><h3>Choose Date &amp; Slot</h3><p>Book Phone Call, Google Meet or WhatsApp Call at a time that suits you.</p></div>
-        <div class="sm-step"><div class="sm-step-num">4</div><h3>Get Clear Action Plan</h3><p>Walk away with exact forms, deadlines, documents &amp; honest fee clarity.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 Benefits -->
-  <section class="sm-sec sm-sec-graph">
-    <div class="container">
-      <div class="sm-head">
-        <h2>What Makes Tax2Biz Calls Worth Your 15 Minutes</h2>
-        <p>Real qualified experts — never pushy call-center scripts.</p>
-      </div>
-      <div class="sm-notes-4">
-        <div class="sm-note c-y"><span class="sm-pin"></span><h3>No Hard Sell</h3><p>Honest answers even if you decide to DIY or wait until next quarter.</p></div>
-        <div class="sm-note c-m"><span class="sm-pin"></span><h3>Exact Fee Clarity</h3><p>Know professional fee vs official govt challans &amp; stamp duty upfront.</p></div>
-        <div class="sm-note c-b"><span class="sm-pin"></span><h3>Calendar Invite</h3><p>Downloadable .ics reminder plus instant WhatsApp confirmation.</p></div>
-        <div class="sm-note c-p"><span class="sm-pin"></span><h3>CA in Your Pocket</h3><p>Keep notes, checklists &amp; future due dates handy in our upcoming app.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQs -->
-  <section class="sm-sec sm-sec-white">
-    <div class="container">
-      <div class="sm-head"><h2>Frequently Asked Questions</h2><p>Quick answers about your free CA/CS consultation.</p></div>
-      <div class="sm-faqs">
-        <div class="sm-faq is-open"><button type="button" class="sm-faq-q" aria-expanded="true"><span>Is the ₹499 consultation fee really ₹0?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">Yes! First-time callers get the entire 15-minute 1-on-1 session at <strong>₹0</strong> (standard fee ₹499 waived automatically via <strong>TAX2BIZFREE</strong>). No card or UPI is requested.</div></div>
-        <div class="sm-faq"><button type="button" class="sm-faq-q" aria-expanded="false"><span>Can I switch between CA and CS topics later?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">Of course — if your query overlaps (for example, incorporating a Pvt Ltd AND registering GST), our team loops in both experts on your follow-up checklist.</div></div>
-        <div class="sm-faq"><button type="button" class="sm-faq-q" aria-expanded="false"><span>How will the expert connect with me?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">On the scheduling screen you can choose <strong>Phone Call</strong>, <strong>Google Meet</strong> or <strong>WhatsApp Call</strong>, along with your preferred date and 15-minute IST slot.</div></div>
-        <div class="sm-faq"><button type="button" class="sm-faq-q" aria-expanded="false"><span>Is my business and tax data confidential?</span><i class="ph-bold ph-caret-down"></i></button><div class="sm-faq-a">100%. Details shared during your consultation stay strictly between you and your assigned Tax2Biz CA/CS under professional confidentiality norms.</div></div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="sm-pocket-band">
-    <div class="container">
-      <div class="sm-pocket-card">
-        <div class="sm-pocket-left">
-          <span class="sm-pocket-badge">&#128241; Mobile App &bull; Coming Soon</span>
-          <h2>Tax2Biz &mdash; <span>Your CA, Now in Your Pocket!</span></h2>
-          <p>Manage every GST, ITR & ROC call, track every filing live, get GST &amp; ROC deadline alerts and chat with your assigned CA/CS &mdash; all from one simple mobile app.</p>
-          <div class="sm-pocket-feats">
-            <span><i class="ph-fill ph-check-circle"></i> Live Filing Status</span>
-            <span><i class="ph-fill ph-check-circle"></i> Due-Date Reminders</span>
-            <span><i class="ph-fill ph-check-circle"></i> Direct CA/CS Chat</span>
-          </div>
-          <div class="sm-pocket-ctas">
-            <a href="free-consultation.html" class="sm-pocket-btn"><i class="ph-bold ph-phone-call"></i> Book Free 15 Min Call</a>
-            <span class="sm-pocket-stores">Launching soon on Google Play &amp; App Store</span>
-          </div>
-        </div>
-        <div class="sm-pocket-right">
-          <span class="sm-float-note n1">ITR filed &#10003;</span>
-          <div class="sm-phone-mock">
-            <strong>tax<span>2</span>biz</strong>
-            <small>Tax filing, GST, ROC &amp; personal CA in one pocket app</small>
-            <span class="sm-phone-pill">Coming Soon</span>
-          </div>
-          <span class="sm-float-note n2">GST due: reminder set</span>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer" role="contentinfo" aria-label="Site footer">
-  <div class="container">
-
-    <div class="footer-grid">
-
-      <!-- Brand -->
-      <div class="footer-brand">
-        <a href="index.html" class="footer-logo" aria-label="Tax2Biz Home">
-          <img src="Tax2biz-white.png" alt="Tax2Biz" class="footer-logo-img" width="131" height="44">
-        </a>
-        <p class="footer-tagline">From Personal Taxes to Business Compliance.</p>
-        <p>Tax filing, business registration, GST, accounting and compliance services for individuals and businesses in India.</p>
-      </div>
-
-      <!-- Tax & Audit -->
-      <div>
-        <div class="footer-col-title">Tax &amp; Audit</div>
-        <nav class="footer-links-list" aria-label="Tax and audit services">
-          <a href="self-itr-filing.html">ITR-1 Filing</a>
-          <a href="itr-2-filing.html">ITR-2 Filing</a>
-          <a href="itr-3-filing.html">ITR-3 Filing</a>
-          <a href="itr-4-filing.html">ITR-4 Filing</a>
-          <a href="itr-5-6-filing.html">ITR-5/6 Filing</a>
-          <a href="tax-audit.html">Tax Audit</a>
-          <a href="pvt-ltd-statutory-audit.html">Pvt Ltd statutory audit</a>
-          <a href="llp-statutory-audit.html">LLP statutory audit</a>
-          <a href="tax-audit-pvt-ltd-bundle.html">Tax Audit + PVT LTd Statutory Audit. + ITR6</a>
-          <a href="tax-audit-llp-bundle.html">Tax Audit + LLP Statutory Audit. + ITR5</a>
-        </nav>
-      </div>
-
-      <!-- Business Registration & Changes -->
-      <div>
-        <div class="footer-col-title">Business Setup &amp; Changes</div>
-        <nav class="footer-links-list" aria-label="Business setup and company changes">
-          <a href="private-limited-company-registration.html">Private Limited Company Registration</a>
-          <a href="llp-registration.html">LLP Registration</a>
-          <a href="opc-registration.html">One Person Company (OPC) Registration</a>
-          <a href="partnership-firm-registration.html">Partnership Firm Registration</a>
-          <a href="proprietorship-registration.html">Proprietorship Setup</a>
-          <a href="director-change.html">Director Change – Appointment / Resignation / Replacement</a>
-          <a href="company-name-change.html">Company Name Change</a>
-          <a href="registered-office-change.html">Registered Office Change</a>
-          <a href="llp-partner-change.html">Appointment / Resignation of LLP Designated Partner</a>
-        </nav>
-      </div>
-
-      <!-- GST & Accounting -->
-      <div>
-        <div class="footer-col-title">GST &amp; Accounting</div>
-        <nav class="footer-links-list" aria-label="GST and accounting services">
-          <a href="gst-registration.html">GST Registration</a>
-          <a href="monthly-gst-return-filing.html">Monthly GST Return Filing</a>
-          <a href="quarterly-gst-return-filing.html">Quarterly GST Return Filing</a>
-          <a href="annual-gst-return-filing.html">Annual GST Return Filing (GSTR-9 / GSTR-9C, where applicable)</a>
-          <a href="monthly-bookkeeping.html">Bookkeeping / Accounting – Monthly</a>
-          <a href="quarterly-bookkeeping.html">Bookkeeping / Accounting – Quarterly</a>
-          <a href="combined-monthly-package.html">Combined Monthly Package</a>
-          <a href="combined-quarterly-package.html">Combined Quarterly Package</a>
-          <a href="combined-annual-package.html">Combined Annual Package</a>
-        </nav>
-      </div>
-
-      <!-- Compliance, ID & Trademark -->
-      <div>
-        <div class="footer-col-title">Compliance &amp; Trademark</div>
-        <nav class="footer-links-list" aria-label="Compliance, ID and trademark links">
-          <a href="pvt-ltd-annual-compliance.html">Private Limited Company – ROC Annual Compliance</a>
-          <a href="llp-annual-compliance.html">LLP Annual Compliance</a>
-          <a href="new-dsc.html">New DSC – Individual / Director</a>
-          <a href="dsc-renewal.html">DSC Renewal / Reissue</a>
-          <a href="din-application.html">DIN Application / Allotment</a>
-          <a href="trademark-search.html">Trademark Registration – Application Only</a>
-          <a href="trademark-search.html">Trademark Registration – Including Objection Reply &amp; Hearing</a>
-          <a href="msme-registration.html">Udyam / MSME Registration</a>
-          <a href="startup-india-registration.html">Startup India Registration</a>
-        </nav>
-      </div>
-
-    </div>
-
-    <!-- Legal Disclaimer -->
-    <div class="footer-legal">
-      <p>
-        Tax2Biz service fees cover the professional or platform services described for each package. Government fees, statutory payments, stamp duty, Digital Signature Certificate charges and other third-party expenses, where applicable, are charged separately at actuals unless explicitly stated otherwise. Applicable GST on Tax2Biz service fees is additional where required by law. Service availability, eligibility and deliverables depend on the selected service and the customer's circumstances.
-      </p>
-      <p>
-        Tax, legal, audit, certification and other regulated services are performed or reviewed only by appropriately qualified and eligible professionals where required. Availability depends on the nature of the engagement and applicable law.
-      </p>
-    </div>
-
-    <!-- Bottom Bar -->
-    <div class="footer-bottom">
-      <span>&copy; 2026 Tax2Biz. All rights reserved.</span>
-      <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms</a>
-        <a href="#">Refund Policy</a>
-        <a href="https://trademarx.in/?utm_source=api&utm_medium=attribution&utm_content=55940401" rel="noopener" target="_blank">Trademark data powered by TradeMarx</a>
-      </div>
-    </div>
-
+    <button type="button" class="sm-otp-demo" id="dz-otp-fill">Auto-Fill Demo OTP: 123456</button>
+    <p class="sm-err" id="dz-otp-err" hidden></p>
+    <button type="button" class="sm-submit" id="dz-otp-verify">Verify &amp; Continue &rarr;</button>
   </div>
-</footer>
-
-<script src="script.js"></script>
-<script src="t2b-validator.js?v=20261223l"></script>
+</div>
+<script src="t2b-validator.js?v=20261224a"></script>
 <script>
-(function () {
-  'use strict';
-  const V = window.T2BValidate;
-  const SEGMENTS = {
-    CA: ['GST Registration & Returns', 'Income Tax / ITR Filing', 'Tax & Statutory Audit', 'Bookkeeping & Accounting', 'TDS, Payroll & Notices', 'General Tax Planning'],
-    CS: ['Company / LLP Registration', 'ROC Annual Compliance', 'Director / Partner Changes', 'Name / Office Shift', 'DIN & Class-3 DSC', 'Startup India / Secretarial']
+(function(){
+  const V=window.T2BValidate;
+  const SEGS={
+    CA:['GST Reg & Returns','ITR Filing','Tax & Audit','Bookkeeping','TDS & Notices'],
+    CS:['Company / LLP Reg','ROC Compliance','Director Change','Name / Office Shift','DIN / DSC & DPIIT']
   };
-  let role = 'CA';
-  let segment = SEGMENTS.CA[0];
-  const segBox = document.getElementById('fc-segs');
-  const segLbl = document.getElementById('fc-seg-label');
-
-  function renderSegs() {
-    segLbl.textContent = `Select ${role} Topic`;
-    segBox.innerHTML = SEGMENTS[role].map((s, i) => `<button type="button" class="fc-seg-chip${i === 0 ? ' is-active' : ''}" data-seg="${s}">${s}</button>`).join('');
-    segment = SEGMENTS[role][0];
-    segBox.querySelectorAll('.fc-seg-chip').forEach(b => {
-      b.onclick = () => {
-        segBox.querySelectorAll('.fc-seg-chip').forEach(x => x.classList.remove('is-active'));
-        b.classList.add('is-active');
-        segment = b.getAttribute('data-seg');
-      };
-    });
+  let role='CA', seg=SEGS.CA[0], phone='';
+  const box=document.getElementById('fc-segs');
+  function draw(){
+    box.innerHTML=SEGS[role].map((s,i)=>`<button type="button" class="dz-seg${i===0?' on':''}" data-s="${s}">${s}</button>`).join('');
+    seg=SEGS[role][0];
+    box.querySelectorAll('.dz-seg').forEach(b=>b.onclick=()=>{box.querySelectorAll('.dz-seg').forEach(x=>x.classList.remove('on'));b.classList.add('on');seg=b.getAttribute('data-s');});
+    document.getElementById('fc-cta').innerHTML=`Book Free ${role} Call &mdash; ₹0 <del>₹499</del>`;
   }
-  renderSegs();
-
-  document.querySelectorAll('.fc-role-btn').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.fc-role-btn').forEach(b => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      role = btn.getAttribute('data-role');
-      renderSegs();
-    };
-  });
-
-  // Strict field validation
-  const fName = document.getElementById('fc-name');
-  const fDob = document.getElementById('fc-dob');
-  const fEmail = document.getElementById('fc-email');
-  const fPhone = document.getElementById('fc-phone');
-  V.autoFormatDob(fDob);
-  V.autoFormatPhone(fPhone);
-  [[fName,'name'],[fDob,'dob'],[fEmail,'email'],[fPhone,'phone']].forEach(([el, t]) => {
-    el.addEventListener('blur', () => V.setFieldError(el, V.check(t, el.value, true)));
-    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') V.setFieldError(el, V.check(t, el.value, true)); });
-  });
-
-  document.getElementById('fc-form').addEventListener('submit', e => {
-    e.preventDefault();
-    let bad = null;
-    [[fName,'name'],[fDob,'dob'],[fEmail,'email'],[fPhone,'phone']].forEach(([el, t]) => {
-      const msg = V.check(t, el.value, true);
-      V.setFieldError(el, msg);
-      if (msg && !bad) bad = el;
-    });
-    if (bad) { bad.focus(); return; }
-    try {
-      localStorage.setItem('tax2biz_consult_session', JSON.stringify({
-        role, segment,
-        name: fName.value.trim(),
-        dob: fDob.value.trim(),
-        email: fEmail.value.trim(),
-        phone: V.extractPhone10(fPhone.value)
-      }));
-    } catch (err) {}
-    window.location.href = 'consultation-booking.html';
-  });
-
-  // FAQ toggles
-  document.querySelectorAll('.sm-faq-q').forEach(btn => {
-    btn.addEventListener('click', function () {
-      const item = this.closest('.sm-faq');
-      const open = item.classList.contains('is-open');
-      document.querySelectorAll('.sm-faq.is-open').forEach(el => { el.classList.remove('is-open'); el.querySelector('.sm-faq-q').setAttribute('aria-expanded','false'); });
-      if (!open) { item.classList.add('is-open'); this.setAttribute('aria-expanded','true'); }
-    });
-  });
+  draw();
+  document.querySelectorAll('.dz-role').forEach(b=>b.onclick=()=>{document.querySelectorAll('.dz-role').forEach(x=>x.classList.remove('on'));b.classList.add('on');role=b.getAttribute('data-role');draw();});
+  let s=598; setInterval(()=>{if(s>0)s--;const t=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');document.querySelectorAll('.js-tm').forEach(e=>e.textContent=t);},1000);
+  const sb=document.getElementById('dz-sticky'); window.addEventListener('scroll',()=>sb.classList.toggle('show',window.scrollY>460),{passive:true});
+  document.querySelectorAll('.js-ph').forEach(i=>V.autoFormatPhone(i));
+  const ov=document.getElementById('dz-otp-ov'), digs=Array.from(ov.querySelectorAll('.sm-otp-digit'));
+  function start(btn){
+    const inp=btn.parentElement.querySelector('.js-ph');
+    const cand=inp?inp.value:'';
+    const msg=V.check('phone',cand,true);
+    const err=document.getElementById('dz-err');
+    if(msg){ document.getElementById('book').scrollIntoView({behavior:'smooth'}); document.getElementById('dz-pr').classList.add('bad'); setTimeout(()=>document.getElementById('dz-pr').classList.remove('bad'),320); err.textContent=msg; err.hidden=false; return; }
+    err.hidden=true; phone=V.extractPhone10(cand);
+    document.getElementById('dz-otp-ph').textContent='+91 '+phone;
+    digs.forEach(d=>d.value=''); document.getElementById('dz-otp-err').hidden=true;
+    ov.classList.add('is-open'); digs[0].focus();
+  }
+  document.querySelectorAll('.js-go').forEach(b=>b.onclick=()=>start(b));
+  digs.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/\D/g,'').slice(0,1);if(d.value&&digs[i+1])digs[i+1].focus();});d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&digs[i-1])digs[i-1].focus();});});
+  document.getElementById('dz-otp-fill').onclick=()=>{'123456'.split('').forEach((c,i)=>digs[i].value=c);document.getElementById('dz-otp-err').hidden=true;};
+  document.getElementById('dz-otp-close').onclick=()=>ov.classList.remove('is-open');
+  ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('is-open');});
+  document.getElementById('dz-otp-verify').onclick=function(){
+    if(digs.map(d=>d.value).join('').length!==6){const e=document.getElementById('dz-otp-err');e.textContent='Enter 6-digit demo OTP (123456).';e.hidden=false;return;}
+    this.disabled=true; this.textContent='Verified! Opening next step…';
+    try{localStorage.setItem('tax2biz_consult_session',JSON.stringify({role,segment:seg,phone,otpVerified:true}));}catch(x){}
+    setTimeout(()=>{window.location.href='consultation-booking.html';},280);
+  };
 })();
 </script>
 </body>
