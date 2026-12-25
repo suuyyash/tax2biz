@@ -4199,3 +4199,43 @@ body.t2b-menu-open .header {
     pointer-events: none !important;
   }
 }
+
+/* ── Header "Partner With Us" Link & Mobile Drawer Partner Row ── */
+.nav-link-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f7d59;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.nav-link-partner:hover,
+.nav-link-partner.is-active {
+  background: var(--green-bg);
+  color: #0c583d;
+}
+.drawer-partner-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #eaf8f2;
+  border: 1px solid #b4e3cb;
+  color: #0c583d !important;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.drawer-partner-link span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

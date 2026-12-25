@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner With Us — CA, CS &amp; Lawyer Network | Tax2Biz India</title>
+  <meta name="description" content="Partner with Tax2Biz as an independent practising Chartered Accountant (CA), Company Secretary (CS), or Advocate/Lawyer. Receive pre-verified tax, audit, ROC, trademark and legal mandates across India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+  <link rel="stylesheet" href="styles.css?v=20261225a" />
+  <link rel="stylesheet" href="services.css?v=20261126d" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261224a" />
+  <link rel="stylesheet" href="service-menu.css?v=20261223l" />
+  <style>
+    .pw-hero {
+      padding: 46px 0 54px;
+      background: #f6f9fd;
+      background-image:
+        linear-gradient(to right, rgba(19, 41, 75, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 41, 75, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-bottom: 1px solid #e1e8f2;
+    }
+    .pw-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 40px;
+      align-items: start;
+    }
+    .pw-hero-copy h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 800;
+      color: #13294b;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 12px 0 14px;
+    }
+    .pw-hero-copy .sm-lead {
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: #42536b;
+      max-width: 560px;
+      margin: 0 0 20px;
+    }
+    .pw-role-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .pw-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #d5e0ec;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #13294b;
+    }
+    .pw-role-badge i { color: #14936a; font-size: 1rem; }
+    .pw-note-summary {
+      position: relative;
+      background: #fef4b8;
+      border: 1px solid #ebd772;
+      border-radius: 6px;
+      padding: 20px 22px 18px;
+      max-width: 520px;
+      box-shadow: 0 14px 28px -18px rgba(19, 41, 75, 0.28);
+      transform: rotate(-0.6deg);
+    }
+    .pw-note-summary h2 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #13294b;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pw-note-summary ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      font-size: 0.86rem;
+      color: #2f2a15;
+      font-weight: 600;
+    }
+    .pw-note-summary li { display: flex; align-items: flex-start; gap: 6px; line-height: 1.38; }
+    .pw-note-summary li i { color: #14936a; font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .pw-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+      max-width: 520px;
+    }
+    .pw-stat-box {
+      background: #fff;
+      border: 1px solid #dce5ef;
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .pw-stat-box strong { display: block; font-size: 1.15rem; font-weight: 800; color: #13294b; line-height: 1.2; }
+    .pw-stat-box span { font-size: 0.74rem; font-weight: 600; color: #5b6d86; }
+
+    /* Partner Form Card */
+    .pw-form-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid #d5e0ec;
+      border-left: 4px solid #f29b9b;
+      border-radius: 12px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 22px 44px -22px rgba(19, 41, 75, 0.28);
+    }
+    .pw-form-card h2 { font-size: 1.32rem; font-weight: 800; color: #13294b; margin: 8px 0 4px; }
+    .pw-role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin: 12px 0 14px;
+    }
+    .pw-role-tab {
+      border: 1.5px solid #d5e0ec;
+      background: #f8fafd;
+      color: #13294b;
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.16s ease;
+    }
+    .pw-role-tab.is-active {
+      background: #0f2342;
+      border-color: #0f2342;
+      color: #fff;
+    }
+    .pw-role-tab.is-active small { color: #fef4b8; }
+    .pw-role-tab small { display: block; font-size: 0.68rem; font-weight: 600; color: #5b6d86; margin-top: 2px; }
+    .pw-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .pw-field-err {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #c53030;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .pw-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.77rem;
+      color: #4b5c74;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .pw-consent input { margin-top: 2px; accent-color: #14936a; flex-shrink: 0; }
+    .pw-success-box {
+      background: #eaf8f2;
+      border: 1.5px solid #9dd9bf;
+      border-radius: 10px;
+      padding: 20px 18px;
+      text-align: center;
+      color: #0c583d;
+    }
+    .pw-success-box h3 { font-size: 1.2rem; font-weight: 800; color: #13294b; margin: 6px 0 8px; }
+    .pw-success-box p { font-size: 0.9rem; line-height: 1.55; margin: 0 0 12px; color: #2b3a4f; }
+    .pw-ref-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #fef4b8;
+      border: 1px dashed #c89d14;
+      color: #13294b;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .pw-success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .pw-btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: #14936a;
+      color: #fff !important;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .pw-btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: #13294b;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    .pw-sec { padding: 62px 0; background: #fff; }
+    .pw-sec.dots {
+      background-color: #fbfcfe;
+      background-image: radial-gradient(rgba(19, 41, 75, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-top: 1px solid #e7edf5;
+      border-bottom: 1px solid #e7edf5;
+    }
+    .pw-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .pw-track {
+      position: relative;
+      border-radius: 8px;
+      padding: 26px 22px 22px;
+      border: 1px solid rgba(19, 41, 75, 0.09);
+      box-shadow: 0 16px 32px -20px rgba(19, 41, 75, 0.25);
+    }
+    .pw-track.y { background: #fef4b8; }
+    .pw-track.m { background: #d9f3e7; }
+    .pw-track.p { background: #fbe1e6; }
+    .pw-track-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #13294b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .pw-track h3 { font-size: 1.2rem; font-weight: 800; color: #13294b; margin: 0 0 8px; }
+    .pw-track p { font-size: 0.88rem; color: #364760; line-height: 1.5; margin: 0 0 12px; }
+    .pw-track ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; font-size: 0.86rem; color: #1f2d42; }
+    .pw-track li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; }
+    .pw-track li i { color: #0f7d59; font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+
+    .pw-benefits-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .pw-ben {
+      background: #fff;
+      border: 1px solid #dce5ef;
+      border-top: 3px solid #14936a;
+      border-radius: 10px;
+      padding: 22px 18px;
+    }
+    .pw-ben-ic {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #eaf8f2;
+      color: #14936a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    .pw-ben h3 { font-size: 1rem; font-weight: 800; color: #13294b; margin: 0 0 6px; }
+    .pw-ben p { font-size: 0.86rem; color: #4b5c74; line-height: 1.55; margin: 0; }
+
+    .pw-steps-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .pw-step-card {
+      background: #fff;
+      border: 1px solid #dce5ef;
+      border-radius: 10px;
+      padding: 20px 18px;
+      position: relative;
+    }
+    .pw-step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0f2342;
+      color: #fef4b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .pw-step-card h3 { font-size: 0.98rem; font-weight: 800; color: #13294b; margin: 0 0 6px; }
+    .pw-step-card p { font-size: 0.85rem; color: #4b5c74; line-height: 1.5; margin: 0; }
+
+    .pw-ethics {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #f8fafd;
+      border: 1px solid #d5e0ec;
+      border-left: 4px solid #0f2342;
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .pw-ethics i { color: #14936a; font-size: 1.7rem; flex-shrink: 0; margin-top: 2px; }
+    .pw-ethics h3 { font-size: 1.05rem; font-weight: 800; color: #13294b; margin: 0 0 5px; }
+    .pw-ethics p { font-size: 0.89rem; color: #364760; line-height: 1.6; margin: 0; }
+
+    .pw-bottom-cta {
+      background: linear-gradient(135deg, #0f2342 0%, #133b56 58%, #106d52 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 40px 28px;
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .pw-bottom-cta h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 800; margin: 0 0 10px; color: #fff; }
+    .pw-bottom-cta p { font-size: 0.96rem; color: rgba(255, 255, 255, 0.84); max-width: 580px; margin: 0 auto 22px; line-height: 1.55; }
+    .pw-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .pw-cta-btn-p {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #fef4b8;
+      color: #0f2342 !important;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pw-cta-btn-s {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff !important;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 980px) {
+      .pw-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .pw-note-summary, .pw-stats-row { max-width: 100%; transform: none; }
+      .pw-cards-3 { grid-template-columns: minmax(0, 1fr); }
+      .pw-benefits-4, .pw-steps-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .pw-hero { padding: 28px 0 38px; }
+      .pw-sec { padding: 42px 0; }
+      .pw-form-card { padding: 22px 16px 18px; }
+      .pw-grid-2, .pw-note-summary ul, .pw-benefits-4, .pw-steps-4 { grid-template-columns: minmax(0, 1fr); }
+      .pw-role-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .pw-role-tab { font-size: 0.72rem; padding: 7px 4px; }
+      .pw-ethics { flex-direction: column; padding: 18px 16px; }
+      .pw-bottom-cta { padding: 30px 18px; }
+      .pw-stats-row { gap: 7px; }
+      .pw-stat-box strong { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body class="sm-page pn-theme">
+<header class="header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="Tax2Biz – Return to homepage">
+          <img src="tax2biz.png" alt="Tax2Biz" class="logo-img" width="128" height="44">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+
+          <!-- 1. Tax & Audit -->
+          <div class="nav-item">
+            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
+              Tax &amp; Audit <i class="ph ph-caret-down caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega-menu align-left" role="menu" style="min-width: 560px;">
+              <div class="mega-columns-wrap">
+                <div class="mega-col">
+                  <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> Tax Filing</div>
+                  <ul class="mega-links" role="none">
+                    <li><a class="mega-link" href="itr-filing.html" role="menuitem"><i class="ph ph-sparkle" aria-hidden="true"></i>All ITR Filing Plans</a></li>
+                    <li><a class="mega-link" href="self-itr-filing.html" role="menuitem"><i class="ph ph-file-text" aria-hidden="true"></i>ITR-1 Filing (Sahaj)</a></li>
+                    <li><a class="mega-link" href="itr-2-filing.html" role="menuitem"><i class="ph ph-chart-line" aria-hidden="true"></i>ITR-2 Filing</a></li>
+                    <li><a class="mega-link" href="itr-3-filing.html" role="menuitem"><i class="ph ph-briefcase" aria-hidden="true"></i>ITR-3 Filing</a></li>
+                    <li><a class="mega-link" href="itr-4-filing.html" role="menuitem"><i class="ph ph-calculator" aria-hidden="true"></i>ITR-4 Filing (Sugam)</a></li>
+                    <li><a class="mega-link" href="itr-5-6-filing.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>ITR-5 / ITR-6 Filing</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <div class="mega-col-title"><i class="ph ph-seal-check" aria-hidden="true"></i> Audit (Get Quote)</div>
+                  <ul class="mega-links" role="none">
+                    <li><a class="mega-link" href="tax-audit.html" role="menuitem"><i class="ph ph-checks" aria-hidden="true"></i>Tax Audit (Sec 44AB)</a></li>
+                    <li><a class="mega-link" href="pvt-ltd-statutory-audit.html" role="menuitem"><i class="ph ph-shield-check" aria-hidden="true"></i>Pvt Ltd Statutory Audit</a></li>
+                    <li><a class="mega-link" href="llp-statutory-audit.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>LLP Statutory Audit</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Business & ROC -->
+          <div class="nav-item">
+            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
+              Business &amp; ROC <i class="ph ph-caret-down caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega-menu mega-menu-4col align-center" role="menu" style="min-width: 900px;">
+              <div class="mega-col">
+                <div class="mega-col-title"><i class="ph ph-buildings" aria-hidden="true"></i> Business Setup</div>
+                <ul class="mega-links" role="none">
+                  <li><a class="mega-link" href="company-registration.html" role="menuitem"><i class="ph ph-squares-four" aria-hidden="true"></i>Compare All Entities</a></li>
+                  <li><a class="mega-link" href="private-limited-company-registration.html" role="menuitem"><i class="ph ph-buildings" aria-hidden="true"></i>Private Limited Company</a></li>
+                  <li><a class="mega-link" href="llp-registration.html" role="menuitem"><i class="ph ph-users-three" aria-hidden="true"></i>LLP Registration</a></li>
+                  <li><a class="mega-link" href="opc-registration.html" role="menuitem"><i class="ph ph-user-square" aria-hidden="true"></i>One Person Company (OPC)</a></li>
+                  <li><a class="mega-link" href="partnership-firm-registration.html" role="menuitem"><i class="ph ph-handshake" aria-hidden="true"></i>Partnership Firm</a></li>
+                  <li><a class="mega-link" href="proprietorship-registration.html" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Sole Proprietorship</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <div class="mega-col-title"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> ROC Changes (Get Quote)</div>
+                <ul class="mega-links" role="none">
+                  <li><a class="mega-link" href="director-change.html" role="menuitem"><i class="ph ph-user-switch" aria-hidden="true"></i>Director Change (DIR-12)</a></li>
+                  <li><a class="mega-link" href="company-name-change.html" role="menuitem"><i class="ph ph-pencil-line" aria-hidden="true"></i>Company Name Change</a></li>
+                  <li><a class="mega-link" href="registered-office-change.html" role="menuitem"><i class="ph ph-map-pin" aria-hidden="true"></i>Registered Office Change</a></li>
+                  <li><a class="mega-link" href="llp-partner-change.html" role="menuitem"><i class="ph ph-users" aria-hidden="true"></i>LLP Partner Change</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <div class="mega-col-title"><i class="ph ph-fingerprint" aria-hidden="true"></i> DSC &amp; DIN</div>
+                <ul class="mega-links" role="none">
+                  <li><a class="mega-link" href="new-dsc.html" role="menuitem"><i class="ph ph-pen-nib" aria-hidden="true"></i>New Class-3 DSC</a></li>
+                  <li><a class="mega-link" href="dsc-renewal.html" role="menuitem"><i class="ph ph-arrows-counter-clockwise" aria-hidden="true"></i>DSC Renewal / Reissue</a></li>
+                  <li><a class="mega-link" href="din-application.html" role="menuitem"><i class="ph ph-identification-badge" aria-hidden="true"></i>DIN Application (DIR-3)</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <div class="mega-col-title"><i class="ph ph-shield-check" aria-hidden="true"></i> Compliance &amp; Licenses</div>
+                <ul class="mega-links" role="none">
+                  <li><a class="mega-link" href="pvt-ltd-annual-compliance.html" role="menuitem"><i class="ph ph-folder-open" aria-hidden="true"></i>Pvt Ltd Annual Compliance</a></li>
+                  <li><a class="mega-link" href="llp-annual-compliance.html" role="menuitem"><i class="ph ph-files" aria-hidden="true"></i>LLP Annual Compliance</a></li>
+                  <li><a class="mega-link" href="msme-registration.html" role="menuitem"><i class="ph ph-medal" aria-hidden="true"></i>Udyam / MSME Registration</a></li>
+                  <li><a class="mega-link" href="startup-india-registration.html" role="menuitem"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Startup India (DPIIT)</a></li>
+                  <li><a class="mega-link" href="fssai-registration.html" role="menuitem"><i class="ph ph-storefront" aria-hidden="true"></i>FSSAI Food License</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. GST & Accounting -->
+          <div class="nav-item">
+            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
+              GST &amp; Accounting <i class="ph ph-caret-down caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega-menu align-center" role="menu" style="min-width: 680px;">
+              <div class="mega-columns-wrap">
+                <div class="mega-col">
+                  <div class="mega-col-title"><i class="ph ph-receipt" aria-hidden="true"></i> GST Services</div>
+                  <ul class="mega-links" role="none">
+                    <li><a class="mega-link" href="gst-registration.html" role="menuitem"><i class="ph ph-plus-circle" aria-hidden="true"></i>GST Registration</a></li>
+                    <li><a class="mega-link" href="monthly-gst-return-filing.html" role="menuitem"><i class="ph ph-calendar" aria-hidden="true"></i>Monthly GST Return Filing</a></li>
+                    <li><a class="mega-link" href="annual-gst-return-filing.html" role="menuitem"><i class="ph ph-archive" aria-hidden="true"></i>Annual GST (GSTR-9 / 9C)</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <div class="mega-col-title"><i class="ph ph-calculator" aria-hidden="true"></i> Accounting</div>
+                  <ul class="mega-links" role="none">
+                    <li><a class="mega-link" href="monthly-bookkeeping.html" role="menuitem"><i class="ph ph-book-open" aria-hidden="true"></i>Monthly Bookkeeping</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <div class="mega-col-title"><i class="ph ph-package" aria-hidden="true"></i> Compliance Pack</div>
+                  <ul class="mega-links" role="none">
+                    <li><a class="mega-link" href="combined-annual-package.html" role="menuitem"><i class="ph ph-package" aria-hidden="true"></i>Monthly Business Compliance</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Trademark -->
+          <div class="nav-item">
+            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
+              Trademark <i class="ph ph-caret-down caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega-menu align-right" role="menu" style="min-width: 360px;">
+              <div class="mega-columns-wrap">
+                <div class="mega-col" style="min-width: 100%;">
+                  <div class="mega-col-title"><i class="ph ph-trademark" aria-hidden="true"></i> Trademark &amp; IP</div>
+                  <ul class="mega-links" role="none">
+                    <li><a class="mega-link" href="trademark-search.html" role="menuitem"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Live Trademark Search</a></li>
+                    <li><a class="mega-link" href="trademark-registration.html" role="menuitem"><i class="ph ph-trademark" aria-hidden="true"></i>Trademark Registration (TM-A)</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Partner With Us -->
+          <div class="nav-item">
+            <a href="partner-with-us.html" class="nav-link-partner is-active" aria-current="page"><i class="ph ph-handshake" aria-hidden="true"></i> Partner With Us</a>
+          </div>
+
+        </nav>
+
+        <!-- Desktop Compact Highlighted CTA -->
+        <div class="header-actions">
+          <a href="free-consultation.html" class="hdr-call-cta" aria-label="Book Free 15-Minute CA or CS Call">
+            <span class="hdr-cta-dot" aria-hidden="true"></span>
+            <span>Free Expert Call</span>
+            <span class="hdr-cta-tag">₹0</span>
+          </a>
+          <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false">
+            <i class="ph ph-list" aria-hidden="true"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+</header>
+<div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <div class="drawer-nav">
+
+    <div class="drawer-support-strip">
+      <div class="drawer-support-left">
+        <div class="drawer-support-icon">
+          <i class="ph-bold ph-phone-call"></i>
+        </div>
+        <div class="drawer-support-info">
+          <span class="drawer-support-label">Direct CA Helpline</span>
+          <a href="tel:+919213243867" class="drawer-support-number">+91 92132 43867</a>
+        </div>
+      </div>
+      <a href="https://wa.me/919213243867?text=Hi%2C%20I%20need%20tax%20and%20compliance%20help" class="drawer-support-whatsapp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+        <i class="ph-bold ph-whatsapp-logo"></i>
+      </a>
+    </div>
+
+    <div class="drawer-nav-item">
+      <button class="drawer-trigger" aria-expanded="false">
+        <span class="drawer-trigger-title"><i class="ph ph-receipt"></i> Tax &amp; Audit</span>
+        <i class="ph ph-caret-down drawer-caret"></i>
+      </button>
+      <div class="drawer-submenu">
+        <div class="drawer-sub-title"><i class="ph ph-receipt"></i> Tax Filing</div>
+        <a class="drawer-link" href="itr-filing.html"><i class="ph ph-sparkle"></i> All ITR Filing Plans</a>
+        <a class="drawer-link" href="self-itr-filing.html"><i class="ph ph-file-text"></i> ITR-1 Filing (Sahaj)</a>
+        <a class="drawer-link" href="itr-2-filing.html"><i class="ph ph-chart-line"></i> ITR-2 Filing</a>
+        <a class="drawer-link" href="itr-3-filing.html"><i class="ph ph-briefcase"></i> ITR-3 Filing</a>
+        <a class="drawer-link" href="itr-4-filing.html"><i class="ph ph-calculator"></i> ITR-4 Filing (Sugam)</a>
+        <a class="drawer-link" href="itr-5-6-filing.html"><i class="ph ph-buildings"></i> ITR-5 / ITR-6 Filing</a>
+
+        <div class="drawer-sub-title"><i class="ph ph-seal-check"></i> Audit (Get Quote)</div>
+        <a class="drawer-link" href="tax-audit.html"><i class="ph ph-checks"></i> Tax Audit (Sec 44AB)</a>
+        <a class="drawer-link" href="pvt-ltd-statutory-audit.html"><i class="ph ph-shield-check"></i> Pvt Ltd Statutory Audit</a>
+        <a class="drawer-link" href="llp-statutory-audit.html"><i class="ph ph-handshake"></i> LLP Statutory Audit</a>
+      </div>
+    </div>
+
+    <div class="drawer-nav-item">
+      <button class="drawer-trigger" aria-expanded="false">
+        <span class="drawer-trigger-title"><i class="ph ph-buildings"></i> Business &amp; ROC</span>
+        <i class="ph ph-caret-down drawer-caret"></i>
+      </button>
+      <div class="drawer-submenu">
+        <div class="drawer-sub-title"><i class="ph ph-buildings"></i> Business Setup</div>
+        <a class="drawer-link" href="company-registration.html"><i class="ph ph-squares-four"></i> Compare All Entities</a>
+        <a class="drawer-link" href="private-limited-company-registration.html"><i class="ph ph-buildings"></i> Private Limited Company</a>
+        <a class="drawer-link" href="llp-registration.html"><i class="ph ph-users-three"></i> LLP Registration</a>
+        <a class="drawer-link" href="opc-registration.html"><i class="ph ph-user-square"></i> One Person Company (OPC)</a>
+        <a class="drawer-link" href="partnership-firm-registration.html"><i class="ph ph-handshake"></i> Partnership Firm</a>
+        <a class="drawer-link" href="proprietorship-registration.html"><i class="ph ph-user"></i> Sole Proprietorship</a>
+
+        <div class="drawer-sub-title"><i class="ph ph-arrows-clockwise"></i> ROC Changes (Get Quote)</div>
+        <a class="drawer-link" href="director-change.html"><i class="ph ph-user-switch"></i> Director Change (DIR-12)</a>
+        <a class="drawer-link" href="company-name-change.html"><i class="ph ph-pencil-line"></i> Company Name Change</a>
+        <a class="drawer-link" href="registered-office-change.html"><i class="ph ph-map-pin"></i> Registered Office Change</a>
+        <a class="drawer-link" href="llp-partner-change.html"><i class="ph ph-users"></i> LLP Partner Change</a>
+
+        <div class="drawer-sub-title"><i class="ph ph-fingerprint"></i> DSC &amp; DIN</div>
+        <a class="drawer-link" href="new-dsc.html"><i class="ph ph-pen-nib"></i> New Class-3 DSC</a>
+        <a class="drawer-link" href="dsc-renewal.html"><i class="ph ph-arrows-counter-clockwise"></i> DSC Renewal / Reissue</a>
+        <a class="drawer-link" href="din-application.html"><i class="ph ph-identification-badge"></i> DIN Application (DIR-3)</a>
+
+        <div class="drawer-sub-title"><i class="ph ph-shield-check"></i> Compliance &amp; Licenses</div>
+        <a class="drawer-link" href="pvt-ltd-annual-compliance.html"><i class="ph ph-folder-open"></i> Pvt Ltd Annual Compliance</a>
+        <a class="drawer-link" href="llp-annual-compliance.html"><i class="ph ph-files"></i> LLP Annual Compliance</a>
+        <a class="drawer-link" href="msme-registration.html"><i class="ph ph-medal"></i> Udyam / MSME Registration</a>
+        <a class="drawer-link" href="startup-india-registration.html"><i class="ph ph-rocket-launch"></i> Startup India (DPIIT)</a>
+        <a class="drawer-link" href="fssai-registration.html"><i class="ph ph-storefront"></i> FSSAI Food License</a>
+      </div>
+    </div>
+
+    <div class="drawer-nav-item">
+      <button class="drawer-trigger" aria-expanded="false">
+        <span class="drawer-trigger-title"><i class="ph ph-calculator"></i> GST &amp; Accounting</span>
+        <i class="ph ph-caret-down drawer-caret"></i>
+      </button>
+      <div class="drawer-submenu">
+        <div class="drawer-sub-title"><i class="ph ph-receipt"></i> GST Services</div>
+        <a class="drawer-link" href="gst-registration.html"><i class="ph ph-plus-circle"></i> GST Registration</a>
+        <a class="drawer-link" href="monthly-gst-return-filing.html"><i class="ph ph-calendar"></i> Monthly GST Return Filing</a>
+        <a class="drawer-link" href="annual-gst-return-filing.html"><i class="ph ph-archive"></i> Annual GST (GSTR-9 / 9C)</a>
+
+        <div class="drawer-sub-title"><i class="ph ph-calculator"></i> Accounting</div>
+        <a class="drawer-link" href="monthly-bookkeeping.html"><i class="ph ph-book-open"></i> Monthly Bookkeeping</a>
+
+        <div class="drawer-sub-title"><i class="ph ph-package"></i> Compliance Pack</div>
+        <a class="drawer-link" href="combined-annual-package.html"><i class="ph ph-package"></i> Monthly Business Compliance</a>
+      </div>
+    </div>
+
+    <div class="drawer-nav-item">
+      <button class="drawer-trigger" aria-expanded="false">
+        <span class="drawer-trigger-title"><i class="ph ph-trademark"></i> Trademark</span>
+        <i class="ph ph-caret-down drawer-caret"></i>
+      </button>
+      <div class="drawer-submenu">
+        <div class="drawer-sub-title"><i class="ph ph-trademark"></i> Trademark &amp; IP</div>
+        <a class="drawer-link" href="trademark-search.html"><i class="ph ph-magnifying-glass"></i> Live Trademark Search</a>
+        <a class="drawer-link" href="trademark-registration.html"><i class="ph ph-trademark"></i> Trademark Registration (TM-A)</a>
+      </div>
+    </div>
+
+    <a href="partner-with-us.html" class="drawer-partner-link">
+      <span><i class="ph-bold ph-handshake" aria-hidden="true"></i> Partner With Us (CA / CS / Lawyer)</span>
+      <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+    </a>
+
+    <div class="drawer-actions">
+      <a href="free-consultation.html" class="hdr-call-cta" style="grid-column:1 / -1;width:100%;justify-content:center;padding:12px 16px;">
+        <span class="hdr-cta-dot" aria-hidden="true"></span>
+        <span>Free Expert Call</span>
+        <span class="hdr-cta-tag">₹0</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<main id="main" role="main">
+  <!-- HERO + PARTNER APPLICATION FORM -->
+  <section class="pw-hero" id="partner-apply">
+    <div class="container">
+      <div class="pw-hero-grid">
+        <div class="pw-hero-copy">
+          <span class="sm-eyebrow"><i class="ph-bold ph-handshake" aria-hidden="true"></i> Tax2Biz Partner Network</span>
+          <h1>Grow Your Practice with <span class="sm-accent">Tax2Biz.</span></h1>
+          <p class="sm-lead">Join our network of independent practising <strong>Chartered Accountants (CA)</strong>, <strong>Company Secretaries (CS)</strong>, and <strong>Advocates / Lawyers</strong>. We bring document-ready clients and clean workflows &mdash; you focus on professional execution.</p>
+
+          <div class="pw-role-badges">
+            <span class="pw-role-badge"><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Pre-Qualified Mandates</span>
+            <span class="pw-role-badge"><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Full Practice Independence</span>
+            <span class="pw-role-badge"><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Transparent Timely Payouts</span>
+          </div>
+
+          <div class="pw-note-summary">
+            <span class="sm-pin" aria-hidden="true"></span>
+            <h2><i class="ph-bold ph-briefcase"></i> Who Can Partner With Us?</h2>
+            <ul>
+              <li><i class="ph-bold ph-check"></i><span>Practising CAs &amp; CA Firms (ICAI)</span></li>
+              <li><i class="ph-bold ph-check"></i><span>Practising CSs &amp; PCS Firms (ICSI)</span></li>
+              <li><i class="ph-bold ph-check"></i><span>Advocates &amp; Law Firms (Bar Council)</span></li>
+              <li><i class="ph-bold ph-check"></i><span>Tax, GST &amp; Trademark Specialists</span></li>
+            </ul>
+          </div>
+
+          <div class="pw-stats-row">
+            <div class="pw-stat-box"><strong>150+</strong><span>Experts Nationwide</span></div>
+            <div class="pw-stat-box"><strong>28 States</strong><span>Pan-India Demand</span></div>
+            <div class="pw-stat-box"><strong>48 Hrs</strong><span>Onboarding Review</span></div>
+          </div>
+        </div>
+
+        <!-- Taped Application Card -->
+        <div class="pw-form-card">
+          <span class="sm-tape" aria-hidden="true"></span>
+          <span class="sm-form-badge">Step 1 of 5 &bull; Zero Joining Fee</span>
+          <h2>Apply as a CA / CS / Lawyer</h2>
+          <p class="sm-form-sub" style="margin-bottom:4px;">Verify your mobile via OTP to open the full multi-step partner application.</p>
+
+          <form id="pw-quick-form" novalidate>
+            <div class="pw-role-tabs" role="tablist" aria-label="Select profession">
+              <button type="button" class="pw-role-tab is-active" data-role="CA" role="tab" aria-selected="true">
+                CA <small>ICAI Member</small>
+              </button>
+              <button type="button" class="pw-role-tab" data-role="CS" role="tab" aria-selected="false">
+                CS <small>ICSI Member</small>
+              </button>
+              <button type="button" class="pw-role-tab" data-role="Lawyer" role="tab" aria-selected="false">
+                Lawyer <small>Bar Council</small>
+              </button>
+            </div>
+
+            <div class="sm-field">
+              <label for="pw-name">Full Name *</label>
+              <input class="sm-input" id="pw-name" type="text" placeholder="e.g. CA Rohan Mehta" autocomplete="name" />
+            </div>
+
+            <div class="sm-field">
+              <label for="pw-phone">Mobile Number (+91) *</label>
+              <div class="sm-phone-wrap">
+                <span class="sm-phone-prefix">+91</span>
+                <input class="sm-input" id="pw-phone" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210" autocomplete="tel" />
+              </div>
+            </div>
+
+            <button type="submit" class="sm-submit" style="margin-top:8px;">
+              <span>Verify OTP &amp; Continue</span>
+              <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </button>
+            <p class="sm-form-note"><i class="ph-fill ph-lock-key" aria-hidden="true"></i> Next: Personal Info &rarr; Credentials &rarr; Review &rarr; Confirmation</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 PARTNERSHIP TRACKS -->
+  <section class="pw-sec">
+    <div class="container">
+      <div class="sm-head">
+        <h2>Partnership Tracks by Profession</h2>
+        <p>Pick mandates that match your licence, bandwidth and domain specialisation.</p>
+      </div>
+      <div class="pw-cards-3">
+        <div class="pw-track y">
+          <span class="sm-pin" aria-hidden="true"></span>
+          <span class="pw-track-tag">ICAI Members</span>
+          <h3>Chartered Accountants (CA)</h3>
+          <p>High-intent direct tax, GST, audit and advisory engagements for salaried professionals, traders &amp; SMEs.</p>
+          <ul>
+            <li><i class="ph-bold ph-check-circle"></i><span>ITR-2, ITR-3, ITR-4, ITR-5 &amp; ITR-6 filings</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>Section 44AB Tax Audits &amp; Statutory Audits</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>GST registration, monthly filings &amp; DRC-01 replies</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>Monthly bookkeeping, MIS &amp; Virtual CFO retainers</span></li>
+          </ul>
+          <button type="button" class="sm-pkg-btn js-open-partner-popup" data-preset-role="CA" style="margin-top:16px;">Apply as CA Partner &rarr;</button>
+        </div>
+        <div class="pw-track m">
+          <span class="sm-pin" aria-hidden="true"></span>
+          <span class="pw-track-tag">ICSI Members</span>
+          <h3>Company Secretaries (CS)</h3>
+          <p>Steady corporate incorporation, annual ROC filings and event-based MCA V3 secretarial mandates.</p>
+          <ul>
+            <li><i class="ph-bold ph-check-circle"></i><span>Pvt Ltd, LLP &amp; OPC incorporation (SPICe+ / FiLLiP)</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>Annual ROC filings (AOC-4, MGT-7, Form 8 &amp; 11)</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>Director changes, office shifts &amp; name changes</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>DPIIT Startup India &amp; secretarial certifications</span></li>
+          </ul>
+          <button type="button" class="sm-pkg-btn js-open-partner-popup" data-preset-role="CS" style="margin-top:16px;">Apply as CS Partner &rarr;</button>
+        </div>
+        <div class="pw-track p">
+          <span class="sm-pin" aria-hidden="true"></span>
+          <span class="pw-track-tag">Bar Council Enrolled</span>
+          <h3>Lawyers &amp; Advocates</h3>
+          <p>Brand protection, commercial contract drafting, legal replies and startup regulatory advisory.</p>
+          <ul>
+            <li><i class="ph-bold ph-check-circle"></i><span>Trademark Sec 9 / Sec 11 objection replies &amp; hearings</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>Founder agreements, SHA, NDA &amp; vendor contracts</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>Legal notices, replies &amp; commercial dispute support</span></li>
+            <li><i class="ph-bold ph-check-circle"></i><span>IP, employment &amp; startup compliance advisory</span></li>
+          </ul>
+          <button type="button" class="sm-pkg-btn js-open-partner-popup" data-preset-role="Lawyer" style="margin-top:16px;">Apply as Legal Partner &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY PARTNER WITH TAX2BIZ -->
+  <section class="pw-sec dots">
+    <div class="container">
+      <div class="sm-head">
+        <h2>Why Professionals Partner With Us</h2>
+        <p>Built to expand your independent practice without marketing burn or back-office chaos.</p>
+      </div>
+      <div class="pw-benefits-4">
+        <div class="pw-ben">
+          <div class="pw-ben-ic"><i class="ph-bold ph-users-three"></i></div>
+          <h3>Document-Ready Clients</h3>
+          <p>Our intake collects entity scope, turnover, PAN/GSTIN status and checklists upfront before handing off to you.</p>
+        </div>
+        <div class="pw-ben">
+          <div class="pw-ben-ic"><i class="ph-bold ph-lightning"></i></div>
+          <h3>Zero Admin Chasing</h3>
+          <p>Tax2Biz operations handles OTPs, reminders, challan coordination and status updates so you focus on core work.</p>
+        </div>
+        <div class="pw-ben">
+          <div class="pw-ben-ic"><i class="ph-bold ph-wallet"></i></div>
+          <h3>Transparent Payouts</h3>
+          <p>Agreed per-mandate or monthly retainer fee settled directly via NEFT/IMPS with clear GST-compliant invoicing.</p>
+        </div>
+        <div class="pw-ben">
+          <div class="pw-ben-ic"><i class="ph-bold ph-globe-hemisphere-east"></i></div>
+          <h3>Flexible Remote Work</h3>
+          <p>Accept only the assignments and volume that fit your calendar &mdash; ideal for solo practitioners and boutique firms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-STEP ONBOARDING FLOW -->
+  <section class="pw-sec">
+    <div class="container">
+      <div class="sm-head">
+        <h2>How Partnership Onboarding Works</h2>
+        <p>From application to your first assigned mandate in four clean steps.</p>
+      </div>
+      <div class="pw-steps-4">
+        <div class="pw-step-card">
+          <span class="pw-step-num">1</span>
+          <h3>Apply in 60 Seconds</h3>
+          <p>Choose CA, CS or Lawyer, share your membership number, city and core service areas above.</p>
+        </div>
+        <div class="pw-step-card">
+          <span class="pw-step-num">2</span>
+          <h3>Credential Verification</h3>
+          <p>Our partner team verifies your ICAI, ICSI or Bar Council credential &amp; conducts a quick 15-min call.</p>
+        </div>
+        <div class="pw-step-card">
+          <span class="pw-step-num">3</span>
+          <h3>Sign Empanelment Terms</h3>
+          <p>Review clear scope, NDA, confidentiality rules and agreed professional fee schedules with zero lock-in.</p>
+        </div>
+        <div class="pw-step-card">
+          <span class="pw-step-num">4</span>
+          <h3>Receive Mandates &amp; Earn</h3>
+          <p>Start receiving matched assignments across India, execute independently and receive timely payouts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETHICS & INDEPENDENCE CALLOUT -->
+  <section class="pw-sec dots" style="padding-top:44px;padding-bottom:44px;">
+    <div class="container">
+      <div class="pw-ethics">
+        <i class="ph-fill ph-shield-check" aria-hidden="true"></i>
+        <div>
+          <h3>Independent Professional Standards &amp; Statutory Compliance</h3>
+          <p>Tax2Biz (operated by <strong>BIZWORKS BUSINESS SERVICES PRIVATE LIMITED</strong>) acts solely as a technology and client-workflow facilitation platform. All regulated audit reports, UDIN certifications, statutory filings, legal replies and opinions are executed <strong>independently</strong> by empaneled practising Chartered Accountants (under the <em>Chartered Accountants Act, 1949</em>), Company Secretaries (under the <em>Company Secretaries Act, 1980</em>), and Advocates (under the <em>Advocates Act, 1961</em>) in accordance with applicable professional ethics and confidentiality rules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="pw-sec">
+    <div class="container" style="max-width:820px;">
+      <div class="sm-head">
+        <h2>Partner FAQs</h2>
+        <p>Quick answers before you submit your empanelment request.</p>
+      </div>
+      <div class="sm-faq-list">
+        <div class="sm-faq is-open">
+          <button type="button" class="sm-faq-q" aria-expanded="true"><span>Is there any registration or platform fee to join?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
+          <div class="sm-faq-a">No &mdash; joining the Tax2Biz Partner Network is completely free. You earn per completed engagement or monthly retainer based on the mutually agreed fee schedule.</div>
+        </div>
+        <div class="sm-faq">
+          <button type="button" class="sm-faq-q" aria-expanded="false"><span>Do I need a Certificate of Practice (COP) or Bar Enrolment?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
+          <div class="sm-faq-a">Yes for regulated sign-offs (audits, UDINs, MCA certifications, trademark hearings and legal opinions). Non-COP qualified professionals may also apply for review, bookkeeping or preparation roles.</div>
+        </div>
+        <div class="sm-faq">
+          <button type="button" class="sm-faq-q" aria-expanded="false"><span>Can I continue running my independent firm alongside Tax2Biz?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
+          <div class="sm-faq-a">Absolutely. Most of our partners run independent practices and use Tax2Biz flexibly to fill capacity across tax, ROC, GST or IP verticals &mdash; with zero exclusivity lock-in.</div>
+        </div>
+        <div class="sm-faq">
+          <button type="button" class="sm-faq-q" aria-expanded="false"><span>How and when are partner payouts processed?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
+          <div class="sm-faq-a">Payouts are released directly to your bank account / firm account upon filing milestone completion (or monthly cycle for retainer accounts) after invoice verification.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="pw-sec dots">
+    <div class="container">
+      <div class="pw-bottom-cta">
+        <h2>Ready to Expand Your Practice With Us?</h2>
+        <p>Apply online in under a minute or reach our Partner Desk directly for firm-level empanelment and bulk collaboration.</p>
+        <div class="pw-cta-btns">
+          <button type="button" class="pw-cta-btn-p js-open-partner-popup" style="border:none;cursor:pointer;">Apply as a Partner &rarr;</button>
+          <a href="mailto:info@tax2biz.com?subject=CA%2FCS%2FLawyer%20Partnership%20with%20Tax2Biz" class="pw-cta-btn-s"><i class="ph-bold ph-envelope-simple"></i> info@tax2biz.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" role="contentinfo" aria-label="Site footer">
+  <div class="container">
+
+    <div class="footer-grid footer-grid-5">
+
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo" aria-label="Tax2Biz Home">
+          <img src="Tax2biz-white.png" alt="Tax2Biz" class="footer-logo-img" width="131" height="44">
+        </a>
+        <p class="footer-tagline">From Personal Taxes to Business Compliance.</p>
+        <p>Tax filing, business registration, GST, accounting, trademark and statutory compliance across India &mdash; with clear upfront pricing.</p>
+        <div class="footer-contact-meta">
+          <span class="footer-contact-line"><i class="ph-bold ph-map-pin" aria-hidden="true"></i><span>Unique Square, 245, Dabholi Link Rd, Singanpor, Surat, Gujarat 395004</span></span>
+          <a href="tel:+919213243867"><i class="ph-bold ph-phone-call" aria-hidden="true"></i><span>+91 92132 43867 (Mon&ndash;Sat)</span></a>
+          <a href="mailto:info@tax2biz.com"><i class="ph-bold ph-envelope-simple" aria-hidden="true"></i><span>info@tax2biz.com</span></a>
+        </div>
+        <div class="footer-socials" aria-label="Tax2Biz social media">
+          <a href="https://www.facebook.com/p/Tax2bizofficial-61595869067910/" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on Facebook"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/tax2biz.official/" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on Instagram"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/company/tax2biz-official?trk=public_post_feed-actor-name" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on LinkedIn"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/channel/UC9W6IoO9XlGH8cckW2zvrgQ" target="_blank" rel="noopener noreferrer" aria-label="Tax2Biz on YouTube"><i class="ph-fill ph-youtube-logo" aria-hidden="true"></i></a>
+        </div>
+        <div>
+          <a href="free-consultation.html" class="footer-cta-pill">Free 15-Min Expert Call &bull; ₹0 &rarr;</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Tax &amp; Audit</div>
+        <nav class="footer-links-list" aria-label="Tax and audit services">
+          <a href="itr-filing.html">All ITR Filing Plans</a>
+          <a href="self-itr-filing.html">ITR-1 Filing (Sahaj)</a>
+          <a href="itr-2-filing.html">ITR-2 Filing</a>
+          <a href="itr-3-filing.html">ITR-3 Filing</a>
+          <a href="itr-4-filing.html">ITR-4 Filing (Sugam)</a>
+          <a href="itr-5-6-filing.html">ITR-5 / ITR-6 Filing</a>
+          <a href="tax-audit.html">Tax Audit (Get Quote)</a>
+          <a href="pvt-ltd-statutory-audit.html">Pvt Ltd Audit (Get Quote)</a>
+          <a href="llp-statutory-audit.html">LLP Audit (Get Quote)</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Business &amp; ROC</div>
+        <nav class="footer-links-list" aria-label="Business setup and ROC changes">
+          <a href="company-registration.html">Compare All Entities</a>
+          <a href="private-limited-company-registration.html">Private Limited Company</a>
+          <a href="llp-registration.html">LLP Registration</a>
+          <a href="opc-registration.html">One Person Company (OPC)</a>
+          <a href="partnership-firm-registration.html">Partnership Firm</a>
+          <a href="proprietorship-registration.html">Sole Proprietorship</a>
+          <a href="director-change.html">Director Change (Quote)</a>
+          <a href="company-name-change.html">Company Name Change (Quote)</a>
+          <a href="registered-office-change.html">Office Change (Quote)</a>
+          <a href="llp-partner-change.html">LLP Partner Change (Quote)</a>
+          <a href="pvt-ltd-annual-compliance.html">Pvt Ltd Annual Compliance</a>
+          <a href="llp-annual-compliance.html">LLP Annual Compliance</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">GST, Licenses &amp; IP</div>
+        <nav class="footer-links-list" aria-label="GST, accounting, licenses and trademark">
+          <a href="gst-registration.html">GST Registration</a>
+          <a href="monthly-gst-return-filing.html">Monthly GST Filing</a>
+          <a href="annual-gst-return-filing.html">Annual GST (GSTR-9/9C)</a>
+          <a href="monthly-bookkeeping.html">Monthly Bookkeeping</a>
+          <a href="combined-annual-package.html">Monthly Business Compliance</a>
+          <a href="msme-registration.html">Udyam / MSME Registration</a>
+          <a href="startup-india-registration.html">Startup India (DPIIT)</a>
+          <a href="fssai-registration.html">FSSAI Food License</a>
+          <a href="trademark-search.html">Live Trademark Search</a>
+          <a href="trademark-registration.html">Trademark Registration</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company &amp; Legal</div>
+        <nav class="footer-links-list" aria-label="Company information and legal policies">
+          <a href="about-us.html">About Us</a>
+          <a href="partner-with-us.html">Partner With Us (CA/CS/Lawyer)</a>
+          <a href="contact-us.html">Contact Us</a>
+          <a href="raise-a-request.html">Raise a Request</a>
+          <a href="free-consultation.html">Free Expert Call</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="new-dsc.html">New Class-3 DSC</a>
+          <a href="dsc-renewal.html">DSC Renewal</a>
+          <a href="din-application.html">DIN Application</a>
+        </nav>
+      </div>
+
+    </div>
+
+    <div class="footer-legal">
+      <p>
+        Tax2Biz is operated by <strong>BIZWORKS BUSINESS SERVICES PRIVATE LIMITED</strong>, an independent private technology and professional-services facilitation platform, and is <strong>not a government website or statutory authority</strong>. Service fees cover the professional preparation, review and filing support described for each package. Official government fees, statutory challans, stamp duty, Digital Signature Certificate (DSC) tokens (unless stated included) and applicable GST are charged separately at actuals.
+      </p>
+      <p>
+        Regulated tax, audit, legal, secretarial and certification engagements are performed solely by appropriately qualified, practising Chartered Accountants (ICAI), Company Secretaries (ICSI) or Advocates where required by Indian law.
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 BIZWORKS BUSINESS SERVICES PRIVATE LIMITED (Tax2Biz). All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms</a>
+        <a href="refund-policy.html">Refund Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="https://trademarx.in/?utm_source=api&utm_medium=attribution&utm_content=55940401" rel="noopener" target="_blank">Trademark data powered by TradeMarx</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script src="script.js?v=20261225a"></script>
+<script src="t2b-validator.js?v=20261224a"></script>
+
+<!-- Partner Quick-Start Popup Modal -->
+<div class="sm-quick-overlay" id="pw-start-modal" role="dialog" aria-modal="true" aria-labelledby="pw-sm-title">
+  <div class="sm-form-card" style="width:100%;max-width:430px;">
+    <span class="sm-tape" aria-hidden="true"></span>
+    <button type="button" class="sm-otp-close" id="pw-start-close" aria-label="Close">&times;</button>
+    <span class="sm-form-badge">Partner Network &bull; Step 1 of 5</span>
+    <h2 id="pw-sm-title">Join as a CA / CS / Lawyer</h2>
+    <p class="sm-form-sub">Enter your name &amp; mobile to verify OTP and continue to the multi-step form.</p>
+    <form id="pw-modal-form" novalidate>
+      <div class="pw-role-tabs" id="pw-modal-roles">
+        <button type="button" class="pw-role-tab is-active" data-role="CA">CA <small>ICAI</small></button>
+        <button type="button" class="pw-role-tab" data-role="CS">CS <small>ICSI</small></button>
+        <button type="button" class="pw-role-tab" data-role="Lawyer">Lawyer <small>Bar</small></button>
+      </div>
+      <div class="sm-field"><label for="pwm-name">Full Name *</label><input class="sm-input" id="pwm-name" type="text" placeholder="e.g. CA Rohan Mehta" /></div>
+      <div class="sm-field"><label for="pwm-phone">Mobile Number (+91) *</label><div class="sm-phone-wrap"><span class="sm-phone-prefix">+91</span><input class="sm-input" id="pwm-phone" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210" /></div></div>
+      <button type="submit" class="sm-submit" style="margin-top:8px;">Send OTP &amp; Continue &rarr;</button>
+    </form>
+  </div>
+</div>
+
+<!-- Taped OTP Verification Popup Modal -->
+<div class="sm-otp-overlay" id="pw-otp-modal" role="dialog" aria-modal="true" aria-labelledby="pw-otp-title">
+  <div class="sm-otp-card">
+    <span class="sm-tape" aria-hidden="true"></span>
+    <button type="button" class="sm-otp-close" id="pw-otp-close" aria-label="Close">&times;</button>
+    <h3 id="pw-otp-title">Verify Your Mobile</h3>
+    <p>Enter the 6-digit demo OTP sent to <strong id="pw-otp-ph">+91</strong></p>
+    <div class="sm-otp-boxes">
+      <input class="sm-otp-digit" type="text" maxlength="1" inputmode="numeric" aria-label="OTP digit 1" />
+      <input class="sm-otp-digit" type="text" maxlength="1" inputmode="numeric" aria-label="OTP digit 2" />
+      <input class="sm-otp-digit" type="text" maxlength="1" inputmode="numeric" aria-label="OTP digit 3" />
+      <input class="sm-otp-digit" type="text" maxlength="1" inputmode="numeric" aria-label="OTP digit 4" />
+      <input class="sm-otp-digit" type="text" maxlength="1" inputmode="numeric" aria-label="OTP digit 5" />
+      <input class="sm-otp-digit" type="text" maxlength="1" inputmode="numeric" aria-label="OTP digit 6" />
+    </div>
+    <p id="pw-otp-err" style="color:#c53030;font-size:.8rem;font-weight:700;margin:0 0 10px;" hidden>Please enter the 6-digit demo OTP (123456).</p>
+    <button type="button" id="pw-otp-auto" style="border:1.5px dashed #c89d14;background:#fef4b8;color:#3d3209;border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:800;cursor:pointer;margin-bottom:12px;">Auto-Fill Demo OTP: 123456</button>
+    <button type="button" class="sm-submit" id="pw-otp-verify">Verify &amp; Open Application &rarr;</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const V = window.T2BValidate;
+  const SKEY = 'tax2biz_partner_session';
+  const NAME_PH = { CA: 'e.g. CA Rohan Mehta', CS: 'e.g. CS Ananya Patel', Lawyer: 'e.g. Adv. Vikram Deshmukh' };
+  let activeRole = 'CA';
+  let pendingLead = { role: 'CA', name: '', phone: '' };
+
+  function syncLock() { if (window.T2BSyncScrollLock) window.T2BSyncScrollLock(); }
+
+  function setRole(role) {
+    activeRole = NAME_PH[role] ? role : 'CA';
+    document.querySelectorAll('.pw-role-tab').forEach(b => {
+      const on = b.getAttribute('data-role') === activeRole;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const f1 = document.getElementById('pw-name');
+    const f2 = document.getElementById('pwm-name');
+    if (f1) f1.placeholder = NAME_PH[activeRole];
+    if (f2) f2.placeholder = NAME_PH[activeRole];
+  }
+  document.querySelectorAll('.pw-role-tab').forEach(b => b.addEventListener('click', () => setRole(b.getAttribute('data-role'))));
+
+  const p1 = document.getElementById('pw-phone');
+  const p2 = document.getElementById('pwm-phone');
+  if (V && p1) V.autoFormatPhone(p1);
+  if (V && p2) V.autoFormatPhone(p2);
+
+  const startModal = document.getElementById('pw-start-modal');
+  const otpModal = document.getElementById('pw-otp-modal');
+  const digits = Array.from(otpModal.querySelectorAll('.sm-otp-digit'));
+  const otpErr = document.getElementById('pw-otp-err');
+
+  function openOtp(role, name, phone) {
+    pendingLead = { role, name, phone };
+    try { localStorage.setItem(SKEY, JSON.stringify(pendingLead)); } catch (e) {}
+    document.getElementById('pw-otp-ph').textContent = '+91 ' + phone;
+    digits.forEach(d => { d.value = ''; });
+    otpErr.hidden = true;
+    startModal.classList.remove('is-open');
+    otpModal.classList.add('is-open');
+    syncLock();
+    if (digits[0]) digits[0].focus();
+  }
+
+  function handleLeadSubmit(e, nameEl, phoneEl) {
+    e.preventDefault();
+    let bad = null;
+    const nm = V ? V.check('name', nameEl.value, true) : (nameEl.value.trim().length < 2 ? 'Enter your full name.' : '');
+    const pm = V ? V.check('phone', phoneEl.value, true) : (phoneEl.value.replace(/\D/g, '').length < 10 ? 'Enter a valid 10-digit mobile.' : '');
+    if (V) { V.setFieldError(nameEl, nm); V.setFieldError(phoneEl, pm); }
+    if (nm) bad = nameEl; else if (pm) bad = phoneEl;
+    if (bad) { bad.focus(); return; }
+    const ten = V ? V.extractPhone10(phoneEl.value) : phoneEl.value.replace(/\D/g, '').slice(-10);
+    openOtp(activeRole, nameEl.value.trim(), ten);
+  }
+
+  document.getElementById('pw-quick-form').addEventListener('submit', e => handleLeadSubmit(e, document.getElementById('pw-name'), p1));
+  document.getElementById('pw-modal-form').addEventListener('submit', e => handleLeadSubmit(e, document.getElementById('pwm-name'), p2));
+
+  document.querySelectorAll('.js-open-partner-popup').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = btn.getAttribute('data-preset-role');
+      if (preset) setRole(preset);
+      startModal.classList.add('is-open');
+      syncLock();
+      const mn = document.getElementById('pwm-name');
+      if (mn) mn.focus();
+    });
+  });
+
+  document.getElementById('pw-start-close').onclick = () => { startModal.classList.remove('is-open'); syncLock(); };
+  startModal.addEventListener('click', e => { if (e.target === startModal) { startModal.classList.remove('is-open'); syncLock(); } });
+  document.getElementById('pw-otp-close').onclick = () => { otpModal.classList.remove('is-open'); syncLock(); };
+  otpModal.addEventListener('click', e => { if (e.target === otpModal) { otpModal.classList.remove('is-open'); syncLock(); } });
+
+  digits.forEach((d, idx) => {
+    d.addEventListener('input', () => {
+      d.value = d.value.replace(/\D/g, '').slice(0, 1);
+      if (d.value && digits[idx + 1]) digits[idx + 1].focus();
+    });
+    d.addEventListener('keydown', ev => {
+      if (ev.key === 'Backspace' && !d.value && digits[idx - 1]) digits[idx - 1].focus();
+    });
+  });
+
+  document.getElementById('pw-otp-auto').onclick = () => {
+    '123456'.split('').forEach((ch, i) => { if (digits[i]) digits[i].value = ch; });
+    otpErr.hidden = true;
+  };
+
+  document.getElementById('pw-otp-verify').onclick = function () {
+    const code = digits.map(d => d.value).join('');
+    if (code.length !== 6) { otpErr.hidden = false; return; }
+    this.disabled = true;
+    this.textContent = 'Verified! Opening application…';
+    try { localStorage.setItem(SKEY, JSON.stringify(Object.assign({}, pendingLead, { otpVerified: true }))); } catch (e) {}
+    setTimeout(() => { window.location.href = 'partner-application.html'; }, 300);
+  };
+
+  // FAQ accordion
+  document.querySelectorAll('.sm-faq-q').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const item = this.closest('.sm-faq');
+      const wasOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.sm-faq.is-open').forEach(el => {
+        el.classList.remove('is-open');
+        const q = el.querySelector('.sm-faq-q');
+        if (q) q.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        this.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

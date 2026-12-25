@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="t2b-funnel-html">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Application (CA / CS / Lawyer) | Tax2Biz</title>
+  <meta name="description" content="Complete your multi-step Tax2Biz partner empanelment application for Chartered Accountants, Company Secretaries and Advocates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+  <link rel="stylesheet" href="styles.css?v=20261225a" />
+  <link rel="stylesheet" href="services.css?v=20261126d" />
+  <link rel="stylesheet" href="funnel.css?v=20261212e" />
+  <link rel="stylesheet" href="paper-notes.css?v=20261224a" />
+  <style>
+    .pa-role-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .pa-role-pill {
+      border: 1.5px solid #d5e0ec;
+      background: #f8fafd;
+      color: #13294b;
+      border-radius: 9px;
+      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.16s ease;
+    }
+    .pa-role-pill small { display: block; font-size: 0.69rem; color: #5b6d86; font-weight: 600; margin-top: 2px; }
+    .pa-role-pill.is-active { background: #0f2342; border-color: #0f2342; color: #fff; }
+    .pa-role-pill.is-active small { color: #fef4b8; }
+    .pa-review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      background: #f8fafd;
+      border: 1px solid #dce5ef;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .pa-rev-item span { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; }
+    .pa-rev-item strong { font-size: 0.9rem; color: #13294b; word-break: break-word; }
+    .pa-rev-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; }
+    .pa-rev-head h3 { font-size: 0.92rem; font-weight: 800; color: #13294b; margin: 0; }
+    .pa-rev-edit { border: none; background: none; color: #14936a; font-weight: 800; font-size: 0.8rem; cursor: pointer; padding: 2px 4px; font-family: inherit; }
+    .pa-ethics {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #fef4b8;
+      border: 1px dashed #c89d14;
+      border-radius: 9px;
+      padding: 12px 13px;
+      margin: 14px 0 18px;
+      font-size: 0.8rem;
+      color: #3d3209;
+      line-height: 1.48;
+      cursor: pointer;
+    }
+    .pa-ethics input { margin-top: 2px; accent-color: #14936a; flex-shrink: 0; }
+    .pa-ref-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #fef4b8;
+      border: 1.5px dashed #c89d14;
+      color: #13294b;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    @media (max-width: 600px) {
+      .pa-review-grid { grid-template-columns: minmax(0, 1fr); }
+      .pa-role-pill { font-size: 0.76rem; padding: 8px 4px; }
+    }
+  </style>
+</head>
+<body class="t2b-funnel-page pn-theme pn-funnel">
+  <header class="t2b-funnel-header" role="banner">
+    <div class="container">
+      <div class="t2b-funnel-header-inner">
+        <a href="index.html" class="t2b-funnel-logo" aria-label="Tax2Biz – Return to Homepage">
+          <img src="tax2biz.png" alt="Tax2Biz" width="128" height="44" />
+        </a>
+        <div class="t2b-funnel-support">
+          <i class="ph-bold ph-handshake"></i>
+          <span>CA / CS / Lawyer Partner Desk</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="pn-stp is-5step" aria-label="Partner application progress">
+    <div data-n="1" class="dn" id="stp-1">OTP Verified</div>
+    <div data-n="2" class="cu" id="stp-2">Personal Info</div>
+    <div data-n="3" id="stp-3">Credentials</div>
+    <div data-n="4" id="stp-4">Review</div>
+    <div data-n="5" id="stp-5">Submitted</div>
+  </nav>
+
+  <main class="pn-fw">
+    <h1 id="main-h">Let&rsquo;s Set Up Your Partner Profile</h1>
+    <p class="pn-sb" id="main-sub">Step 2 of 5 &mdash; share your personal &amp; contact details so our Partner Desk can verify your application.</p>
+
+    <div class="pn-if" id="layout-form">
+      <div class="pn-pp">
+        <div class="pn-mini-bar">
+          <div class="pn-mini-steps">
+            <span class="pn-mini-item is-done"><span class="pn-mi-num">&#10003;</span><span>OTP Verified</span></span>
+            <span class="pn-mini-item is-active"><span class="pn-mi-num" id="mini-n">2</span><span id="mini-lbl">Personal Info</span></span>
+          </div>
+          <span class="pn-mini-lead-pill">
+            <span id="pill-ph">+91</span>
+            <a href="partner-with-us.html" style="color:#14936a;font-weight:800;margin-left:6px;text-decoration:none;">Edit</a>
+          </span>
+        </div>
+
+        <!-- STEP 2: PERSONAL INFO -->
+        <form id="pane-2" class="pn-stage-pane" novalidate>
+          <h2 class="pn-pp-title">Personal &amp; Practice Location</h2>
+          <p class="pn-pp-sub">Used strictly for partner verification and mandate assignment.</p>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-name">Full Name *</label>
+              <input class="pn-fld" id="pa-name" type="text" placeholder="e.g. CA Rohan Mehta" />
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-email">Official Email Address *</label>
+              <input class="pn-fld" id="pa-email" type="email" placeholder="you@firm.com" />
+            </div>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-city">City / District *</label>
+              <input class="pn-fld" id="pa-city" type="text" placeholder="e.g. Surat" />
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-state">State / UT *</label>
+              <select class="pn-fld" id="pa-state">
+                <option value="">Select State / UT</option>
+                <option>Gujarat</option>
+                <option>Maharashtra</option>
+                <option>Karnataka</option>
+                <option>Delhi (NCT)</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Uttar Pradesh</option>
+                <option>Haryana</option>
+                <option>Rajasthan</option>
+                <option>West Bengal</option>
+                <option>Kerala</option>
+                <option>Punjab</option>
+                <option>Madhya Pradesh</option>
+                <option>Andhra Pradesh</option>
+                <option>Bihar</option>
+                <option>Odisha</option>
+                <option>Assam</option>
+                <option>Chandigarh</option>
+                <option>Goa</option>
+                <option>Other State / UT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-firm">Firm / Practice Name (Optional)</label>
+              <input class="pn-fld" id="pa-firm" type="text" placeholder="e.g. Mehta &amp; Associates" />
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-linkedin">LinkedIn / Website (Optional)</label>
+              <input class="pn-fld" id="pa-linkedin" type="url" placeholder="https://linkedin.com/in/..." />
+            </div>
+          </div>
+
+          <button type="submit" class="pn-submit-btn">Next: Practice Credentials <i class="ph-bold ph-arrow-right"></i></button>
+        </form>
+
+        <!-- STEP 3: PRACTICE CREDENTIALS -->
+        <form id="pane-3" class="pn-stage-pane" hidden novalidate>
+          <h2 class="pn-pp-title">Practice Credentials &amp; Scope</h2>
+          <p class="pn-pp-sub">Helps us match you to the right client mandates without irrelevant leads.</p>
+
+          <label class="pn-field-lbl" style="display:block;margin-bottom:6px;">Select Your Profession *</label>
+          <div class="pa-role-pills" role="tablist" aria-label="Select profession">
+            <button type="button" class="pa-role-pill is-active" data-role="CA" role="tab" aria-selected="true">CA <small>ICAI Member</small></button>
+            <button type="button" class="pa-role-pill" data-role="CS" role="tab" aria-selected="false">CS <small>ICSI Member</small></button>
+            <button type="button" class="pa-role-pill" data-role="Lawyer" role="tab" aria-selected="false">Lawyer <small>Bar Council</small></button>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-mem" id="pa-mem-lbl">ICAI Membership No. *</label>
+              <input class="pn-fld" id="pa-mem" type="text" placeholder="e.g. 142856" />
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-cop" id="pa-cop-lbl">Certificate of Practice (COP) *</label>
+              <select class="pn-fld" id="pa-cop">
+                <option value="Active COP / Full-Time Practice">Active COP / Full-Time Practice</option>
+                <option value="Part-Time Practice">Part-Time Practice</option>
+                <option value="Non-COP / Advisory &amp; Review Only">Non-COP / Advisory &amp; Review Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-exp">Years of Practice *</label>
+              <select class="pn-fld" id="pa-exp">
+                <option value="">Select experience</option>
+                <option>0–2 Years</option>
+                <option>2–5 Years</option>
+                <option>5–10 Years</option>
+                <option>10+ Years</option>
+              </select>
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-spec" id="pa-spec-lbl">Primary CA Expertise *</label>
+              <select class="pn-fld" id="pa-spec"></select>
+            </div>
+          </div>
+
+          <div class="pn-grid-2 pn-grid-2-row">
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-model">Preferred Collaboration Model</label>
+              <select class="pn-fld" id="pa-model">
+                <option>Per-Mandate Assignments</option>
+                <option>Monthly Retainer Clients</option>
+                <option>Both (Per-Mandate + Retainer)</option>
+              </select>
+            </div>
+            <div class="pn-field-wrap">
+              <label class="pn-field-lbl" for="pa-cap">Monthly Client Capacity</label>
+              <select class="pn-fld" id="pa-cap">
+                <option>1–5 Mandates / Month</option>
+                <option>5–15 Mandates / Month</option>
+                <option>15+ Mandates / Firm Scale</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pn-btn-row">
+            <button type="button" class="pn-back-btn" data-go="2">&larr; Back</button>
+            <button type="submit" class="pn-submit-btn">Next: Review Application <i class="ph-bold ph-arrow-right"></i></button>
+          </div>
+        </form>
+
+        <!-- STEP 4: REVIEW & CONFIRM -->
+        <form id="pane-4" class="pn-stage-pane" hidden novalidate>
+          <h2 class="pn-pp-title">Review &amp; Submit Application</h2>
+          <p class="pn-pp-sub">Double-check your details before sending to the Tax2Biz Partner Desk.</p>
+
+          <div class="pa-rev-head">
+            <h3>1. Personal Info</h3>
+            <button type="button" class="pa-rev-edit" data-go="2">Edit &rarr;</button>
+          </div>
+          <div class="pa-review-grid">
+            <div class="pa-rev-item"><span>Full Name</span><strong id="r-name">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>Verified Mobile</span><strong id="r-phone">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>Official Email</span><strong id="r-email">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>Location</span><strong id="r-loc">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>Firm Name</span><strong id="r-firm">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>LinkedIn / Website</span><strong id="r-li">&mdash;</strong></div>
+          </div>
+
+          <div class="pa-rev-head">
+            <h3>2. Practice Credentials</h3>
+            <button type="button" class="pa-rev-edit" data-go="3">Edit &rarr;</button>
+          </div>
+          <div class="pa-review-grid">
+            <div class="pa-rev-item"><span>Profession</span><strong id="r-role">&mdash;</strong></div>
+            <div class="pa-rev-item"><span id="r-mem-lbl">Membership No.</span><strong id="r-mem">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>Practice Status</span><strong id="r-cop">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>Experience</span><strong id="r-exp">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>Primary Expertise</span><strong id="r-spec">&mdash;</strong></div>
+            <div class="pa-rev-item"><span>Model &amp; Capacity</span><strong id="r-model">&mdash;</strong></div>
+          </div>
+
+          <label class="pa-ethics" for="pa-agree">
+            <input type="checkbox" id="pa-agree" checked />
+            <span>I confirm the above details are accurate and that I will perform regulated assignments independently in accordance with applicable ICAI / ICSI / Bar Council professional standards. <strong>Zero joining fee.</strong></span>
+          </label>
+          <span id="pa-agree-err" style="display:block;color:#c53030;font-size:12px;font-weight:700;margin:-10px 0 12px;" hidden>Please confirm the declaration above to submit.</span>
+
+          <div class="pn-btn-row">
+            <button type="button" class="pn-back-btn" data-go="3">&larr; Back</button>
+            <button type="submit" class="pn-submit-btn">Submit Partner Application <i class="ph-bold ph-check-circle"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="pn-s2" aria-label="Partner onboarding notes">
+        <div class="pn-note pn-y" style="--r:-1.2deg;">
+          <span class="pn-pin"></span>
+          <span class="pn-note-tag" id="note-role">Selected Track</span>
+          <h3 id="note-role-title">CA Partner (ICAI)</h3>
+          <p><strong>₹0 Joining Fee</strong> &bull; Per-mandate &amp; monthly retainer payouts.</p>
+        </div>
+        <div class="pn-note pn-m" style="--r:1deg;">
+          <span class="pn-pin"></span>
+          <h3 class="hw" style="font-size:27px;margin-top:2px;">Full Independence</h3>
+          <p>Zero exclusivity lock-in. Execute regulated engagements independently alongside your existing practice.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- STEP 5: THANK YOU PAGE -->
+    <div id="pane-5" class="pn-stage-pane" hidden>
+      <div class="t2b-thankyou-card is-minimal" style="max-width:580px;margin:0 auto;">
+        <div class="t2b-thankyou-header">
+          <span class="pn-cel">&#127881; Application Submitted</span>
+          <h2 class="t2b-thankyou-title" id="d-title">Thank you!</h2>
+          <p class="t2b-thankyou-subtitle" id="d-sub">Your partner empanelment request is with our onboarding desk.</p>
+          <span class="pa-ref-badge" id="d-ref">TXB-PTR-2026-0000</span>
+        </div>
+
+        <div class="pn-ca2">
+          <div class="pn-ca2-row">
+            <div class="pn-av2">P</div>
+            <div>
+              <span class="pn-ca2-badge">Tax2Biz Partner Desk</span>
+              <h3>Empanelment &amp; Network Team</h3>
+            </div>
+          </div>
+          <div class="pn-ca2-bubble" id="d-bubble">
+            We&rsquo;ve received your credentials and will reach out within <strong>48 business hours</strong> for a quick 15-minute discovery call.
+          </div>
+          <div class="pn-ca2-ac">
+            <a href="tel:+919213243867" class="pn-ca2-call">&#128222; Call Desk</a>
+            <a href="https://wa.me/919213243867?text=Hi%20Tax2Biz%2C%20I%20completed%20my%20CA%2FCS%2FLawyer%20partner%20application" target="_blank" rel="noopener noreferrer" class="pn-ca2-wa">WhatsApp Desk</a>
+          </div>
+        </div>
+
+        <div class="pn-nx">
+          <h4>What happens next</h4>
+          <div class="pn-nx-st is-active"><i>1</i><div><b>Credential review</b><span>ICAI / ICSI / Bar Council check (within 48 hrs)</span></div></div>
+          <div class="pn-nx-st"><i>2</i><div><b>15-min partner call</b><span>Align on service scope, SLA &amp; fee schedule</span></div></div>
+          <div class="pn-nx-st"><i>3</i><div><b>Empanelment &amp; first mandate</b><span>Start receiving document-ready assignments</span></div></div>
+        </div>
+
+        <div class="t2b-thankyou-actions">
+          <button type="button" class="btn btn-secondary t2b-btn-receipt" onclick="window.print()"><i class="ph-bold ph-printer"></i> Print Summary</button>
+          <a href="index.html" class="btn srv-btn-vibrant t2b-btn-home"><span>Back to Home</span> <i class="ph-bold ph-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="padding:20px 0 28px;text-align:center;font-size:.79rem;color:#5d6b82;background:#fff;border-top:1px solid #e4e9ee;">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <span>&copy; 2026 BIZWORKS BUSINESS SERVICES PRIVATE LIMITED (Tax2Biz) &bull; Surat, Gujarat &bull; info@tax2biz.com</span>
+      <span style="display:inline-flex;flex-wrap:wrap;gap:14px;">
+        <a href="privacy-policy.html" style="color:#5d6b82;text-decoration:none;">Privacy</a>
+        <a href="terms-and-conditions.html" style="color:#5d6b82;text-decoration:none;">Terms</a>
+        <a href="disclaimer.html" style="color:#5d6b82;text-decoration:none;">Disclaimer</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="t2b-validator.js?v=20261224a"></script>
+  <script>
+  (function () {
+    'use strict';
+    const V = window.T2BValidate;
+    const SKEY = 'tax2biz_partner_session';
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) {}
+
+    const ROLE_CFG = {
+      CA: {
+        title: 'CA Partner (ICAI)',
+        memLbl: 'ICAI Membership No.',
+        memPh: 'e.g. 142856',
+        copLbl: 'Certificate of Practice (COP)',
+        specLbl: 'Primary CA Expertise *',
+        specs: ['ITR & Direct Tax Filing', 'Tax Audit (Sec 44AB)', 'Statutory Audit & UDIN', 'GST Filing & DRC-01 Notices', 'Bookkeeping & Virtual CFO', 'All CA Services']
+      },
+      CS: {
+        title: 'CS Partner (ICSI)',
+        memLbl: 'ICSI Membership No.',
+        memPh: 'e.g. A45123 / F9812',
+        copLbl: 'Certificate of Practice (COP)',
+        specLbl: 'Primary CS Expertise *',
+        specs: ['Pvt Ltd / LLP / OPC Incorporation', 'Annual ROC (AOC-4 / MGT-7)', 'Director / Office / Name Changes', 'LLP Compliance (Form 8 / 11)', 'DPIIT Startup India & Secretarial', 'All CS Services']
+      },
+      Lawyer: {
+        title: 'Legal Partner (Bar Council)',
+        memLbl: 'Bar Council Enrolment No.',
+        memPh: 'e.g. GJ/1245/2018',
+        copLbl: 'Practice Status',
+        specLbl: 'Primary Legal Expertise *',
+        specs: ['Trademark Objections & Hearings', 'Commercial Contracts & SHA / NDA', 'Legal Notices & Replies', 'IP, Copyright & Brand Law', 'Corporate / NCLT Advisory', 'All Legal Services']
+      }
+    };
+
+    const phone = (s.phone || '9876543210').replace(/\D/g, '').slice(-10);
+    let role = ROLE_CFG[s.role] ? s.role : 'CA';
+
+    const fName = document.getElementById('pa-name');
+    const fEmail = document.getElementById('pa-email');
+    const fCity = document.getElementById('pa-city');
+    const fState = document.getElementById('pa-state');
+    const fFirm = document.getElementById('pa-firm');
+    const fLi = document.getElementById('pa-linkedin');
+    const fMem = document.getElementById('pa-mem');
+    const fCop = document.getElementById('pa-cop');
+    const fExp = document.getElementById('pa-exp');
+    const fSpec = document.getElementById('pa-spec');
+    const fModel = document.getElementById('pa-model');
+    const fCap = document.getElementById('pa-cap');
+
+    document.getElementById('pill-ph').textContent = '+91 ' + phone;
+    if (s.name) fName.value = s.name;
+    if (s.email) fEmail.value = s.email;
+    if (s.city) fCity.value = s.city;
+    if (s.state) fState.value = s.state;
+    if (s.firm) fFirm.value = s.firm;
+    if (s.linkedin) fLi.value = s.linkedin;
+    if (s.mem) fMem.value = s.mem;
+
+    function applyRole(r) {
+      role = ROLE_CFG[r] ? r : 'CA';
+      const c = ROLE_CFG[role];
+      document.querySelectorAll('.pa-role-pill').forEach(b => {
+        const on = b.getAttribute('data-role') === role;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.getElementById('pa-mem-lbl').textContent = c.memLbl + ' *';
+      fMem.placeholder = c.memPh;
+      document.getElementById('pa-cop-lbl').textContent = c.copLbl + ' *';
+      document.getElementById('pa-spec-lbl').textContent = c.specLbl;
+      fSpec.innerHTML = '<option value="">Select area</option>' + c.specs.map(x => `<option>${x}</option>`).join('');
+      if (s.spec && c.specs.includes(s.spec)) fSpec.value = s.spec;
+      document.getElementById('note-role-title').textContent = c.title;
+    }
+    document.querySelectorAll('.pa-role-pill').forEach(b => b.addEventListener('click', () => applyRole(b.getAttribute('data-role'))));
+    applyRole(role);
+
+    function persist(patch) {
+      s = Object.assign({}, s, patch);
+      try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {}
+    }
+
+    function go(n) {
+      document.getElementById('layout-form').hidden = (n === 5);
+      document.getElementById('pane-2').hidden = (n !== 2);
+      document.getElementById('pane-3').hidden = (n !== 3);
+      document.getElementById('pane-4').hidden = (n !== 4);
+      document.getElementById('pane-5').hidden = (n !== 5);
+      document.getElementById('main-h').hidden = (n === 5);
+      document.getElementById('main-sub').hidden = (n === 5);
+
+      const meta = {
+        2: ['Let’s Set Up Your Partner Profile', 'Step 2 of 5 — share your personal & contact details.', 'Personal Info'],
+        3: ['Your Practice Credentials', 'Step 3 of 5 — tell us your membership, experience & focus areas.', 'Credentials'],
+        4: ['Review Your Application', 'Step 4 of 5 — verify all details before submitting.', 'Review']
+      };
+      if (meta[n]) {
+        document.getElementById('main-h').textContent = meta[n][0];
+        document.getElementById('main-sub').textContent = meta[n][1];
+        document.getElementById('mini-n').textContent = String(n);
+        document.getElementById('mini-lbl').textContent = meta[n][2];
+      }
+      for (let i = 2; i <= 5; i++) {
+        document.getElementById('stp-' + i).className = i < n ? 'dn' : (i === n ? 'cu' : '');
+      }
+      if (n === 4) hydrateReview();
+      window.scrollTo(0, 0);
+    }
+
+    function hydrateReview() {
+      const c = ROLE_CFG[role];
+      document.getElementById('r-name').textContent = fName.value.trim();
+      document.getElementById('r-phone').textContent = '+91 ' + phone;
+      document.getElementById('r-email').textContent = fEmail.value.trim();
+      document.getElementById('r-loc').textContent = fCity.value.trim() + ', ' + fState.value;
+      document.getElementById('r-firm').textContent = fFirm.value.trim() || 'Independent Practitioner';
+      document.getElementById('r-li').textContent = fLi.value.trim() || 'Not provided';
+      document.getElementById('r-role').textContent = c.title;
+      document.getElementById('r-mem-lbl').textContent = c.memLbl;
+      document.getElementById('r-mem').textContent = fMem.value.trim();
+      document.getElementById('r-cop').textContent = fCop.value;
+      document.getElementById('r-exp').textContent = fExp.value;
+      document.getElementById('r-spec').textContent = fSpec.value;
+      document.getElementById('r-model').textContent = fModel.value + ' • ' + fCap.value;
+    }
+
+    document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(Number(b.getAttribute('data-go')))));
+
+    document.getElementById('pane-2').addEventListener('submit', e => {
+      e.preventDefault();
+      let bad = null;
+      const checks = [
+        [fName, V.check('name', fName.value, true)],
+        [fEmail, V.check('email', fEmail.value, true)],
+        [fCity, fCity.value.trim().length < 2 ? 'Please enter your city or district.' : ''],
+        [fState, V.check('state', fState.value, true)]
+      ];
+      checks.forEach(([el, m]) => { V.setFieldError(el, m); if (m && !bad) bad = el; });
+      if (bad) { bad.focus(); return; }
+      persist({ name: fName.value.trim(), email: fEmail.value.trim(), city: fCity.value.trim(), state: fState.value, firm: fFirm.value.trim(), linkedin: fLi.value.trim() });
+      go(3);
+    });
+
+    document.getElementById('pane-3').addEventListener('submit', e => {
+      e.preventDefault();
+      let bad = null;
+      const checks = [
+        [fMem, fMem.value.trim().length < 4 ? 'Enter a valid membership / enrolment number.' : ''],
+        [fExp, !fExp.value ? 'Select years of practice.' : ''],
+        [fSpec, !fSpec.value ? 'Select your primary expertise.' : '']
+      ];
+      checks.forEach(([el, m]) => { V.setFieldError(el, m); if (m && !bad) bad = el; });
+      if (bad) { bad.focus(); return; }
+      persist({ role, mem: fMem.value.trim(), cop: fCop.value, exp: fExp.value, spec: fSpec.value, model: fModel.value, cap: fCap.value });
+      go(4);
+    });
+
+    document.getElementById('pane-4').addEventListener('submit', e => {
+      e.preventDefault();
+      const agree = document.getElementById('pa-agree');
+      const err = document.getElementById('pa-agree-err');
+      if (!agree.checked) { err.hidden = false; return; }
+      err.hidden = true;
+
+      const ref = 'TXB-PTR-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const rawName = fName.value.trim();
+      const cleanFirst = rawName.replace(/^(?:CA|CS|Adv\.?|Dr\.?|Mr\.?|Ms\.?|Mrs\.?)\s+/i, '').trim().split(/\s+/)[0] || rawName.split(/\s+/)[0];
+
+      persist({ ref, status: 'submitted', submittedAt: new Date().toISOString() });
+      document.getElementById('d-title').textContent = `Thank you, ${cleanFirst}!`;
+      document.getElementById('d-sub').innerHTML = `Your <strong>${role}</strong> partner application is received.<br/>We will reach out within 48 business hours.`;
+      document.getElementById('d-ref').textContent = ref;
+      document.getElementById('d-bubble').innerHTML = `Our Partner Desk will verify <strong>${fMem.value.trim()}</strong> and contact <strong>${fEmail.value.trim()}</strong> / <strong>+91 ${phone}</strong> for your 15-minute discovery call.`;
+      go(5);
+    });
+
+    go(2);
+  })();
+  </script>
+</body>
+</html>
