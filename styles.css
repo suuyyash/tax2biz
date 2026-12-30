@@ -4239,3 +4239,32 @@ body.t2b-menu-open .header {
   align-items: center;
   gap: 8px;
 }
+
+/* ── Footer Calculators Strip & Compact Desktop Nav Safety ── */
+@media (max-width: 1280px) and (min-width: 1141px) {
+  .nav-btn, .nav-link-partner { padding: 7px 8px !important; font-size: 0.86rem !important; }
+  .header-inner { gap: 10px; }
+}
+.footer-tools-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.81rem;
+}
+.footer-tools-lbl {
+  font-weight: 800;
+  color: #fef4b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  margin-right: 4px;
+}
+.footer-tools-bar a {
+  color: rgba(255, 255, 255, 0.74);
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+.footer-tools-bar a:hover { color: #22c594; text-decoration: underline; }
